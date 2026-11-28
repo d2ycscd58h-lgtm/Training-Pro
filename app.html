@@ -306,6 +306,11 @@
   .fr-big{font-size:44px;line-height:1.1}
   .fr-inv{border:1.5px solid var(--accent)}
   .fr-foot{text-align:center;margin:14px 4px 8px;line-height:1.6}
+  .fr-paste{display:block;margin:12px auto 0;font-weight:600}
+  .lic-inv{background:var(--card,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;padding:14px;margin:14px 0;text-align:left}
+  .lic-inv>b{display:block;margin-bottom:6px}
+  #lic-ov .lic-inv~.lic-inv{margin-top:0}
+  .lic-inv ol{margin:0 0 12px;padding-left:20px;color:var(--text-2);font-size:14.5px;line-height:1.5}
   .fr-cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
   .fr-cmp th,.fr-cmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
   .fr-cmp th:first-child,.fr-cmp td:first-child{text-align:left;color:var(--muted)}
@@ -3505,7 +3510,7 @@ function viewFriends() {
     <div class="t2 small" style="line-height:1.5">${s.pending ? T('Du wurdest in eine Gruppe eingeladen! ', 'You were invited to a group! ') : ''}${T('Erstelle eine Gruppe, lade Freunde ein und vergleicht Abzeichen, Trainings und Bestwerte.', 'Create a group, invite friends and compare badges, workouts and personal bests.')}</div>
     <label class="lab" style="margin-top:14px">${T('Dein Spitzname', 'Your nickname')}</label>
     <input class="f" id="fr-nick" maxlength="24" value="${esc(PREF.name || '')}" placeholder="${T('z. B. Oli', 'e.g. Alex')}" style="height:50px;font-size:17px;font-weight:600">
-    <button class="btn primary block" data-act="fr-start" style="margin-top:12px">${s.pending ? T('Speichern & Gruppe beitreten', 'Save & join group') : T('Los geht\'s', 'Let\'s go')}</button>${privacy}</div>`;
+    <button class="btn primary block" data-act="fr-start" style="margin-top:12px">${s.pending ? T('Speichern & Gruppe beitreten', 'Save & join group') : T('Los geht\'s', 'Let\'s go')}</button>${s.pending ? '' : `<button class="linkbtn small fr-paste" data-act="fr-paste">📋 ${T('Ich habe einen Einladungslink', 'I have an invite link')}</button>`}${privacy}</div>`;
   let out = '';
   if (!navigator.onLine) out += `<div class="small muted" style="margin:0 2px 10px">📴 ${T('Offline – du siehst den letzten Stand.', 'Offline – showing the last saved state.')}</div>`;
   else if (Fr.err === 'net') out += `<div class="small muted" style="margin:0 2px 10px">⚠️ ${T('Gerade keine Verbindung zur Datenbank – du siehst den letzten Stand.', 'Can\'t reach the database right now – showing the last saved state.')}</div>`;
@@ -3522,6 +3527,7 @@ function viewFriends() {
   });
   if (!s.groups.length && !s.pending) out += `<div class="card fr-intro"><div class="fr-big">👥</div><h2 style="margin:6px 0">${T('Noch keine Gruppe', 'No group yet')}</h2><div class="t2 small">${T('Erstelle eine Gruppe und schick den Link an deine Trainingspartner.', 'Create a group and send the link to your training partners.')}</div></div>`;
   out += `<button class="btn block" data-act="fr-new" style="margin-top:4px">${T('+ Neue Gruppe erstellen', '+ Create new group')}</button>
+    <button class="linkbtn small fr-paste" data-act="fr-paste">📋 ${T('Einladungslink einfügen', 'Paste invite link')}</button>
     <div class="fr-foot small muted">${T('Spitzname', 'Nickname')}: <b>${esc(s.nick)}</b> · <button class="linkbtn small" data-act="fr-nick">${T('ändern', 'change')}</button> · <button class="linkbtn small" data-act="fr-delete">${T('Profil löschen', 'Delete profile')}</button>${privacy}</div>`;
   const stale = s.groups.some(g => !s.cache[g.key] || Date.now() - s.cache[g.key].at > 60000);
   if (stale && DB.ready() && !Fr.busy && Date.now() - (Fr.tried || 0) > 30000) { Fr.tried = Date.now(); setTimeout(() => Fr.refreshAll(), 0); }
@@ -3552,10 +3558,10 @@ async function frShare(key) {
   try { await navigator.clipboard.writeText(text); toast(T('Einladung kopiert – füge sie in WhatsApp & Co. ein.', 'Invite copied – paste it into WhatsApp etc.')); }
   catch (e) { modal({ title: T('Einladung', 'Invite'), body: `<textarea class="f" readonly style="height:150px">${esc(text)}</textarea>`, cancel: '' }); }
 }
-function frPrompt(title, value, ph) {
+function frPrompt(title, value, ph, max) {
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'modal-bg';
-    bg.innerHTML = `<div class="modal"><h3>${esc(title)}</h3><input class="f" id="fr-in" maxlength="40" value="${esc(value || '')}" placeholder="${esc(ph || '')}" style="margin-top:10px">
+    bg.innerHTML = `<div class="modal"><h3>${esc(title)}</h3><input class="f" id="fr-in" maxlength="${max || 40}" value="${esc(value || '')}" placeholder="${esc(ph || '')}" style="margin-top:10px">
       <div class="acts"><button class="btn" data-r="0">${frT('Abbrechen', 'Cancel')}</button><button class="btn primary" data-r="1">OK</button></div></div>`;
     bg.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b || e.target === bg) { const v = b && b.dataset.r === '1' ? bg.querySelector('#fr-in').value.trim() : null; bg.remove(); res(v); } });
     document.body.appendChild(bg); setTimeout(() => { const i = bg.querySelector('#fr-in'); i.focus(); i.select(); }, 50);
@@ -3594,6 +3600,7 @@ document.addEventListener('click', async e => {
     if (s.pending) await frRun(() => Fr.join(s.pending)); else render();
   } else if (a === 'fr-join') { await frRun(() => Fr.join(s.pending)); }
   else if (a === 'fr-decline') { Fr.edit(x => { x.pending = ''; x.pendingName = ''; }); render(); }
+  else if (a === 'fr-paste') frPaste();
   else if (a === 'fr-metric') { Fr.edit(x => { x.metric = t.dataset.v; }); render(); }
   else if (a === 'fr-member') frMember(t.dataset.key, t.dataset.id);
   else if (a === 'fr-invite') frInvite(t.dataset.key);
@@ -3611,7 +3618,20 @@ document.addEventListener('click', async e => {
   }
 }, true);
 // Name der Gruppe aus der Einladung nachladen (nur Anzeige)
-setTimeout(async () => { const s = Fr.st(); if (!s.pending || s.pendingName || !DB.ready()) return; try { const g = await Fr.peek(s.pending); Fr.edit(x => { x.pendingName = (g.meta && g.meta.n) || ''; }); if (S.tab === 'friends') render(); } catch (e) { if (e.status === 404) { Fr.edit(x => { x.pending = ''; }); toast(frT('Dieser Einladungslink ist nicht mehr gültig.', 'This invite link is no longer valid.')); render(); } } }, 1500);
+async function frPeekPending() { const s = Fr.st(); if (!s.pending || s.pendingName || !DB.ready()) return; try { const g = await Fr.peek(s.pending); Fr.edit(x => { x.pendingName = (g.meta && g.meta.n) || ''; }); if (S.tab === 'friends') render(); document.querySelectorAll('[data-inv-name]').forEach(el => { el.textContent = Fr.st().pendingName ? '„' + Fr.st().pendingName + '“' : ''; }); } catch (e) { if (e.status === 404) { Fr.edit(x => { x.pending = ''; }); toast(frT('Dieser Einladungslink ist nicht mehr gültig.', 'This invite link is no longer valid.')); render(); } } }
+setTimeout(frPeekPending, 1500);
+// Einladung in der installierten App einfügen: Auf dem iPhone öffnet ein Link immer Safari, nie die App vom
+// Home-Bildschirm (getrennter Speicher). Darum kopiert die Einladungsseite den Link, und hier wird er eingefügt.
+const frKeyFrom = t => { const m = /join=([A-Za-z0-9_-]{43})/.exec(String(t || '')) || /^\s*([A-Za-z0-9_-]{43})\s*$/.exec(String(t || '')); return m ? m[1] : ''; };
+async function frPaste() {
+  const T = frT; let txt = '';
+  try { txt = await navigator.clipboard.readText(); } catch (e) {}
+  let key = frKeyFrom(txt);
+  if (!key) { const v = await frPrompt(T('Einladungslink einfügen', 'Paste invite link'), '', T('Link aus der Einladung hier einfügen', 'Paste the link from the invite here'), 600); if (v === null) return; key = frKeyFrom(v); }
+  if (!key) { toast(T('Darin steckt kein Einladungslink.', 'That doesn\'t contain an invite link.')); return; }
+  if (Fr.st().groups.some(g => g.key === key)) { toast(T('Du bist schon in dieser Gruppe.', 'You are already in this group.')); S.tab = 'friends'; render(); return; }
+  Fr.edit(x => { x.pending = key; x.pendingName = ''; }); S.settings = false; S.tab = 'friends'; render(); window.scrollTo(0, 0); frPeekPending();
+}
 window.addEventListener('online', () => { if (S.tab === 'friends') render(); Fr.schedule(); });
 
 { const _r = render; render = function () { _r(); const m = document.getElementById('main'), t = hintsHTML(); if (m && t) m.insertAdjacentHTML('afterbegin', t); try { checkBadges(); } catch (e) {} try { Fr.schedule(); } catch (e) {} }; }
@@ -3687,7 +3707,17 @@ const Lic = {
     const keyForm = `<div class="lic-key"><input class="f" id="lic-in" placeholder="${T('Lizenzcode aus der Kauf-Mail', 'License key from your purchase email')}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn block" data-lic="act">${T('Freischalten', 'Unlock')}</button><div class="lic-err" id="lic-err"></div></div>`;
     const logo = `<div class="sp-logo">${icon('benchbb')}</div>`;
-    if (kind === 'welcome') ov.innerHTML = `<div class="lic-box">${logo}
+    if (kind === 'invite') {
+      const n = Fr.st().pendingName;
+      ov.innerHTML = `<div class="lic-box">${logo}
+      <div class="lic-h">📩 ${T('Du wurdest eingeladen!', 'You were invited!')}</div>
+      <div class="lic-p">${T('Tritt der Gruppe', 'Join the group')} <b data-inv-name>${n ? '„' + esc(n) + '“' : ''}</b> ${T('bei und vergleicht Abzeichen, Trainings und Bestwerte.', 'and compare badges, workouts and personal bests.')}</div>
+      <div class="lic-inv"><b>${T('Du hast die App schon?', 'Already have the app?')}</b>
+        <ol><li>${T('Tippe auf <b>„Einladung kopieren“</b>.', 'Tap <b>“Copy invite”</b>.')}</li><li>${T('Öffne deine App vom <b>Home-Bildschirm</b>.', 'Open your app from the <b>home screen</b>.')}</li><li>${T('Dort unter <b>Freunde</b> auf <b>„Einladungslink einfügen“</b> tippen.', 'Under <b>Friends</b>, tap <b>“Paste invite link”</b>.')}</li></ol>
+        <button class="btn primary block" data-lic="copyinv">${T('Einladung kopieren', 'Copy invite')}</button></div>
+      <div class="lic-inv"><b>${T('Neu hier?', 'New here?')}</b><div class="small t2" style="margin-bottom:12px;line-height:1.45">${T(`Teste die App ${LIC_CFG.trialHours / 24} Tage kostenlos und tritt der Gruppe direkt bei.`, `Try the app free for ${LIC_CFG.trialHours / 24} days and join the group right away.`)}</div>
+        <button class="btn block" data-lic="invnew">${T(`${LIC_CFG.trialHours / 24} Tage gratis testen`, `Try free for ${LIC_CFG.trialHours / 24} days`)}</button></div></div>`;
+    } else if (kind === 'welcome') ov.innerHTML = `<div class="lic-box">${logo}
       <div class="lic-h">${T('Willkommen!', 'Welcome!')}</div>
       <div class="lic-p">${T('Wie dürfen wir dich nennen?', 'What should we call you?')}</div>
       <input class="f" id="lic-name" placeholder="${T('Dein Vorname', 'Your first name')}" autocomplete="given-name" maxlength="30">
@@ -3711,6 +3741,13 @@ const Lic = {
       const b = e.target.closest('[data-lic]'); if (!b) return;
       const a = b.dataset.lic;
       if (a === 'buy') return this.buy();
+      if (a === 'copyinv') {
+        const url = 'https://' + FR_HOST + '/app.html#join=' + Fr.st().pending;
+        try { await navigator.clipboard.writeText(url); b.textContent = T('✓ Kopiert – jetzt deine App öffnen', '✓ Copied – now open your app'); }
+        catch (x) { b.outerHTML = `<input class="f" readonly value="${esc(url)}" onclick="this.select()" style="font-size:13px">`; }
+        return;
+      }
+      if (a === 'invnew') { this._inv = true; ov.remove(); return this.gate(); }
       if (a === 'close') return ov.remove();
       if (a === 'start') {
         const n = (ov.querySelector('#lic-name').value || '').trim().slice(0, 30);
@@ -3734,6 +3771,8 @@ const Lic = {
     const want = /[?&]lic\b/.test(location.search);
     if (want) history.replaceState(null, '', location.pathname);
     if (this.unlocked()) return;
+    // Einladungslink im Browser geöffnet: Kunden mit installierter App zum Home-Bildschirm schicken statt zum Kauf
+    if (!this._inv && !IS_INSTALLED && Fr.st().pending) return this.overlay('invite');
     if (want) return this.overlay(!this.st.trialStart ? 'welcome' : this.left() <= 0 ? 'locked' : 'unlock', true);
     if (!this.st.trialStart) return this.overlay('welcome');
     if (this.left() <= 0) return this.overlay('locked');
