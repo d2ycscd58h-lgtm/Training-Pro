@@ -1053,7 +1053,140 @@ const TOK_EN = [
   [/Max\. Gewicht/g, 'Max weight'], [/Max\. Wdh\./g, 'Max reps'], [/Minuten/g, 'Minutes'], [/ · Erinnerung /g, ' · Reminder '], [/Training/g, 'Workout'],
 ];
 
+BUILTIN.forEach(x => { x.de = x.name; });
 if (LANG === 'en') { BUILTIN.forEach(x => { if (NAME_EN[x.id]) x.name = NAME_EN[x.id]; }); Object.assign(DESC, DESC_EN); }
+/* Suche: Übungen werden auch über Synonyme, Muskeln, Geräte und den Namen in der anderen Sprache gefunden */
+const EX_KW = {
+  treadmill: 'laufen joggen gehen walking jogging run running cardio ausdauer lauf band treadmill incline walk steigung',
+  rower: 'rudern ruder rudergerät row rowing erg ergometer concept2 cardio ausdauer ganzkörper',
+  stepper: 'treppe treppensteigen stairmaster stair climber steps stufen cardio ausdauer',
+  bike: 'radfahren fahrrad ergometer heimtrainer spinning indoor cycling bike cycle rad cardio ausdauer',
+  bench: 'brust drücken flachbank bankdrücken chest press bench flat pecs brustmuskel trizeps',
+  benchbb: 'langhantel brust flachbank bankdrücken barbell bench press chest pecs stange bb',
+  incline: 'schrägbank schräg obere brust incline press upper chest bankdrücken',
+  fly: 'butterfly flys fliegende brust maschine pec deck chest fly machine pecs',
+  cablefly: 'kabel kabelzug crossover cable fly cable crossover brust chest fliegende seilzug',
+  dips: 'dips barren trizeps brust untere brust chest dips parallel bars bodyweight eigengewicht',
+  latpull: 'latzug lat rücken breit kabel pulldown lat pulldown back lats latissimus zug',
+  latnarrow: 'latzug eng schmal enger griff close grip narrow lat pulldown rücken back',
+  cablerow: 'rudern sitzend kabel seilzug cable row seated row low row rücken back mid back',
+  facepull: 'face pull facepull hintere schulter rear delt seil rope kabel rotatorenmanschette shoulder health',
+  deadlift: 'kreuzheben deadlift dl langhantel rücken beine po hamstrings back conventional heben',
+  backext: 'rückenstrecker hyperextension back extension unterer rücken lower back erector hyperextensions',
+  pullup: 'klimmzug klimmzüge pull up pullups chin rücken lat stange bodyweight eigengewicht obergriff',
+  squat: 'kniebeuge kniebeugen squat squats langhantel back squat beine quads oberschenkel po',
+  legpress: 'beinpresse leg press presse beine quads oberschenkel po maschine 45 grad',
+  legext: 'beinstrecker leg extension quadrizeps quads oberschenkel vorne maschine',
+  legcurl: 'beinbeuger liegend leg curl lying hamstrings oberschenkel hinten beinbizeps maschine',
+  lunge: 'ausfallschritt ausfallschritte lunge lunges beine po split squat einbeinig',
+  calf: 'wade waden wadenheben calf raise calves stehend standing gastrocnemius',
+  seatedcalf: 'wade waden sitzend wadenstrecker seated calf raise calves soleus',
+  ohp: 'schulterdrücken überkopfdrücken military press overhead press ohp shoulder press langhantel stehend',
+  ohpdb: 'schulterdrücken kurzhantel dumbbell shoulder press overhead schultern db',
+  lateral: 'seitheben seitliches heben lateral raise side raise seitliche schulter delts kurzhantel',
+  frontraise: 'frontheben front raise vordere schulter front delt kurzhantel',
+  reversefly: 'reverse butterfly reverse fly rear delt hintere schulter maschine reverse pec deck',
+  cablereversefly: 'reverse fly kabel cable rear delt hintere schulter seilzug',
+  curl: 'bizeps bizepscurl curls biceps curl kurzhantel dumbbell arme arm',
+  ezcurl: 'sz stange sz-curl ez bar curl bizeps biceps arme curls',
+  triceps: 'trizeps trizepsdrücken pushdown kabel triceps pushdown arme drücken',
+  tricepsone: 'trizeps einarmig single arm pushdown kabel triceps arme',
+  crunch: 'crunch crunches bauch sixpack abs bauchmuskeln situps',
+  legraise: 'beinheben liegend leg raise unterer bauch lower abs bauch',
+  abmachine: 'bauchmaschine bauch maschine ab crunch machine abs',
+  plank: 'plank unterarmstütz brett planke core rumpf bauch halten sekunden',
+  benchdb: 'kurzhantel bankdrücken dumbbell bench press db brust chest flachbank',
+  inclinebb: 'schrägbank langhantel incline barbell bench obere brust upper chest',
+  inclinedb: 'schrägbank kurzhantel incline dumbbell press obere brust upper chest db',
+  declinebench: 'negativ bankdrücken decline bench press untere brust lower chest',
+  smithbench: 'multipresse smith machine bankdrücken bench brust führung',
+  chestpress: 'brustpresse brust maschine chest press machine drücken sitzend',
+  inclinechestpress: 'schräge brustpresse incline chest press maschine obere brust',
+  dbfly: 'fliegende kurzhantel dumbbell fly flys brust chest flachbank',
+  inclinedbfly: 'schrägbank fliegende incline fly obere brust kurzhantel',
+  cablelowfly: 'kabel crossover von unten low to high cable fly obere brust seilzug',
+  pushup: 'liegestütz liegestütze push up pushups pushup brust bodyweight eigengewicht zuhause',
+  pullover: 'pullover kurzhantel dumbbell pullover brust lat überzug',
+  dbrow: 'kurzhantelrudern einarmig dumbbell row one arm row rücken lat bank',
+  tbarrow: 't-bar rudern t bar row tbar rücken landmine',
+  machinerow: 'rudermaschine sitzend machine row seated row rücken maschine',
+  chinup: 'klimmzug untergriff chin up chinups chin-ups bizeps rücken',
+  assistpullup: 'klimmzug unterstützung assisted pull up gegengewicht maschine band rücken',
+  latunder: 'latzug untergriff underhand reverse grip lat pulldown rücken bizeps',
+  latone: 'latzug einarmig single arm lat pulldown einseitig rücken',
+  straightarm: 'überzüge kabel straight arm pulldown pullover kabel lat rücken gestreckte arme',
+  shrug: 'shrugs schulterheben nacken trapez traps kurzhantel',
+  shrugbb: 'shrugs langhantel barbell shrug trapez traps nacken',
+  rackpull: 'rack pull rackpull teil kreuzheben oberer rücken partial deadlift',
+  goodmorning: 'good morning guten morgen unterer rücken hamstrings langhantel',
+  arnold: 'arnold press arnold drücken schulter kurzhantel rotation',
+  shoulderpress: 'schulterpresse maschine shoulder press machine schulterdrücken',
+  smithohp: 'multipresse schulterdrücken smith machine overhead press schultern',
+  cablelateral: 'seitheben kabel cable lateral raise seitliche schulter seilzug',
+  machinelateral: 'seitheben maschine lateral raise machine seitliche schulter',
+  reardelt: 'vorgebeugtes seitheben rear delt raise bent over hintere schulter kurzhantel',
+  uprightrow: 'aufrechtes rudern upright row kinnzug schulter trapez',
+  cablefront: 'frontheben kabel cable front raise vordere schulter',
+  hammercurl: 'hammer curl hammercurls hammer curls bizeps unterarm neutral grip',
+  bbcurl: 'langhantel curl barbell curl bizeps stange curls',
+  cablecurl: 'kabel curl cable curl bizeps seilzug',
+  preacher: 'scott curl scottcurls preacher curl bizeps bank larry scott',
+  conccurl: 'konzentrationscurl concentration curl bizeps sitzend einarmig',
+  inclinecurl: 'schrägbank curl incline curl bizeps kurzhantel',
+  machinecurl: 'bizepsmaschine bizeps maschine biceps curl machine',
+  ropepush: 'trizeps seil rope pushdown kabel triceps seilzug',
+  skull: 'french press skull crusher skullcrusher stirndrücken sz stange trizeps liegend',
+  overheadtri: 'trizeps über kopf overhead triceps extension nackendrücken kurzhantel kabel',
+  kickback: 'trizeps kickback kickbacks kurzhantel vorgebeugt triceps',
+  closebench: 'enges bankdrücken close grip bench press trizeps brust',
+  benchdip: 'bankdips bench dips trizeps bank eigengewicht zuhause',
+  tricepsmachine: 'trizepsmaschine triceps machine dip maschine trizeps',
+  wristcurl: 'unterarm handgelenk wrist curl forearm unterarmcurls griffkraft grip',
+  frontsquat: 'frontkniebeuge front squat kniebeuge vorne quads',
+  smithsquat: 'multipresse kniebeuge smith machine squat beine',
+  gobletsquat: 'goblet squat kniebeuge kurzhantel kettlebell beine',
+  hacksquat: 'hackenschmidt hack squat maschine kniebeuge beine quads',
+  bulgarian: 'bulgarische split kniebeuge bulgarian split squat ausfallschritt einbeinig po beine bss',
+  walklunge: 'ausfallschritte gehend walking lunges lunge beine po',
+  stepup: 'step up stepups aufsteigen bank box beine po',
+  rdl: 'rumänisches kreuzheben romanian deadlift rdl gestreckte beine stiff leg hamstrings po beinbeuger',
+  sumodl: 'sumo kreuzheben sumo deadlift breiter stand po beine innenseite',
+  seatedlegcurl: 'beinbeuger sitzend seated leg curl hamstrings oberschenkel hinten maschine',
+  hipthrust: 'hip thrust hipthrust hüftheben hüftstoß po glutes gesäß langhantel bank booty',
+  glutebridge: 'glute bridge beckenheben brücke po glutes gesäß boden',
+  abductor: 'abduktoren abduktion hüfte außen abductor machine po seitlich gesäß beine auseinander',
+  adductor: 'adduktoren adduktion oberschenkel innen adductor machine innenschenkel beine zusammen',
+  glutekick: 'glute kickback kabel cable kickback po glutes gesäß bein nach hinten',
+  glutemachine: 'kickback maschine po glute kickback machine gesäß glutes',
+  cableabduct: 'kabel abduktion stehend cable hip abduction po seitlich gesäß',
+  frogpump: 'frog pumps froschpumpe po glutes gesäß boden',
+  presscalf: 'wadenheben beinpresse calf press leg press waden calves',
+  hanglegraise: 'beinheben hängend hanging leg raise bauch abs stange unterer bauch',
+  cablecrunch: 'kabel crunch cable crunch bauch abs kniend seilzug',
+  situp: 'sit up situps sit-ups bauch abs aufrichten',
+  russiantwist: 'russian twist russische drehung seitlicher bauch obliques schräge bauchmuskeln',
+  bicyclecrunch: 'fahrrad crunch bicycle crunches bauch obliques radfahren',
+  sideplank: 'seitstütz side plank seitlicher bauch obliques halten sekunden core',
+  abroller: 'bauchroller ab wheel rollout ab roller bauch core',
+  mountain: 'mountain climber bergsteiger cardio bauch core hiit',
+  crosstrainer: 'crosstrainer elliptical ellipsentrainer cross trainer cardio ausdauer',
+  running: 'laufen joggen draußen outdoor running run jogging lauf cardio ausdauer',
+  jumprope: 'seilspringen springseil seil hüpfen jump rope skipping cardio',
+  stretching: 'dehnen dehnung mobility mobilität beweglichkeit stretching yoga warm up aufwärmen'
+};
+const CAT_KW = { Cardio: 'cardio ausdauer', Brust: 'brust chest', 'Rücken': 'rücken back', Beine: 'beine legs', Po: 'po gesäß glutes booty', Schultern: 'schultern schulter shoulders delts', Arme: 'arme arms', Bauch: 'bauch abs core', Eigene: 'eigene custom' };
+const exFold = s => String(s || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function exHay(x) {
+  if (x._h && x._hn === x.name) return x._h;
+  x._hn = x.name; x._h = exFold([x.de || x.name, x.name, NAME_EN[x.id] || '', x.cat, CAT_KW[x.cat] || '', EX_KW[x.id] || ''].join(' '));
+  x._hc = x._h.replace(/ /g, ''); return x._h;
+}
+function exSearch(list, q) {
+  const t = exFold(q).split(' ').filter(Boolean); if (!t.length) return list;
+  const hits = list.filter(x => { const h = exHay(x); return t.every(w => h.includes(w) || x._hc.includes(w)); });
+  const fq = t.join(' '), nm = x => exFold(x.name).includes(fq) || exFold(x.de).includes(fq) ? 0 : 1;
+  return hits.map((x, i) => [nm(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(a => a[2]);
+}
 function trText(t) {
   if (LANG !== 'en' || !t) return t;
   const s = t.trim(); if (!s) return t;
@@ -1378,7 +1511,7 @@ function sortByUse(items) { const c = useCounts(); return items.map((x, i) => [x
 function exListHTML(k) {
   const q = norm(S.q), list = allExercises();
   if (q) {
-    const hits = list.filter(x => norm(x.name).includes(q) || norm(x.cat).includes(q));
+    const hits = exSearch(list, q);
     return hits.length ? `<div class="grid">${hits.map(x => tileHTML(x, k)).join('')}</div>`
       : `<div class="empty small">Keine Übung „${esc(S.q)}“ gefunden.<br><button class="btn sm" data-act="new-ex" style="margin-top:10px">+ Als eigene Übung anlegen</button></div>`;
   }
@@ -1447,7 +1580,7 @@ function pickListHTML() {
   const r = routineById(S.redit), q = norm(S.pq), list = allExercises();
   const tile = x => { const on = r.exIds.includes(x.id);
     return `<button class="tile pick ${on ? 'on' : ''}" data-act="pick-toggle" data-id="${x.id}">${on ? `<span class="badge">${r.exIds.indexOf(x.id) + 1}.</span>` : ''}${icon(x.icon, 'ic')}<span class="nm">${esc(x.name)}</span></button>`; };
-  if (q) { const hits = list.filter(x => norm(x.name).includes(q) || norm(x.cat).includes(q)); return hits.length ? `<div class="grid">${hits.map(tile).join('')}</div>` : '<div class="empty small">Nichts gefunden.</div>'; }
+  if (q) { const hits = exSearch(list, q); return hits.length ? `<div class="grid">${hits.map(tile).join('')}</div>` : '<div class="empty small">Nichts gefunden.</div>'; }
   return CATS.map(cat => { const items = sortByUse(list.filter(x => (x.cat || 'Eigene') === cat)); return items.length ? `<h2>${cat === 'Eigene' ? 'Eigene Übungen' : cat}</h2><div class="grid">${items.map(tile).join('')}</div>` : ''; }).join('');
 }
 function viewPicker() {
