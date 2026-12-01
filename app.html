@@ -413,11 +413,16 @@
   .mm-bodies{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:var(--accent)}
   svg.bodymap{width:100%;display:block;max-height:360px}
   .bodymap .sil{fill:color-mix(in srgb,var(--text) 6%,transparent);stroke:color-mix(in srgb,var(--text) 24%,transparent);stroke-width:1}
-  .bodymap .hair{fill:color-mix(in srgb,var(--text) 11%,transparent)}
+  .bodymap .hair{fill:color-mix(in srgb,var(--text) 26%,transparent);stroke:color-mix(in srgb,var(--text) 34%,transparent);stroke-width:.6}
   .bodymap .m{fill:color-mix(in srgb,var(--text) 7%,transparent);stroke:color-mix(in srgb,var(--text) 30%,transparent);stroke-width:.8;cursor:pointer;transition:fill .3s}
   .bodymap .m.l1,.mm-leg i.l1{fill:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 35%,transparent)}
   .bodymap .m.l2,.mm-leg i.l2{fill:color-mix(in srgb,var(--accent) 68%,transparent);background:color-mix(in srgb,var(--accent) 68%,transparent)}
   .bodymap .m.l3,.mm-leg i.l3{fill:var(--accent);background:var(--accent)}
+  .bodymap .hand{fill:color-mix(in srgb,var(--text) 13%,transparent);stroke:color-mix(in srgb,var(--text) 34%,transparent);stroke-width:.9}
+  .bodymap .m.on{stroke:color-mix(in srgb,#0b3d2a 45%,transparent)}
+  .mm-leg{align-items:center}.mm-l0{white-space:nowrap}
+  .mm-grad{flex:1;max-width:220px;min-width:150px}.mm-bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#aadaff,#48c4d6 40%,#22c55e)}
+  .mm-gl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
   .bodymap .ln{fill:none;stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:.8;pointer-events:none}
   .mm-lab{text-align:center;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .mm-seg{margin-bottom:10px}
@@ -1506,11 +1511,17 @@ const BODY = (() => {
     const M = view === 'front' ? FRONT : BACK, [hx, hy] = P[g].head;
     let s = `<svg class="bodymap" viewBox="22 2 156 410" role="img" aria-hidden="true"><path class="sil" d="${outline(g)}"/><ellipse class="sil" cx="100" cy="27" rx="${hx}" ry="${hy}"/>`;
     if (g === 'f') s += view === 'front' ? `<path class="hair" d="M100 7C87 7 81 17 82 30L81 58C85 61 89 59 88 54L87 31C87 21 92 15 100 15C108 15 113 21 113 31L112 54C111 59 115 61 119 58L118 30C119 17 113 7 100 7Z"/>` : `<path class="hair" d="M100 7C87 7 81 17 82 30L80 60C90 66 110 66 120 60L118 30C119 17 113 7 100 7Z"/>`;
-    else if (g === 'm') s += view === 'front' ? `<path class="hair" d="M86 22C86 8 114 8 114 22C110 15 90 15 86 22Z"/>` : `<path class="hair" d="M85 26C84 7 116 7 115 26C112 33 88 33 85 26Z"/>`;
+    else if (g === 'm') s += view === 'front' ? `<path class="hair" d="M85.5 27C84 11 92 7 100 7C108 7 116 11 114.5 27C113.5 22 112 18 108 17C103 19 97 19 92 17C88 18 86.5 22 85.5 27Z"/>` : `<path class="hair" d="M85.5 30C84 11 92 7 100 7C108 7 116 11 114.5 30C110 34 90 34 85.5 30Z"/>`;
+    // Hände: Handfläche mit Daumen und Fingerlinien
+    const HAND = [[34, 205], [31, 213], [30, 225], [31, 236], [35, 244], [41, 244.5], [44, 238], [45.5, 226], [46.5, 218], [49, 214], [47, 208]];
+    const FING = [[35, 230, 242], [38, 231, 244], [41, 230, 242.5]];
+    const hl = HAND.map(p => armT(g, p)), hr = mirror(hl);
+    s += `<path class="hand" d="${smooth(hl)}"/><path class="hand" d="${smooth(hr)}"/>`;
+    FING.forEach(([x, y1, y2]) => { const [a1, b1] = armT(g, [x, y1]), [a2, b2] = armT(g, [x, y2]); s += `<path class="ln" d="M${f1(a1)} ${y1}L${f1(a2)} ${b2}M${f1(200 - a1)} ${y1}L${f1(200 - a2)} ${b2}"/>`; });
     Object.entries(M).forEach(([n, pts]) => {
       const base = n === 'chest' && g === 'f' ? CHEST_F : n === 'chest' && g === 'd' ? CHEST_D : pts;
-      const [a, b] = shape(g, n, base), c = fill[n] || '';
-      s += `<path data-m="${n}" class="m ${c}" d="${smooth(a)}"/><path data-m="${n}" class="m ${c}" d="${smooth(b)}"/>`;
+      const [a, b] = shape(g, n, base), c = fill[n] || '', st = c.startsWith('#') ? ` style="fill:${c}"` : '', cl = st ? 'on' : c;
+      s += `<path data-m="${n}" class="m ${cl}"${st} d="${smooth(a)}"/><path data-m="${n}" class="m ${cl}"${st} d="${smooth(b)}"/>`;
     });
     if (view === 'front') { s += `<path class="ln" d="M100 120V204"/>`; if (g === 'm') [140, 160, 180].forEach(y => { const w = 12 * kAt(g, y); s += `<path class="ln" d="M${f1(100 - w)} ${y}Q100 ${y + 3} ${f1(100 + w)} ${y}"/>`; }); }
     else s += `<path class="ln" d="M100 116V200"/>`;
@@ -1546,9 +1557,17 @@ function muscleSets(days) {
   return out;
 }
 const musLevel = perWeek => perWeek <= 0 ? '' : perWeek < 4 ? 'l1' : perWeek < 10 ? 'l2' : 'l3';
+// Farbverlauf: hellblau (wenig) → türkis → grün (gut trainiert, ab 10 Sätzen pro Woche)
+const MUS_STOPS = [[0, [170, 218, 255]], [4, [72, 196, 214]], [10, [34, 197, 94]]];
+function musColor(v) {
+  if (!(v > 0)) return ''; v = Math.min(v, 10);
+  for (let i = 1; i < MUS_STOPS.length; i++) if (v <= MUS_STOPS[i][0]) { const [x0, c0] = MUS_STOPS[i - 1], [x1, c1] = MUS_STOPS[i], t = (v - x0) / (x1 - x0);
+    return '#' + c0.map((c, j) => Math.round(c + (c1[j] - c) * t).toString(16).padStart(2, '0')).join(''); }
+  return '#22c55e';
+}
 function muscleMapHTML() {
   const days = PREF.mmDays === 30 ? 30 : 7, sets = muscleSets(days), wk = days / 7, fill = {};
-  Object.entries(sets).forEach(([m, v]) => fill[m] = musLevel(v / wk));
+  Object.entries(sets).forEach(([m, v]) => fill[m] = musColor(v / wk));
   const g = PREF.body || 'd', main = ['chest', 'lats', 'midback', 'fdelt', 'sdelt', 'rdelt', 'biceps', 'triceps', 'abs', 'glutes', 'quads', 'hams', 'calves'];
   const low = main.filter(m => !(sets[m] / wk >= 4)).map(musName);
   const any = Object.keys(sets).length;
@@ -1556,8 +1575,8 @@ function muscleMapHTML() {
   if (!PREF.body) h += `<div class="mm-ask"><b>${tx('Welches Körperbild möchtest du sehen?', 'Which body should we show?')}</b><div class="seg" style="margin-top:8px">${[['m', tx('Mann', 'Male')], ['f', tx('Frau', 'Female')], ['d', tx('Divers', 'Diverse')]].map(([v, l]) => `<button data-act="mm-body" data-v="${v}">${l}</button>`).join('')}</div></div>`;
   h += `<div class="seg mm-seg">${[[7, tx('7 Tage', '7 days')], [30, tx('30 Tage', '30 days')]].map(([v, l]) => `<button data-act="mm-days" data-v="${v}" class="${days === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="mm-bodies"><div><div class="mm-lab">${tx('Vorne', 'Front')}</div>${BODY.svg(g, 'front', fill)}</div><div><div class="mm-lab">${tx('Hinten', 'Back')}</div>${BODY.svg(g, 'back', fill)}</div></div>
-    <div class="mm-leg"><span><i class="l0"></i>${tx('nicht trainiert', 'not trained')}</span><span><i class="l1"></i>${tx('wenig', 'a little')}</span><span><i class="l2"></i>${tx('gut', 'good')}</span><span><i class="l3"></i>${tx('viel', 'a lot')}</span></div>
-    <div class="small muted" style="text-align:center;margin-top:2px">${tx('Sätze pro Woche je Muskel: wenig unter 4, gut 4–9, viel ab 10. Tippe auf einen Muskel.', 'Sets per week per muscle: a little below 4, good 4–9, a lot 10+. Tap a muscle.')}</div>`;
+    <div class="mm-leg"><span class="mm-l0"><i class="l0"></i>${tx('nicht trainiert', 'not trained')}</span><div class="mm-grad"><div class="mm-bar"></div><div class="mm-gl"><span>${tx('wenig', 'a little')}</span><span>${tx('gut trainiert', 'well trained')}</span></div></div></div>
+    <div class="small muted" style="text-align:center;margin-top:2px">${tx('Farbe nach Sätzen pro Woche: von hellblau bis grün ab 10 Sätzen. Tippe auf einen Muskel.', 'Colour by sets per week: light blue up to green at 10+ sets. Tap a muscle.')}</div>`;
   if (any && low.length) h += `<div class="mm-low"><b>${tx('Zu kurz gekommen', 'Needs more work')}:</b> ${low.map(esc).join(', ')}</div>`;
   if (!any) h += `<div class="mm-low">${tx('Noch keine Sätze in diesem Zeitraum. Sobald du trainierst, färben sich die Muskeln ein.', 'No sets in this period yet. Once you train, the muscles light up.')}</div>`;
   if (PREF.body) h += `<button class="linkbtn small mm-chg" data-act="mm-body-ask">${tx('Körperbild ändern', 'Change body')}</button>`;
