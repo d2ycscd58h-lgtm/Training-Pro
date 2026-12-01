@@ -424,6 +424,7 @@
   .mm-grad{flex:1;max-width:220px;min-width:150px}.mm-bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#aadaff,#48c4d6 40%,#22c55e)}
   .mm-gl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
   .bodymap .face{fill:color-mix(in srgb,var(--text) 22%,transparent);stroke:none}.bodymap .face.fl{fill:none;stroke:color-mix(in srgb,var(--text) 30%,transparent);stroke-width:.7;stroke-linecap:round}
+  .pause-hint{margin-top:8px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);font-size:13.5px;line-height:1.4;color:var(--text-2)}
   .bodymap .ln{fill:none;stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:.8;pointer-events:none}
   .mm-lab{text-align:center;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .mm-seg{margin-bottom:10px}
@@ -1339,7 +1340,7 @@ function getEntry(k, exId, create) {
 // most recent earlier day where this exercise was logged
 function previous(exId, beforeKey) {
   const keys = sortedDayKeys().filter(k => k < beforeKey);
-  for (const k of keys) { const e = S.days[k].entries.find(x => x.exId === exId); if (e && validSets(e.sets).length) return { date: k, sets: validSets(e.sets) }; }
+  for (const k of keys) { const e = S.days[k].entries.find(x => x.exId === exId); if (e && validSets(e.sets).length) return { date: k, sets: validSets(e.sets), exId, gap: Math.round((new Date(beforeKey + 'T12:00') - new Date(k + 'T12:00')) / 864e5) }; }
   return null;
 }
 const workSets = sets => validSets(sets).filter(s => !s.wu);
@@ -1431,8 +1432,13 @@ setInterval(() => { document.querySelectorAll('[data-timer]').forEach(el => { co
 const topSet = sets => (workSets(sets).length ? workSets(sets) : validSets(sets)).reduce((b, s) => { const v = e1rm(s.w, s.r) ?? (s.r || 0) / 1000; return !b || v > b.v ? { ...s, v } : b; }, null);
 const volume = (sets, exId) => workSets(sets).reduce((a, s) => a + (effW(exId, s.w) || 0) * (s.r || 0), 0);
 function suggestion(prev) {
-  const t = setTarget(workSets(prev.sets)[0], prev.exId); if (!t) return '';
-  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${isTime(prev.exId) ? 'Sek.' : 'Wdh.'}</b> im 1. Satz <span class="small t2">– Ziele für jeden Satz stehen unten</span>`;
+  const t = setTarget(workSets(prev.sets)[0], prev.exId, prev.gap); if (!t) return '';
+  const tm = isTime(prev.exId), wk = Math.round(prev.gap / 7), pause = t.back ? `<div class="pause-hint">💪 ${prev.gap > PAUSE_LESS
+      ? (tm ? tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Zeit. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% less time. From your next workout you progress again.`)
+        : t.w == null ? tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Wiederholungen. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% fewer reps. From your next workout you progress again.`)
+        : tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Gewicht. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% less weight. From your next workout you progress again.`))
+      : tx(`Willkommen zurück! Nach ${wk} Wochen Pause ist das Ziel heute, die Werte vom letzten Mal zu schaffen. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off, today's goal is to match last time. From your next workout you progress again.`)}</div>` : '';
+  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${tm ? tx('Sek.', 's') : 'Wdh.'}</b> im 1. Satz <span class="small t2">– Ziele für jeden Satz stehen unten</span>${pause}`;
 }
 
 /* ================= Muskelkarte: Körperbild (Mann / Frau / Divers) ================= */
@@ -2043,12 +2049,17 @@ function goalInfo(k) {
   modal({ title: (en ? g.en : g.de)[0], body: `<div class="gi">${rows}</div><div class="lab" style="margin-top:14px">${en ? 'Why it works' : 'Warum das funktioniert'}</div><div class="small t2" style="line-height:1.5">${en ? I.whyEn : I.whyDe}</div>`, ok: 'OK' });
 }
 const goalOf = () => GOALS[PREF.goal] || GOALS.hyp;
-function setTarget(p, exId) {
+// Nach einer Pause wird nicht gesteigert: über 14 Tage = Werte vom letzten Mal, über 28 Tage = etwa 10 % weniger
+const PAUSE_SAME = 14, PAUSE_LESS = 28;
+function setTarget(p, exId, gap) {
   if (!p || p.r == null) return null;
-  if (isTime(exId)) return { w: p.w > 0 ? p.w : null, r: p.r + (+PREF.holdStep || 5) };
+  const back = gap > PAUSE_SAME, less = gap > PAUSE_LESS;
+  if (isTime(exId)) return { w: p.w > 0 ? p.w : null, r: back ? Math.max(5, Math.round(p.r * (less ? .9 : 1))) : p.r + (+PREF.holdStep || 5), back };
   const r = p.r, w = p.w, G = goalOf();
-  if (w == null || w <= 0) return { w: null, r: r + 1 };
+  if (w == null || w <= 0) return { w: null, r: back ? Math.max(1, Math.round(r * (less ? .9 : 1))) : r + 1, back };
   const step = w >= 20 ? 2.5 : 1;
+  if (less) return { w: Math.max(step, Math.floor(w * .9 / step) * step), r, back };
+  if (back) return { w, r, back };
   if (r >= G.hi) return { w: Math.round((w + step) * 10) / 10, r: G.lo };
   return { w, r: r + 1 };
 }
@@ -2072,7 +2083,7 @@ function setRow(exId, s, i, prev, best, all) {
   const wi = before.filter(x => !x.wu).length, ai = before.filter(x => x.wu).length;
   const prevW = prev ? workSets(prev.sets) : [], prevA = prev ? wuSets(prev.sets) : [];
   const p = s.wu ? prevA[ai] : prevW[wi];
-  const t = s.wu ? null : setTarget(prevW.length ? (prevW[wi] || prevW[prevW.length - 1]) : null, exId);
+  const t = s.wu ? null : setTarget(prevW.length ? (prevW[wi] || prevW[prevW.length - 1]) : null, exId, prev && prev.gap);
   const U = isTime(exId) ? 'Sek.' : 'Wdh.';
   const cw = num(s.w), cr = num(s.r);
   const cur = scoreOf(exId, cw, cr), pv = p ? scoreOf(exId, p.w, p.r) : null, curRaw = isTime(exId) ? null : e1rm(cw, cr);
@@ -3676,12 +3687,12 @@ function addSet(focus) {
   const last = e.sets[e.sets.length - 1];
   const prev = previous(S.ex, S.day);
   const pv = prev && prev.sets[e.sets.length];
-  const tg = setTarget(prevSetFor(prev, e.sets.length));
+  const tg = setTarget(prevSetFor(prev, e.sets.length), S.ex, prev && prev.gap);
   const n = e.sets.length, prevWuCount = prev ? wuSets(prev.sets).length : 0;
   if (prev && n < prevWuCount && e.sets.every(x => x.wu)) { const pw = wuSets(prev.sets)[n]; e.sets.push({ w: pw.w, r: null, wu: true }); }
   else {
     const prevW = prev ? workSets(prev.sets) : [], wi = e.sets.filter(x => !x.wu).length;
-    const t2 = setTarget(prevW.length ? (prevW[wi] || prevW[prevW.length - 1]) : null);
+    const t2 = setTarget(prevW.length ? (prevW[wi] || prevW[prevW.length - 1]) : null, S.ex, prev && prev.gap);
     const lastWork = [...e.sets].reverse().find(x => !x.wu);
     e.sets.push({ w: t2 && t2.w != null ? t2.w : (lastWork ? lastWork.w : (pv ? pv.w : null)), r: null });
   }
