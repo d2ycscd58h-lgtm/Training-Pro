@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scheiben-Rechner: Welche Hantelscheiben auf die Stange? | Trainingstagebuch</title>
+<meta name="description" content="Kostenloser Scheiben-Rechner: Gib dein Zielgewicht ein und sieh sofort, welche Hantelscheiben du pro Seite auf die Langhantel packen musst.">
+<link rel="canonical" href="https://meintrainingstagebuch.com/rechner/scheiben-rechner.html"><link rel="alternate" hreflang="de" href="https://meintrainingstagebuch.com/rechner/scheiben-rechner.html"><link rel="alternate" hreflang="en" href="https://meintrainingstagebuch.com/en/calculators/plate-calculator.html"><link rel="alternate" hreflang="x-default" href="https://meintrainingstagebuch.com/rechner/scheiben-rechner.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Trainingstagebuch">
+<meta property="og:title" content="Scheiben-Rechner: Welche Hantelscheiben auf die Stange? | Trainingstagebuch"><meta property="og:description" content="Kostenloser Scheiben-Rechner: Gib dein Zielgewicht ein und sieh sofort, welche Hantelscheiben du pro Seite auf die Langhantel packen musst."><meta property="og:url" content="https://meintrainingstagebuch.com/rechner/scheiben-rechner.html">
+<meta property="og:image" content="https://meintrainingstagebuch.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1012">
+<style>
+:root{--accent:#3987e5}*{box-sizing:border-box}
+html,body{margin:0;background:#0f1012;color:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#7fb3f0}a:hover{color:#a9cdf6}
+.w{max-width:860px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(15,16,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1f2125}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px;max-width:1080px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#f2f3f5;font-size:16px}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav{display:flex;align-items:center;gap:16px;font-size:15px}nav a{color:#c9cdd3;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:13px;font-weight:700;font-size:16px;text-decoration:none;background:var(--accent);color:#fff!important;border:0;cursor:pointer}
+.btn.sm{height:36px;padding:0 13px;font-size:14px;border-radius:10px}
+.crumbs{font-size:13px;color:#8b9098;margin:22px 0 6px}.crumbs a{color:#8b9098;text-decoration:none}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 14px}
+h2{font-size:22px;margin:34px 0 10px;letter-spacing:-.01em}h3{font-size:18px;margin:22px 0 8px}
+p,li{line-height:1.65;color:#d3d6db;font-size:16.5px}ul{padding-left:20px}
+.lead{font-size:18px;color:#c9cdd3}.meta{font-size:13px;color:#8b9098}
+.hero{display:flex;gap:22px;align-items:center;margin:8px 0 8px}
+.fig{flex:none;width:120px;height:120px;border-radius:26px;background:#16181b;border:1px solid #23262b;display:grid;place-items:center;color:var(--accent)}
+svg.ex{display:block;overflow:visible}svg.ex .fg{fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+svg.ex .hd{fill:currentColor}svg.ex .eq{fill:none;stroke:#8b9098;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}svg.ex .eqf{fill:#8b9098}svg.ex .gr{stroke:#2c2f35;stroke-width:2}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.facts div{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:12px;color:#8b9098;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #23262b;color:#d3d6db}th{color:#8b9098;font-weight:600;font-size:13px}
+.cta{margin:34px 0;padding:24px;border-radius:22px;background:linear-gradient(180deg,rgba(57,135,229,.18),rgba(57,135,229,.05));border:1px solid rgba(57,135,229,.35)}
+.cta h2{margin-top:0}.cta p{margin:0 0 16px}.cta small{display:block;margin-top:10px;color:#8b9098}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:16px;background:#16181b;border:1px solid #23262b;text-decoration:none;color:#e7e9ec!important;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
+.tile svg{color:var(--accent)}.tile:hover{border-color:#3a3e45}
+.cards{display:grid;gap:12px;margin:14px 0}.card{display:block;padding:18px;border-radius:16px;background:#16181b;border:1px solid #23262b;text-decoration:none}
+.card b{display:block;color:#f2f3f5;font-size:17px;margin:4px 0 6px}.card span{color:#a3a8b0;font-size:15px;line-height:1.5}
+details{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.chips a{padding:7px 12px;border-radius:99px;background:#16181b;border:1px solid #23262b;text-decoration:none;color:#d3d6db;font-size:14px}
+.calc{background:#16181b;border:1px solid #23262b;border-radius:20px;padding:20px;margin:18px 0}
+.calc label{display:block;font-size:13px;color:#8b9098;font-weight:600;margin:0 0 6px}
+.calc input,.calc select{width:100%;height:50px;border-radius:12px;border:1px solid #2c2f35;background:#0f1012;color:#f2f3f5;font-size:20px;font-weight:700;padding:0 14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.res{margin-top:16px;padding:18px;border-radius:16px;background:rgba(57,135,229,.12);border:1px solid rgba(57,135,229,.35);text-align:center}
+.res .big{font-size:44px;font-weight:800;letter-spacing:-.02em;color:#fff}.res small{color:#a3a8b0}
+.plates label.pl{display:inline-flex;align-items:center;gap:6px;margin:0 12px 8px 0;font-size:15px;color:#d3d6db;font-weight:600}.plates label.pl input{width:20px;height:20px}
+.bar{display:flex;align-items:center;justify-content:center;gap:3px;min-height:150px;margin:10px 0}
+.bar .rod{height:10px;width:70px;background:#8b9098;border-radius:3px}.bar .sl{height:22px;width:16px;background:#a3a8b0;border-radius:3px}
+.bar .p{border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;writing-mode:vertical-rl}
+footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}footer a{color:#a3a8b0;margin-right:16px}
+@media(max-width:600px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}nav .hm{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Scheiben brauche ich für 100 kg?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer 20-kg-Stange kommen pro Seite 40 kg drauf, z. B. 1 × 25 kg + 1 × 15 kg oder 2 × 20 kg."}}, {"@type": "Question", "name": "Zählen die Verschlüsse mit?", "acceptedAnswer": {"@type": "Answer", "text": "Normale Federverschlüsse wiegen kaum etwas und werden meist nicht mitgezählt. Wettkampfverschlüsse wiegen je 2,5 kg."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scheiben-Rechner", "url": "https://meintrainingstagebuch.com/rechner/scheiben-rechner.html", "description": "Kostenloser Scheiben-Rechner: Gib dein Zielgewicht ein und sieh sofort, welche Hantelscheiben du pro Seite auf die Langhantel packen musst.", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meintrainingstagebuch.com/"}, {"@type": "ListItem", "position": 2, "name": "Rechner", "item": "https://meintrainingstagebuch.com/rechner/"}, {"@type": "ListItem", "position": 3, "name": "Scheiben-Rechner", "item": "https://meintrainingstagebuch.com/rechner/scheiben-rechner.html"}]}</script>
+</head>
+<body>
+<header><div class="w">
+  <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
+  <nav><a href="/uebungen/">Übungen</a><a class="hm" href="/ratgeber/">Ratgeber</a><a class="hm" href="/rechner/">Rechner</a><a class="hm" href="/en/calculators/plate-calculator.html" hreflang="en">English</a><a class="btn sm" href="/app.html">Gratis testen</a></nav>
+</div></header>
+<main class="w">
+<div class="crumbs"><a href="/">Startseite</a> › <a href="/rechner/">Rechner</a> › Scheiben-Rechner</div><h1>Scheiben-Rechner: Welche Scheiben auf die Stange?</h1><p class="lead">Zielgewicht eingeben, Stange wählen und sofort sehen, welche Hantelscheiben pro Seite drauf müssen, ohne Kopfrechnen zwischen den Sätzen.</p>
+<div class="calc" id="pc"><div class="row"><div><label for="t">Zielgewicht (kg)</label><input id="t" type="number" inputmode="decimal" min="0" step="1.25" value="100"></div>
+<div><label for="b">Stange</label><select id="b"><option value="20">Langhantel 20 kg</option><option value="15">Frauenstange 15 kg</option><option value="10">SZ-Stange 10 kg</option><option value="7">SZ-Stange 7 kg</option><option value="0">ohne Stange</option></select></div></div>
+<label>Verfügbare Scheiben</label><div class="plates"><label class="pl"><input type="checkbox" value="25" checked> 25 kg</label><label class="pl"><input type="checkbox" value="20" checked> 20 kg</label><label class="pl"><input type="checkbox" value="15" checked> 15 kg</label><label class="pl"><input type="checkbox" value="10" checked> 10 kg</label><label class="pl"><input type="checkbox" value="5" checked> 5 kg</label><label class="pl"><input type="checkbox" value="2.5" checked> 2,5 kg</label><label class="pl"><input type="checkbox" value="1.25" checked> 1,25 kg</label></div><div class="bar" id="bar"></div><div class="res" id="pout"></div></div>
+<div class="cta"><h2>Jedes Training ein bisschen stärker</h2><p>Das Trainingstagebuch zeigt dir bei jeder Übung sofort, was du letztes Mal geschafft hast, und schlägt dir das Ziel für heute vor. Über 100 Übungen mit Animation, Abzeichen und Rangliste mit Freunden.</p><a class="btn" href="/app.html">7 Tage gratis testen</a><small>Kein Abo · kein Konto · danach einmalig 4,99 €</small></div><h2>So funktioniert der Scheiben-Rechner</h2><p>Vom Zielgewicht wird das Gewicht der Stange abgezogen, der Rest wird gleichmäßig auf beide Seiten verteilt, mit möglichst wenigen und großen Scheiben. Fehlen dir bestimmte Scheiben im Studio, nimm sie einfach aus der Auswahl.</p>
+<h2>Wie schwer ist eine Langhantelstange?</h2><p>Eine olympische Langhantel wiegt 20 kg, die Frauenstange 15 kg. SZ-Stangen wiegen meist 7–10 kg, kurze Stangen oft nur 5–10 kg. Im Zweifel steht das Gewicht auf der Stange oder du fragst im Studio nach.</p><h2>Häufige Fragen</h2><details><summary>Wie viele Scheiben brauche ich für 100 kg?</summary><p>Mit einer 20-kg-Stange kommen pro Seite 40 kg drauf, z. B. 1 × 25 kg + 1 × 15 kg oder 2 × 20 kg.</p></details><details><summary>Zählen die Verschlüsse mit?</summary><p>Normale Federverschlüsse wiegen kaum etwas und werden meist nicht mitgezählt. Wettkampfverschlüsse wiegen je 2,5 kg.</p></details>
+<h2>Kostenlose Rechner</h2><div class="chips"><a href="/rechner/1rm-rechner.html">1RM-Rechner</a><a href="/uebungen/">Übungen</a></div>
+</main>
+<footer><div class="w">
+<p style="margin:0 0 10px;font-size:13px;color:#8b9098">Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen abbrechen und ärztlichen Rat einholen.</p>
+<a href="/">Trainingstagebuch</a><a href="/uebungen/">Übungen</a><a href="/ratgeber/">Ratgeber</a><a href="/rechner/">Rechner</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+</div></footer>
+<script>
+(function(){
+var LANG=document.documentElement.lang, de=LANG==='de';
+function num(v){return parseFloat(String(v).replace(',','.'))}
+function fmt(n){var r=Math.round(n*2)/2;return de?String(r).replace('.',','):String(r)}
+function fx(n){var r=Math.round(n*100)/100;return de?String(r).replace('.',','):String(r)}
+var orm=document.getElementById('orm');
+if(orm){
+  var w=document.getElementById('w'),r=document.getElementById('r'),out=document.getElementById('out'),tb=document.getElementById('tb'),gl=document.getElementById('goals');
+  var P=[[100,1],[95,2],[90,4],[85,6],[80,8],[75,10],[70,12],[65,15],[60,20],[55,24],[50,30]];
+  function calc(){
+    var W=num(w.value),R=Math.round(num(r.value));
+    if(!(W>0)||!(R>=1)||R>30){out.innerHTML='<small>'+(de?'Gewicht und Wiederholungen (1–30) eingeben':'Enter weight and reps (1–30)')+'</small>';tb.innerHTML='';gl.innerHTML='';return}
+    var m=R===1?W:(W*(1+R/30)+(R<37?W*36/(37-R):W*(1+R/30)))/2;
+    out.innerHTML='<div class="big">'+fmt(m)+' kg</div><small>'+(de?'geschätztes Maximalgewicht (1RM)':'estimated one rep max (1RM)')+'</small>';
+    tb.innerHTML='<tr><th>%</th><th>'+(de?'Gewicht':'Weight')+'</th><th>'+(de?'ca. Wiederholungen':'approx. reps')+'</th></tr>'+P.map(function(p){return '<tr><td>'+p[0]+' %</td><td><b>'+fmt(m*p[0]/100)+' kg</b></td><td>'+p[1]+'</td></tr>'}).join('');
+    var G=de?[['Kraft (3–5 Wdh.)',.85,.9],['Muskelaufbau (6–12 Wdh.)',.7,.8],['Kraftausdauer (12–20 Wdh.)',.55,.65]]:[['Strength (3–5 reps)',.85,.9],['Muscle growth (6–12 reps)',.7,.8],['Endurance (12–20 reps)',.55,.65]];
+    gl.innerHTML=G.map(function(g){return '<tr><td>'+g[0]+'</td><td><b>'+fmt(m*g[1])+'–'+fmt(m*g[2])+' kg</b></td></tr>'}).join('');
+  }
+  w.oninput=r.oninput=calc;calc();
+}
+var pc=document.getElementById('pc');
+if(pc){
+  var t=document.getElementById('t'),b=document.getElementById('b'),o=document.getElementById('pout'),bar=document.getElementById('bar');
+  var C={25:'#d94040',20:'#3a6fd8',15:'#e0b020',10:'#2f9e5a',5:'#e8e8e8',2.5:'#d94040',1.25:'#9aa0a8',0.5:'#9aa0a8'};
+  function calc2(){
+    var T=num(t.value),B=num(b.value),av=[].slice.call(document.querySelectorAll('.plates input:checked')).map(function(i){return num(i.value)}).sort(function(a,b){return b-a});
+    if(!(T>0)){o.innerHTML='';bar.innerHTML='';return}
+    if(T<B){o.innerHTML='<small>'+(de?'Das Zielgewicht ist leichter als die Stange.':'Target is lighter than the bar.')+'</small>';bar.innerHTML='';return}
+    var side=(T-B)/2,rest=side,use=[];
+    av.forEach(function(p){while(rest>=p-1e-9){use.push(p);rest=Math.round((rest-p)*1000)/1000}});
+    var got=B+2*(side-rest);
+    var cnt={};use.forEach(function(p){cnt[p]=(cnt[p]||0)+1});
+    var list=Object.keys(cnt).sort(function(a,b){return b-a}).map(function(p){return cnt[p]+' × '+fx(+p)+' kg'}).join(' + ');
+    o.innerHTML='<div class="big" style="font-size:26px">'+(list||(de?'keine Scheiben':'no plates'))+'</div><small>'+(de?'pro Seite':'per side')+(rest>0?' · '+(de?'erreichbar: ':'closest: ')+fx(got)+' kg':' · '+(de?'genau ':'exactly ')+fx(got)+' kg')+'</small>';
+    var h=function(p){return 50+p*4}, side_html=use.map(function(p){return '<div class="p" style="height:'+h(p)+'px;width:'+(p>=10?22:16)+'px;background:'+C[p]+(p==5?';color:#222':'')+'">'+fx(p)+'</div>'});
+    bar.innerHTML=side_html.slice().reverse().join('')+'<div class="sl"></div><div class="rod"></div><div class="sl"></div>'+side_html.join('');
+  }
+  [t,b].forEach(function(e){e.oninput=calc2});[].forEach.call(document.querySelectorAll('.plates input'),function(e){e.onchange=calc2});calc2();
+}
+})();
+</script>
+</body>
+</html>

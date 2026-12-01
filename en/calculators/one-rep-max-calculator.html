@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Rep Max Calculator (1RM): Free &amp; Instant | Trainingstagebuch</title>
+<meta name="description" content="Free one rep max calculator: estimate your 1RM from weight and reps and get training weights for strength, muscle growth and endurance.">
+<link rel="canonical" href="https://meintrainingstagebuch.com/en/calculators/one-rep-max-calculator.html"><link rel="alternate" hreflang="en" href="https://meintrainingstagebuch.com/en/calculators/one-rep-max-calculator.html"><link rel="alternate" hreflang="de" href="https://meintrainingstagebuch.com/rechner/1rm-rechner.html"><link rel="alternate" hreflang="x-default" href="https://meintrainingstagebuch.com/rechner/1rm-rechner.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Trainingstagebuch">
+<meta property="og:title" content="One Rep Max Calculator (1RM): Free &amp; Instant | Trainingstagebuch"><meta property="og:description" content="Free one rep max calculator: estimate your 1RM from weight and reps and get training weights for strength, muscle growth and endurance."><meta property="og:url" content="https://meintrainingstagebuch.com/en/calculators/one-rep-max-calculator.html">
+<meta property="og:image" content="https://meintrainingstagebuch.com/og-image-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1012">
+<style>
+:root{--accent:#3987e5}*{box-sizing:border-box}
+html,body{margin:0;background:#0f1012;color:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#7fb3f0}a:hover{color:#a9cdf6}
+.w{max-width:860px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(15,16,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1f2125}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px;max-width:1080px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#f2f3f5;font-size:16px}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav{display:flex;align-items:center;gap:16px;font-size:15px}nav a{color:#c9cdd3;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:13px;font-weight:700;font-size:16px;text-decoration:none;background:var(--accent);color:#fff!important;border:0;cursor:pointer}
+.btn.sm{height:36px;padding:0 13px;font-size:14px;border-radius:10px}
+.crumbs{font-size:13px;color:#8b9098;margin:22px 0 6px}.crumbs a{color:#8b9098;text-decoration:none}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 14px}
+h2{font-size:22px;margin:34px 0 10px;letter-spacing:-.01em}h3{font-size:18px;margin:22px 0 8px}
+p,li{line-height:1.65;color:#d3d6db;font-size:16.5px}ul{padding-left:20px}
+.lead{font-size:18px;color:#c9cdd3}.meta{font-size:13px;color:#8b9098}
+.hero{display:flex;gap:22px;align-items:center;margin:8px 0 8px}
+.fig{flex:none;width:120px;height:120px;border-radius:26px;background:#16181b;border:1px solid #23262b;display:grid;place-items:center;color:var(--accent)}
+svg.ex{display:block;overflow:visible}svg.ex .fg{fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+svg.ex .hd{fill:currentColor}svg.ex .eq{fill:none;stroke:#8b9098;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}svg.ex .eqf{fill:#8b9098}svg.ex .gr{stroke:#2c2f35;stroke-width:2}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.facts div{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:12px;color:#8b9098;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #23262b;color:#d3d6db}th{color:#8b9098;font-weight:600;font-size:13px}
+.cta{margin:34px 0;padding:24px;border-radius:22px;background:linear-gradient(180deg,rgba(57,135,229,.18),rgba(57,135,229,.05));border:1px solid rgba(57,135,229,.35)}
+.cta h2{margin-top:0}.cta p{margin:0 0 16px}.cta small{display:block;margin-top:10px;color:#8b9098}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:16px;background:#16181b;border:1px solid #23262b;text-decoration:none;color:#e7e9ec!important;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
+.tile svg{color:var(--accent)}.tile:hover{border-color:#3a3e45}
+.cards{display:grid;gap:12px;margin:14px 0}.card{display:block;padding:18px;border-radius:16px;background:#16181b;border:1px solid #23262b;text-decoration:none}
+.card b{display:block;color:#f2f3f5;font-size:17px;margin:4px 0 6px}.card span{color:#a3a8b0;font-size:15px;line-height:1.5}
+details{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.chips a{padding:7px 12px;border-radius:99px;background:#16181b;border:1px solid #23262b;text-decoration:none;color:#d3d6db;font-size:14px}
+.calc{background:#16181b;border:1px solid #23262b;border-radius:20px;padding:20px;margin:18px 0}
+.calc label{display:block;font-size:13px;color:#8b9098;font-weight:600;margin:0 0 6px}
+.calc input,.calc select{width:100%;height:50px;border-radius:12px;border:1px solid #2c2f35;background:#0f1012;color:#f2f3f5;font-size:20px;font-weight:700;padding:0 14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.res{margin-top:16px;padding:18px;border-radius:16px;background:rgba(57,135,229,.12);border:1px solid rgba(57,135,229,.35);text-align:center}
+.res .big{font-size:44px;font-weight:800;letter-spacing:-.02em;color:#fff}.res small{color:#a3a8b0}
+.plates label.pl{display:inline-flex;align-items:center;gap:6px;margin:0 12px 8px 0;font-size:15px;color:#d3d6db;font-weight:600}.plates label.pl input{width:20px;height:20px}
+.bar{display:flex;align-items:center;justify-content:center;gap:3px;min-height:150px;margin:10px 0}
+.bar .rod{height:10px;width:70px;background:#8b9098;border-radius:3px}.bar .sl{height:22px;width:16px;background:#a3a8b0;border-radius:3px}
+.bar .p{border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;writing-mode:vertical-rl}
+footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}footer a{color:#a3a8b0;margin-right:16px}
+@media(max-width:600px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}nav .hm{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my one rep max?", "acceptedAnswer": {"@type": "Answer", "text": "Take a set you did close to failure and enter the weight and reps. The calculator estimates your 1RM with the Epley and Brzycki formulas."}}, {"@type": "Question", "name": "Should I actually test my 1RM?", "acceptedAnswer": {"@type": "Answer", "text": "For most people it is not necessary. An estimate from 3–8 reps is safer and good enough for planning your training."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "One rep max calculator", "url": "https://meintrainingstagebuch.com/en/calculators/one-rep-max-calculator.html", "description": "Free one rep max calculator: estimate your 1RM from weight and reps and get training weights for strength, muscle growth and endurance.", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://meintrainingstagebuch.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://meintrainingstagebuch.com/en/calculators/"}, {"@type": "ListItem", "position": 3, "name": "One rep max calculator", "item": "https://meintrainingstagebuch.com/en/calculators/one-rep-max-calculator.html"}]}</script>
+</head>
+<body>
+<header><div class="w">
+  <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
+  <nav><a href="/en/exercises/">Exercises</a><a class="hm" href="/en/guides/">Guides</a><a class="hm" href="/en/calculators/">Calculators</a><a class="hm" href="/rechner/1rm-rechner.html" hreflang="de">Deutsch</a><a class="btn sm" href="/app.html">Try free</a></nav>
+</div></header>
+<main class="w">
+<div class="crumbs"><a href="/">Home</a> › <a href="/en/calculators/">Calculators</a> › One rep max calculator</div><h1>One Rep Max Calculator: How Much Can You Lift?</h1><p class="lead">Enter how much weight you lifted for how many reps. The calculator estimates your one rep max (1RM) and shows matching training weights.</p>
+<div class="calc" id="orm"><div class="row"><div><label for="w">Weight (kg)</label><input id="w" type="number" inputmode="decimal" min="1" step="0.5" value="80"></div><div><label for="r">Reps</label><input id="r" type="number" inputmode="numeric" min="1" max="30" value="8"></div></div>
+<div class="res" id="out"></div></div>
+<h2>Training weights for your goal</h2><table id="goals"></table><h2>Percentage of your max</h2><table id="tb"></table>
+<div class="cta"><h2>Get a little stronger every workout</h2><p>The Trainingstagebuch app shows your last set the moment you open an exercise and suggests your target for today. 100+ exercises with animations, badges and a leaderboard with friends. Works in English.</p><a class="btn" href="/app.html">Start 7-day free trial</a><small>No subscription · no account · then a one-time €4.99</small></div><h2>What is a one rep max?</h2><p>Your 1RM (one-repetition maximum) is the weight you can lift exactly once with good form. Instead of testing it, which is risky, you can estimate it from a set of several reps.</p>
+<h2>How accurate is it?</h2><p>The calculator averages the well-known Epley and Brzycki formulas. It is most accurate for 2–10 reps and less precise for very high rep counts.</p>
+<h2>Why do I need my 1RM?</h2><p>Many programs prescribe weights as a percentage of your max, e.g. 5 × 5 at 80%. The table above shows you that weight instantly. More on rep ranges: <a href="/en/guides/how-many-reps.html">how many reps for strength, muscle or endurance</a>.</p><h2>FAQ</h2><details><summary>How do I calculate my one rep max?</summary><p>Take a set you did close to failure and enter the weight and reps. The calculator estimates your 1RM with the Epley and Brzycki formulas.</p></details><details><summary>Should I actually test my 1RM?</summary><p>For most people it is not necessary. An estimate from 3–8 reps is safer and good enough for planning your training.</p></details>
+<h2>Free calculators</h2><div class="chips"><a href="/en/calculators/plate-calculator.html">Plate calculator</a><a href="/en/exercises/">Exercises</a></div>
+</main>
+<footer><div class="w">
+<p style="margin:0 0 10px;font-size:13px;color:#8b9098">Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.</p>
+<a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a>
+</div></footer>
+<script>
+(function(){
+var LANG=document.documentElement.lang, de=LANG==='de';
+function num(v){return parseFloat(String(v).replace(',','.'))}
+function fmt(n){var r=Math.round(n*2)/2;return de?String(r).replace('.',','):String(r)}
+function fx(n){var r=Math.round(n*100)/100;return de?String(r).replace('.',','):String(r)}
+var orm=document.getElementById('orm');
+if(orm){
+  var w=document.getElementById('w'),r=document.getElementById('r'),out=document.getElementById('out'),tb=document.getElementById('tb'),gl=document.getElementById('goals');
+  var P=[[100,1],[95,2],[90,4],[85,6],[80,8],[75,10],[70,12],[65,15],[60,20],[55,24],[50,30]];
+  function calc(){
+    var W=num(w.value),R=Math.round(num(r.value));
+    if(!(W>0)||!(R>=1)||R>30){out.innerHTML='<small>'+(de?'Gewicht und Wiederholungen (1–30) eingeben':'Enter weight and reps (1–30)')+'</small>';tb.innerHTML='';gl.innerHTML='';return}
+    var m=R===1?W:(W*(1+R/30)+(R<37?W*36/(37-R):W*(1+R/30)))/2;
+    out.innerHTML='<div class="big">'+fmt(m)+' kg</div><small>'+(de?'geschätztes Maximalgewicht (1RM)':'estimated one rep max (1RM)')+'</small>';
+    tb.innerHTML='<tr><th>%</th><th>'+(de?'Gewicht':'Weight')+'</th><th>'+(de?'ca. Wiederholungen':'approx. reps')+'</th></tr>'+P.map(function(p){return '<tr><td>'+p[0]+' %</td><td><b>'+fmt(m*p[0]/100)+' kg</b></td><td>'+p[1]+'</td></tr>'}).join('');
+    var G=de?[['Kraft (3–5 Wdh.)',.85,.9],['Muskelaufbau (6–12 Wdh.)',.7,.8],['Kraftausdauer (12–20 Wdh.)',.55,.65]]:[['Strength (3–5 reps)',.85,.9],['Muscle growth (6–12 reps)',.7,.8],['Endurance (12–20 reps)',.55,.65]];
+    gl.innerHTML=G.map(function(g){return '<tr><td>'+g[0]+'</td><td><b>'+fmt(m*g[1])+'–'+fmt(m*g[2])+' kg</b></td></tr>'}).join('');
+  }
+  w.oninput=r.oninput=calc;calc();
+}
+var pc=document.getElementById('pc');
+if(pc){
+  var t=document.getElementById('t'),b=document.getElementById('b'),o=document.getElementById('pout'),bar=document.getElementById('bar');
+  var C={25:'#d94040',20:'#3a6fd8',15:'#e0b020',10:'#2f9e5a',5:'#e8e8e8',2.5:'#d94040',1.25:'#9aa0a8',0.5:'#9aa0a8'};
+  function calc2(){
+    var T=num(t.value),B=num(b.value),av=[].slice.call(document.querySelectorAll('.plates input:checked')).map(function(i){return num(i.value)}).sort(function(a,b){return b-a});
+    if(!(T>0)){o.innerHTML='';bar.innerHTML='';return}
+    if(T<B){o.innerHTML='<small>'+(de?'Das Zielgewicht ist leichter als die Stange.':'Target is lighter than the bar.')+'</small>';bar.innerHTML='';return}
+    var side=(T-B)/2,rest=side,use=[];
+    av.forEach(function(p){while(rest>=p-1e-9){use.push(p);rest=Math.round((rest-p)*1000)/1000}});
+    var got=B+2*(side-rest);
+    var cnt={};use.forEach(function(p){cnt[p]=(cnt[p]||0)+1});
+    var list=Object.keys(cnt).sort(function(a,b){return b-a}).map(function(p){return cnt[p]+' × '+fx(+p)+' kg'}).join(' + ');
+    o.innerHTML='<div class="big" style="font-size:26px">'+(list||(de?'keine Scheiben':'no plates'))+'</div><small>'+(de?'pro Seite':'per side')+(rest>0?' · '+(de?'erreichbar: ':'closest: ')+fx(got)+' kg':' · '+(de?'genau ':'exactly ')+fx(got)+' kg')+'</small>';
+    var h=function(p){return 50+p*4}, side_html=use.map(function(p){return '<div class="p" style="height:'+h(p)+'px;width:'+(p>=10?22:16)+'px;background:'+C[p]+(p==5?';color:#222':'')+'">'+fx(p)+'</div>'});
+    bar.innerHTML=side_html.slice().reverse().join('')+'<div class="sl"></div><div class="rod"></div><div class="sl"></div>'+side_html.join('');
+  }
+  [t,b].forEach(function(e){e.oninput=calc2});[].forEach.call(document.querySelectorAll('.plates input'),function(e){e.onchange=calc2});calc2();
+}
+})();
+</script>
+</body>
+</html>

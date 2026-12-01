@@ -1,0 +1,237 @@
+# English guides. 'de' = slug of the German original (for hreflang).
+ARTICLES_EN = [
+{
+'slug': 'why-keep-a-workout-log', 'de': 'trainingstagebuch-fuehren',
+'title': 'Why Keeping a Workout Log Makes You Stronger Faster',
+'desc': 'A workout log is the simplest lever for more strength and muscle. Here is why it works and how to keep one without wasting time at the gym.',
+'cat': 'Basics', 'min': 5,
+'body': '''
+<p>Most people at the gym train by feel: "Last time it was something like 60 kilos, right?" That is exactly where progress gets lost. A workout log answers that question in a second and makes sure every session gives you a little more than the last one.</p>
+<h2>The main reason: progressive overload</h2>
+<p>Muscles grow and get stronger when they regularly have to do a bit more than they are used to. That is called <a href="progressive-overload.html">progressive overload</a>. To do it, you need to know what you managed last time: weight, reps, sets. Without a log, many people train with the same numbers for weeks and wonder why nothing changes.</p>
+<h2>What to write down</h2>
+<ul>
+<li><b>Exercise</b> – e.g. [[bench]] or [[latpull]]</li>
+<li><b>Weight and reps for each set</b> – the core of it</li>
+<li><b>Date</b> – so you can see how consistent you are</li>
+<li>Optional: how hard it felt, warm-up sets, notes</li>
+</ul>
+<p>That is all you need. Logging too much usually means you stop after two weeks.</p>
+<h2>Paper, spreadsheet or app?</h2>
+<p>A notebook works, but it gets messy once you look for your last best set. Spreadsheets are awkward on a phone at the gym. A workout app shows you what you did last time the moment you open an exercise, and suggests a target for today.</p>
+<h2>How to stick with it</h2>
+<ul>
+<li><b>Log right after each set</b>, not at home.</li>
+<li><b>Check your last numbers before the set</b> so you know what to beat.</li>
+<li><b>Look back once a month</b>: which lifts are going up, which are stuck?</li>
+</ul>
+<h2>Bottom line</h2>
+<p>A workout log costs you a few seconds per set and is still one of the biggest levers for progress. People who log train with purpose, stay motivated and spot plateaus before they last for months.</p>
+'''},
+{
+'slug': 'progressive-overload', 'de': 'progressive-ueberlastung',
+'title': 'Progressive Overload Explained: How to Keep Getting Stronger',
+'desc': 'Progressive overload is the core principle behind muscle and strength gains. How to increase weight, reps and sets the right way.',
+'cat': 'Basics', 'min': 6,
+'body': '''
+<p>Progressive overload means asking a little more of your body over time. Without a new stimulus it has no reason to adapt. It is the most important principle in strength training, whether you want to get stronger, build muscle or look more toned.</p>
+<h2>The three levers</h2>
+<ul>
+<li><b>Weight:</b> 2.5 kg more on the bar, 1–2 kg more on dumbbells.</li>
+<li><b>Reps:</b> one more rep with the same weight.</li>
+<li><b>Sets:</b> an extra set (more of a long-term lever).</li>
+</ul>
+<h2>Double progression: simple and proven</h2>
+<p>Pick a rep range, e.g. 8–12. Stay at the same weight until you hit 12 reps in every set, then add weight and start again at 8. Example with the [[benchbb]]:</p>
+<ul>
+<li>Week 1: 60 kg × 9, 8, 8</li>
+<li>Week 2: 60 kg × 10, 9, 9</li>
+<li>Week 4: 60 kg × 12, 12, 12 → next time 62.5 kg</li>
+</ul>
+<h2>How fast should it go?</h2>
+<p>Beginners can often add something almost every session. More experienced lifters are happy with a few kilos a month. What matters is not speed but direction: over weeks, the numbers should go up.</p>
+<h2>Clean technique comes first</h2>
+<p>More weight with worse form does not count. If your technique breaks down, stay at the old weight and earn the reps first. The right rep ranges for your goal are in <a href="how-many-reps.html">strength, muscle or endurance</a>.</p>
+<h2>No log, no progression</h2>
+<p>To increase anything, you need to know what you did last time. That is why progressive overload and a <a href="why-keep-a-workout-log.html">workout log</a> belong together.</p>
+'''},
+{
+'slug': 'how-many-reps', 'de': 'wiederholungen-kraft-muskelaufbau-ausdauer',
+'title': 'How Many Reps? Strength, Muscle Growth or Endurance',
+'desc': 'How many reps and sets for strength, hypertrophy or muscular endurance? Rep ranges, rest times and loads at a glance.',
+'cat': 'Basics', 'min': 5,
+'body': '''
+<p>Whether 3, 10 or 20 reps, the right number depends on your goal. Here are the proven ranges at a glance.</p>
+<table>
+<tr><th>Goal</th><th>Reps</th><th>Load</th><th>Rest</th></tr>
+<tr><td>Maximal strength</td><td>1–6</td><td>heavy (about 80–90% of max)</td><td>2–4 min</td></tr>
+<tr><td>Muscle growth</td><td>6–12</td><td>moderate to heavy (about 65–80%)</td><td>1–2 min</td></tr>
+<tr><td>Muscular endurance</td><td>12–20+</td><td>light to moderate (below 65%)</td><td>30–60 s</td></tr>
+</table>
+<h2>Strength</h2>
+<p>Low reps with heavy weight mainly train your nervous system to recruit as much muscle as possible at once. Ideal for compound lifts like the [[squat]], [[deadlift]] and [[benchbb]]. Long rest is a must so every set stays heavy and clean.</p>
+<h2>Muscle growth</h2>
+<p>For hypertrophy, what matters most is taking sets close to failure, so 15 reps work too. The 6–12 range is the most efficient and easy to progress. Combine compound lifts with isolation exercises like [[lateral]] or [[curl]].</p>
+<h2>Endurance</h2>
+<p>High reps with short rest improve muscular endurance. Good for abs, calves or circuits, but not ideal for maximal strength.</p>
+<h2>How many sets?</h2>
+<p>10–20 hard sets per muscle per week, spread over 2–3 sessions, is a good guideline. Beginners need less.</p>
+<h2>Tip</h2>
+<p>Choose your goal and stick with it for a few weeks. If you change systems every week, you cannot compare your progress. In the <a href="/">Trainingstagebuch app</a> you set your goal once and it suggests when to increase the weight.</p>
+'''},
+{
+'slug': 'full-body-workout-twice-a-week', 'de': 'ganzkoerpertraining-2x-pro-woche',
+'title': 'Full-Body Workout Twice a Week: A Strength Plan',
+'desc': 'Only two days a week for the gym? With this full-body plan you still get stronger, including exercises, sets and progression.',
+'cat': 'Workout plans', 'min': 5,
+'body': '''
+<p>Two sessions a week are plenty to get stronger if you use them well. The key: every muscle gets trained in every session, and you progress consistently.</p>
+<h2>The plan</h2>
+<h3>Day A</h3>
+<ul>
+<li>[[squat]] – 4 × 4–6</li>
+<li>[[benchbb]] – 4 × 4–6</li>
+<li>[[cablerow]] – 3 × 6–8</li>
+<li>[[plank]] – 3 × 30–60 s</li>
+</ul>
+<h3>Day B</h3>
+<ul>
+<li>[[deadlift]] – 3 × 3–5</li>
+<li>[[ohp]] – 4 × 4–6</li>
+<li>[[pullup]] – 3 × as many clean reps as possible</li>
+<li>[[hanglegraise]] – 3 × 8–12</li>
+</ul>
+<p>Leave at least one rest day between sessions, e.g. Monday and Thursday.</p>
+<h2>How to progress</h2>
+<p>Once you hit the top of the rep range in all sets, add weight next time (2.5 kg on barbell lifts). More on that in <a href="progressive-overload.html">progressive overload</a>.</p>
+<h2>Stronger without getting much bigger?</h2>
+<p>Low reps and heavy weight mainly build strength. How much muscle you add depends a lot on your diet: without a calorie surplus, mass comes slowly.</p>
+<h2>Important: log it</h2>
+<p>With only two sessions a week, there are 7 days between the same workout. Without a <a href="why-keep-a-workout-log.html">workout log</a> you will hardly remember what you lifted.</p>
+'''},
+{
+'slug': 'beginner-gym-workout-plan', 'de': 'trainingsplan-anfaenger-fitnessstudio',
+'title': 'Beginner Gym Workout Plan (3 Days a Week)',
+'desc': 'New to the gym? This simple 3-day beginner plan shows you which exercises to do, how many sets, and how to progress every week.',
+'cat': 'Workout plans', 'min': 6,
+'body': '''
+<p>At first the gym is full of machines and options, and that is overwhelming. In your first months you only need a few exercises that you learn properly and progress regularly.</p>
+<h2>The plan: full body, 3 days</h2>
+<p>Train e.g. Monday, Wednesday and Friday, alternating Day A and Day B.</p>
+<h3>Day A</h3>
+<ul>
+<li>[[legpress]] – 3 × 10–12</li>
+<li>[[chestpress]] – 3 × 10–12</li>
+<li>[[latpull]] – 3 × 10–12</li>
+<li>[[lateral]] – 2 × 12–15</li>
+<li>[[crunch]] – 2 × 15</li>
+</ul>
+<h3>Day B</h3>
+<ul>
+<li>[[gobletsquat]] – 3 × 10–12</li>
+<li>[[inclinedb]] – 3 × 10–12</li>
+<li>[[machinerow]] – 3 × 10–12</li>
+<li>[[hipthrust]] – 3 × 10–12</li>
+<li>[[plank]] – 2 × 30 s</li>
+</ul>
+<h2>Why machines at first?</h2>
+<p>Machines guide the movement, so you can focus on the weight and clean form. After a few months, add free weights like the [[squat]] or [[benchbb]].</p>
+<h2>The key rules for beginners</h2>
+<ul>
+<li><b>Technique before weight.</b> Choose weights you can lift cleanly for all reps.</li>
+<li><b>A little more every week.</b> One more rep or a bit more weight, see <a href="progressive-overload.html">progressive overload</a>.</li>
+<li><b>Consistency beats intensity.</b> Three months of steady training beat two weeks flat out.</li>
+<li><b>Log it.</b> After 4 weeks you will see in black and white how much stronger you got.</li>
+</ul>
+<h2>How long does a session take?</h2>
+<p>About 45–60 minutes including warm-up. Five minutes on the [[crosstrainer]] or [[bike]] plus a light set of the first exercise is enough to warm up.</p>
+'''},
+{
+'slug': 'best-glute-exercises', 'de': 'po-training-beste-uebungen',
+'title': 'The Best Glute Exercises at the Gym',
+'desc': 'Hip thrust, Bulgarian split squat, hip abduction and more: the most effective glute exercises, with a plan and progression tips.',
+'cat': 'Exercises', 'min': 5,
+'body': '''
+<p>The gluteus maximus is the largest muscle in the body and responds really well to training. With the right exercises and consistent progression, you can see a difference within a few weeks.</p>
+<h2>The top exercises</h2>
+<ul>
+<li><b>[[hipthrust]]</b> – number one for the glutes. Pause briefly at the top and squeeze.</li>
+<li><b>[[rdl]]</b> – trains glutes and hamstrings in the stretch. Keep your back straight and push the hips back.</li>
+<li><b>[[bulgarian]]</b> – single-leg and very effective. Lean the torso slightly forward to hit the glutes harder.</li>
+<li><b>[[abductor]]</b> – for the side glutes (gluteus medius), which give the round shape.</li>
+<li><b>[[glutekick]]</b> – a good finisher at the end of the session.</li>
+<li><b>[[squat]]</b> or [[legpress]] – compound lift for legs and glutes.</li>
+</ul>
+<h2>Sample glute day</h2>
+<ul>
+<li>[[hipthrust]] – 4 × 8–12</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[bulgarian]] – 3 × 10 per leg</li>
+<li>[[abductor]] – 3 × 15–20</li>
+<li>[[glutekick]] – 2 × 12–15 per side</li>
+</ul>
+<p>Training glutes twice a week is ideal, with at least one rest day in between.</p>
+<h2>The most common mistake</h2>
+<p>Always using the same weight. Glutes only grow if you progress, and on the hip thrust progress from week to week is very doable. Log your weights and aim for one more rep or 2.5 kg more each time. Here is how: <a href="progressive-overload.html">progressive overload</a>.</p>
+'''},
+{
+'slug': 'how-to-break-a-plateau', 'de': 'plateau-ueberwinden',
+'title': 'Strength Plateau: 7 Reasons You Are Not Getting Stronger',
+'desc': 'No progress on bench press or squats for weeks? The 7 most common reasons for a plateau and what actually helps.',
+'cat': 'Basics', 'min': 6,
+'body': '''
+<p>At first progress almost happens by itself, then at some point the numbers stop moving. A plateau is normal, but it usually has a clear cause.</p>
+<h2>1. You don't know exactly what you did last time</h2>
+<p>Without a log you unconsciously repeat the same numbers. A <a href="why-keep-a-workout-log.html">workout log</a> fixes that instantly.</p>
+<h2>2. You don't progress on purpose</h2>
+<p>"Let's see how it goes today" is not a plan. Set a concrete target for every exercise: one more rep or 2.5 kg more. More: <a href="progressive-overload.html">progressive overload</a>.</p>
+<h2>3. You don't train close enough to failure</h2>
+<p>If you could have done 5 more clean reps after a set, the stimulus was too small. The last 1–3 reps should be really hard.</p>
+<h2>4. Not enough sleep and food</h2>
+<p>Muscles grow during recovery. Less than 7 hours of sleep or too little protein and calories will slow down any plan.</p>
+<h2>5. You keep switching exercises</h2>
+<p>If you do new exercises every week, you can't progress on any of them. Stick with your main lifts for at least 8–12 weeks.</p>
+<h2>6. Too much or too little volume</h2>
+<p>10–20 hard sets per muscle per week is a good range. Far below that the stimulus is missing, far above it recovery suffers.</p>
+<h2>7. Your technique has stalled</h2>
+<p>On the [[benchbb]] or [[squat]], technique often decides the last few kilos. Go a bit lighter for a few weeks and work on clean form.</p>
+<h2>What helps right away</h2>
+<p>A short deload: one week at about 60% of your usual weights. Then start again fresh, with a clear progression plan.</p>
+'''},
+{
+'slug': 'push-pull-legs-split', 'de': 'push-pull-beine-split',
+'title': 'Push Pull Legs Split: Workout Plan for 3 to 6 Days',
+'desc': 'The push/pull/legs split explained: which exercises go on which day, a sample plan, sets, and who it is for.',
+'cat': 'Workout plans', 'min': 6,
+'body': '''
+<p>With a push/pull/legs split (PPL) you divide training by movement: pushing, pulling and legs. It is clear and works with 3 or 6 days a week.</p>
+<h2>Push – chest, shoulders, triceps</h2>
+<ul>
+<li>[[benchbb]] – 4 × 6–8</li>
+<li>[[inclinedb]] – 3 × 8–12</li>
+<li>[[ohpdb]] – 3 × 8–10</li>
+<li>[[lateral]] – 3 × 12–15</li>
+<li>[[ropepush]] – 3 × 10–12</li>
+</ul>
+<h2>Pull – back, biceps, rear delts</h2>
+<ul>
+<li>[[pullup]] or [[latpull]] – 4 × 6–10</li>
+<li>[[cablerow]] – 3 × 8–12</li>
+<li>[[dbrow]] – 3 × 10 per side</li>
+<li>[[facepull]] – 3 × 12–15</li>
+<li>[[ezcurl]] – 3 × 10–12</li>
+</ul>
+<h2>Legs – quads, glutes, calves</h2>
+<ul>
+<li>[[squat]] – 4 × 5–8</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[legpress]] – 3 × 10–12</li>
+<li>[[legcurl]] – 3 × 10–12</li>
+<li>[[calf]] – 4 × 12–15</li>
+</ul>
+<h2>3 or 6 days?</h2>
+<p>With 3 days you train each muscle once a week, a good start with this split. With 6 days (push, pull, legs, push, pull, legs, rest) each muscle gets trained twice, ideal for muscle growth but demanding on time and recovery.</p>
+<h2>Who is PPL for?</h2>
+<p>Anyone who has trained for a few months and has at least 3 days a week. Beginners usually do better with a <a href="beginner-gym-workout-plan.html">full-body plan</a>.</p>
+'''},
+]
