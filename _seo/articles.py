@@ -1,0 +1,238 @@
+# Ratgeber-Artikel: slug, Titel, Beschreibung (Meta), Kategorie, Lesezeit, HTML-Inhalt
+# Links auf Übungen: [[id]] oder [[id|Text]] wird zum Lexikon-Link.
+ARTICLES = [
+{
+'slug': 'trainingstagebuch-fuehren',
+'title': 'Trainingstagebuch führen: Warum du damit schneller stärker wirst',
+'desc': 'Warum ein Trainingstagebuch der einfachste Hebel für mehr Kraft und Muskeln ist – und wie du es führst, ohne Zeit im Gym zu verlieren.',
+'cat': 'Grundlagen', 'min': 5,
+'body': '''
+<p>Die meisten im Gym trainieren nach Gefühl: „Letztes Mal waren es irgendwas um die 60 Kilo, oder?“ Genau hier verschenken sie Fortschritt. Ein Trainingstagebuch beantwortet diese Frage in einer Sekunde – und sorgt dafür, dass jedes Training ein bisschen mehr bringt als das letzte.</p>
+<h2>Der wichtigste Grund: progressive Überlastung</h2>
+<p>Muskeln wachsen und werden stärker, wenn sie regelmäßig etwas mehr leisten müssen als gewohnt. Das nennt man <a href="progressive-ueberlastung.html">progressive Überlastung</a>. Dafür musst du wissen, was du beim letzten Mal geschafft hast: Gewicht, Wiederholungen, Sätze. Ohne Aufzeichnung trainierst du oft wochenlang mit denselben Werten – und wunderst dich, warum sich nichts tut.</p>
+<h2>Was du aufschreiben solltest</h2>
+<ul>
+<li><b>Übung</b> – z. B. [[bench]] oder [[latpull]]</li>
+<li><b>Gewicht und Wiederholungen pro Satz</b> – das Herzstück</li>
+<li><b>Datum</b> – damit du siehst, wie regelmäßig du trainierst</li>
+<li>Optional: wie schwer es sich angefühlt hat, Aufwärmsätze, Notizen</li>
+</ul>
+<p>Mehr braucht es nicht. Wer zu viel notiert, hört nach zwei Wochen wieder auf.</p>
+<h2>Papier, Excel oder App?</h2>
+<p>Ein Notizbuch funktioniert, ist aber unübersichtlich, sobald du nach dem letzten Bestwert suchst. Excel ist am Handy im Gym umständlich. Eine Trainings-App hat den Vorteil, dass sie dir beim Öffnen einer Übung sofort zeigt, was du letztes Mal geschafft hast – und dir ein Ziel für heute vorschlägt.</p>
+<h2>So bleibst du dran</h2>
+<ul>
+<li><b>Direkt nach jedem Satz eintragen</b>, nicht erst zu Hause.</li>
+<li><b>Vor dem Satz kurz nachsehen</b>, was letztes Mal ging – dann weißt du, was du schlagen willst.</li>
+<li><b>Einmal im Monat zurückblicken</b>: Welche Übungen steigen, welche stagnieren?</li>
+</ul>
+<h2>Fazit</h2>
+<p>Ein Trainingstagebuch kostet dich ein paar Sekunden pro Satz und ist trotzdem einer der größten Hebel für Fortschritt. Wer aufschreibt, trainiert gezielter, bleibt motivierter und erkennt Plateaus, bevor sie Monate dauern.</p>
+'''},
+{
+'slug': 'progressive-ueberlastung',
+'title': 'Progressive Überlastung einfach erklärt – so steigerst du dich richtig',
+'desc': 'Progressive Überlastung ist das Grundprinzip für Muskelaufbau und Kraft. So steigerst du Gewicht, Wiederholungen und Sätze sinnvoll.',
+'cat': 'Grundlagen', 'min': 6,
+'body': '''
+<p>Progressive Überlastung heißt: Du forderst deinen Körper über die Zeit immer ein bisschen mehr. Ohne neuen Reiz hat er keinen Grund, sich anzupassen. Das ist das wichtigste Prinzip im Krafttraining – egal ob du stärker werden, Muskeln aufbauen oder straffer aussehen willst.</p>
+<h2>Die drei Stellschrauben</h2>
+<ul>
+<li><b>Gewicht:</b> 2,5 kg mehr auf der Stange, 1–2 kg mehr bei Kurzhanteln.</li>
+<li><b>Wiederholungen:</b> Mit gleichem Gewicht eine Wiederholung mehr schaffen.</li>
+<li><b>Sätze:</b> Einen zusätzlichen Satz machen (eher langfristig).</li>
+</ul>
+<h2>Die Doppel-Progression – einfach und bewährt</h2>
+<p>Lege dir einen Wiederholungsbereich fest, z. B. 8–12. Du bleibst so lange beim gleichen Gewicht, bis du in allen Sätzen 12 Wiederholungen schaffst. Dann erhöhst du das Gewicht und startest wieder bei 8. Beispiel beim [[benchbb]]:</p>
+<ul>
+<li>Woche 1: 60 kg × 9, 8, 8</li>
+<li>Woche 2: 60 kg × 10, 9, 9</li>
+<li>Woche 4: 60 kg × 12, 12, 12 → nächstes Mal 62,5 kg</li>
+</ul>
+<h2>Wie schnell darf es gehen?</h2>
+<p>Anfänger können oft fast jedes Training steigern. Fortgeschrittene freuen sich über ein paar Kilo pro Monat. Wichtig ist nicht das Tempo, sondern die Richtung: Über Wochen sollten die Zahlen nach oben gehen.</p>
+<h2>Saubere Technik geht vor</h2>
+<p>Mehr Gewicht mit schlechterer Ausführung zählt nicht. Wenn die Technik leidet, bleib beim alten Gewicht und hol dir erst die Wiederholungen. Die passenden Wiederholungsbereiche für dein Ziel findest du in unserem Artikel <a href="wiederholungen-kraft-muskelaufbau-ausdauer.html">Kraft, Muskelaufbau oder Ausdauer</a>.</p>
+<h2>Ohne Aufzeichnung keine Progression</h2>
+<p>Um dich zu steigern, musst du wissen, was du beim letzten Mal geschafft hast. Darum gehören progressive Überlastung und ein <a href="trainingstagebuch-fuehren.html">Trainingstagebuch</a> zusammen.</p>
+'''},
+{
+'slug': 'wiederholungen-kraft-muskelaufbau-ausdauer',
+'title': 'Wie viele Wiederholungen? Kraft, Muskelaufbau oder Ausdauer',
+'desc': 'Wie viele Wiederholungen und Sätze für Kraft, Muskelaufbau oder Kraftausdauer? Die Bereiche, Pausenzeiten und Gewichte im Überblick.',
+'cat': 'Grundlagen', 'min': 5,
+'body': '''
+<p>Ob 3, 10 oder 20 Wiederholungen – die richtige Zahl hängt von deinem Ziel ab. Hier die bewährten Bereiche auf einen Blick.</p>
+<table>
+<tr><th>Ziel</th><th>Wiederholungen</th><th>Gewicht</th><th>Pause</th></tr>
+<tr><td>Maximalkraft</td><td>1–6</td><td>schwer (ca. 80–90 % vom Maximum)</td><td>2–4 Min.</td></tr>
+<tr><td>Muskelaufbau</td><td>6–12</td><td>mittel bis schwer (ca. 65–80 %)</td><td>1–2 Min.</td></tr>
+<tr><td>Kraftausdauer</td><td>12–20+</td><td>leicht bis mittel (unter 65 %)</td><td>30–60 Sek.</td></tr>
+</table>
+<h2>Kraft</h2>
+<p>Wenige Wiederholungen mit schwerem Gewicht trainieren vor allem dein Nervensystem, möglichst viel Muskulatur auf einmal anzusteuern. Ideal für Grundübungen wie [[squat]], [[deadlift]] und [[benchbb]]. Lange Pausen sind hier Pflicht, damit jeder Satz sauber und schwer bleibt.</p>
+<h2>Muskelaufbau</h2>
+<p>Für Muskelwachstum ist vor allem wichtig, dass die Sätze nah ans Muskelversagen gehen – dann funktionieren auch 15 Wiederholungen. Der Bereich 6–12 ist aber am effizientesten und lässt sich gut steigern. Kombiniere Grundübungen mit Isolationsübungen wie [[lateral]] oder [[curl]].</p>
+<h2>Ausdauer</h2>
+<p>Viele Wiederholungen mit kurzen Pausen verbessern die Kraftausdauer. Gut für Bauch, Waden oder Zirkeltraining – für maximale Kraft aber nicht optimal.</p>
+<h2>Wie viele Sätze?</h2>
+<p>Pro Muskel sind 10–20 harte Sätze pro Woche ein guter Richtwert, verteilt auf 2–3 Einheiten. Anfänger kommen mit weniger aus.</p>
+<h2>Tipp</h2>
+<p>Lege dein Ziel fest und bleib ein paar Wochen dabei. Wer jede Woche das System wechselt, kann seine Fortschritte nicht vergleichen. Im <a href="/">Trainingstagebuch</a> wählst du dein Ziel einmal, und die App schlägt dir passend dazu vor, wann du steigern solltest.</p>
+'''},
+{
+'slug': 'ganzkoerpertraining-2x-pro-woche',
+'title': 'Ganzkörpertraining 2x pro Woche: Trainingsplan für Kraft',
+'desc': 'Nur zweimal pro Woche Zeit fürs Gym? Mit diesem Ganzkörperplan wirst du trotzdem stärker – inklusive Übungen, Sätzen und Steigerung.',
+'cat': 'Trainingspläne', 'min': 5,
+'body': '''
+<p>Zwei Trainingseinheiten pro Woche reichen völlig, um stärker zu werden – wenn du sie richtig nutzt. Der Schlüssel: jeder Muskel wird in jeder Einheit trainiert, und du steigerst dich konsequent.</p>
+<h2>Der Plan</h2>
+<h3>Tag A</h3>
+<ul>
+<li>[[squat]] – 4 × 4–6</li>
+<li>[[benchbb]] – 4 × 4–6</li>
+<li>[[cablerow]] – 3 × 6–8</li>
+<li>[[plank]] – 3 × 30–60 Sek.</li>
+</ul>
+<h3>Tag B</h3>
+<ul>
+<li>[[deadlift]] – 3 × 3–5</li>
+<li>[[ohp]] – 4 × 4–6</li>
+<li>[[pullup]] – 3 × so viele wie sauber gehen</li>
+<li>[[hanglegraise]] – 3 × 8–12</li>
+</ul>
+<p>Zwischen den Tagen mindestens einen Ruhetag lassen, z. B. Montag und Donnerstag.</p>
+<h2>So steigerst du dich</h2>
+<p>Schaffst du in allen Sätzen die obere Wiederholungszahl, erhöhst du beim nächsten Mal das Gewicht (2,5 kg bei Langhantel-Übungen). Mehr dazu unter <a href="progressive-ueberlastung.html">progressive Überlastung</a>.</p>
+<h2>Stärker, ohne viel breiter zu werden?</h2>
+<p>Mit wenigen Wiederholungen und schwerem Gewicht trainierst du vor allem Kraft. Wie viel Muskelmasse du zulegst, hängt stark von deiner Ernährung ab – ohne Kalorienüberschuss baust du nur langsam Masse auf.</p>
+<h2>Wichtig: aufschreiben</h2>
+<p>Bei nur zwei Einheiten pro Woche liegen zwischen zwei gleichen Trainings 7 Tage. Ohne <a href="trainingstagebuch-fuehren.html">Trainingstagebuch</a> weißt du dann kaum noch, was du geschafft hast.</p>
+'''},
+{
+'slug': 'trainingsplan-anfaenger-fitnessstudio',
+'title': 'Trainingsplan für Anfänger im Fitnessstudio (3 Tage pro Woche)',
+'desc': 'Neu im Gym? Dieser einfache 3-Tage-Plan für Anfänger zeigt dir, welche Übungen, wie viele Sätze und wie du dich jede Woche steigerst.',
+'cat': 'Trainingspläne', 'min': 6,
+'body': '''
+<p>Am Anfang ist das Gym voller Geräte und Möglichkeiten – und genau das überfordert. Dabei brauchst du in den ersten Monaten nur wenige Übungen, die du sauber lernst und regelmäßig steigerst.</p>
+<h2>Der Plan: Ganzkörper an 3 Tagen</h2>
+<p>Trainiere z. B. Montag, Mittwoch und Freitag und wechsle zwischen Tag A und Tag B.</p>
+<h3>Tag A</h3>
+<ul>
+<li>[[legpress]] – 3 × 10–12</li>
+<li>[[chestpress]] – 3 × 10–12</li>
+<li>[[latpull]] – 3 × 10–12</li>
+<li>[[lateral]] – 2 × 12–15</li>
+<li>[[crunch]] – 2 × 15</li>
+</ul>
+<h3>Tag B</h3>
+<ul>
+<li>[[gobletsquat]] – 3 × 10–12</li>
+<li>[[inclinedb]] – 3 × 10–12</li>
+<li>[[machinerow]] – 3 × 10–12</li>
+<li>[[hipthrust]] – 3 × 10–12</li>
+<li>[[plank]] – 2 × 30 Sek.</li>
+</ul>
+<h2>Warum Maschinen am Anfang?</h2>
+<p>Maschinen führen die Bewegung. So kannst du dich aufs Gewicht und eine saubere Ausführung konzentrieren. Nach ein paar Monaten kommen freie Gewichte wie [[squat]] oder [[benchbb]] dazu.</p>
+<h2>Die wichtigsten Regeln für Anfänger</h2>
+<ul>
+<li><b>Technik vor Gewicht.</b> Wähle Gewichte, mit denen du alle Wiederholungen sauber schaffst.</li>
+<li><b>Jede Woche ein bisschen mehr.</b> Eine Wiederholung oder ein kleines Gewicht mehr – siehe <a href="progressive-ueberlastung.html">progressive Überlastung</a>.</li>
+<li><b>Regelmäßigkeit schlägt Intensität.</b> 3 Monate durchziehen bringt mehr als 2 Wochen Vollgas.</li>
+<li><b>Aufschreiben.</b> So siehst du nach 4 Wochen schwarz auf weiß, wie viel stärker du geworden bist.</li>
+</ul>
+<h2>Wie lange dauert ein Training?</h2>
+<p>Mit Aufwärmen etwa 45–60 Minuten. Zum Aufwärmen reichen 5 Minuten auf dem [[crosstrainer]] oder [[bike]] und ein leichter Satz der ersten Übung.</p>
+'''},
+{
+'slug': 'po-training-beste-uebungen',
+'title': 'Po-Training im Gym: Die besten Übungen für einen runden Po',
+'desc': 'Hip Thrust, Bulgarian Split Squat, Abduktoren & Co.: Die effektivsten Übungen fürs Gesäß, mit Plan und Tipps zur Steigerung.',
+'cat': 'Übungen', 'min': 5,
+'body': '''
+<p>Der Gesäßmuskel ist der größte Muskel des Körpers – und reagiert hervorragend auf Training. Mit den richtigen Übungen und konsequenter Steigerung siehst du schon nach wenigen Wochen Unterschiede.</p>
+<h2>Die Top-Übungen</h2>
+<ul>
+<li><b>[[hipthrust]]</b> – die Nummer 1 für den großen Gesäßmuskel. Oben kurz halten und den Po bewusst anspannen.</li>
+<li><b>[[rdl]]</b> – trainiert Po und Beinbeuger in der Dehnung. Rücken gerade, Hüfte nach hinten schieben.</li>
+<li><b>[[bulgarian]]</b> – einbeinig, sehr effektiv. Oberkörper leicht nach vorn neigen, um den Po stärker zu treffen.</li>
+<li><b>[[abductor]]</b> – für den seitlichen Po (mittlerer Gesäßmuskel), sorgt für die runde Form.</li>
+<li><b>[[glutekick]]</b> – gute Ergänzung am Ende des Trainings.</li>
+<li><b>[[squat]]</b> oder [[legpress]] – Grundübung für Beine und Po.</li>
+</ul>
+<h2>Beispiel für einen Po-Tag</h2>
+<ul>
+<li>[[hipthrust]] – 4 × 8–12</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[bulgarian]] – 3 × 10 pro Bein</li>
+<li>[[abductor]] – 3 × 15–20</li>
+<li>[[glutekick]] – 2 × 12–15 pro Seite</li>
+</ul>
+<p>Zweimal pro Woche Po-Training ist ideal, mit mindestens einem Tag Pause dazwischen.</p>
+<h2>Der häufigste Fehler</h2>
+<p>Immer mit demselben Gewicht trainieren. Der Po wächst nur, wenn du dich steigerst – beim Hip Thrust sind Fortschritte von Woche zu Woche gut möglich. Notiere deine Gewichte und versuche jedes Mal eine Wiederholung oder 2,5 kg mehr. Wie das geht: <a href="progressive-ueberlastung.html">progressive Überlastung</a>.</p>
+'''},
+{
+'slug': 'plateau-ueberwinden',
+'title': 'Plateau im Krafttraining: 7 Gründe, warum du nicht stärker wirst',
+'desc': 'Seit Wochen keine Fortschritte beim Bankdrücken oder Kniebeugen? Die 7 häufigsten Gründe für ein Plateau und was wirklich hilft.',
+'cat': 'Grundlagen', 'min': 6,
+'body': '''
+<p>Am Anfang geht es fast von allein bergauf – irgendwann stehen die Gewichte. Ein Plateau ist normal, aber meist hat es einen klaren Grund.</p>
+<h2>1. Du weißt nicht genau, was du letztes Mal geschafft hast</h2>
+<p>Ohne Aufzeichnung wiederholst du unbewusst immer dieselben Werte. Ein <a href="trainingstagebuch-fuehren.html">Trainingstagebuch</a> löst das sofort.</p>
+<h2>2. Du steigerst dich nicht gezielt</h2>
+<p>„Mal schauen, wie es heute läuft“ ist kein Plan. Setz dir für jede Übung ein konkretes Ziel: eine Wiederholung oder 2,5 kg mehr. Mehr dazu: <a href="progressive-ueberlastung.html">progressive Überlastung</a>.</p>
+<h2>3. Du trainierst nicht nah genug am Limit</h2>
+<p>Wenn du nach dem Satz noch 5 saubere Wiederholungen hättest schaffen können, war der Reiz zu klein. Die letzten 1–3 Wiederholungen sollten richtig schwer sein.</p>
+<h2>4. Zu wenig Schlaf und Essen</h2>
+<p>Muskeln wachsen in der Erholung. Weniger als 7 Stunden Schlaf oder zu wenig Eiweiß und Kalorien bremsen jeden Plan.</p>
+<h2>5. Du wechselst ständig die Übungen</h2>
+<p>Wer jede Woche neue Übungen macht, kann sich nirgends steigern. Bleib bei den Hauptübungen mindestens 8–12 Wochen.</p>
+<h2>6. Zu viel oder zu wenig Volumen</h2>
+<p>10–20 harte Sätze pro Muskel und Woche sind ein guter Rahmen. Deutlich darunter fehlt der Reiz, deutlich darüber die Erholung.</p>
+<h2>7. Die Technik ist ins Stocken geraten</h2>
+<p>Bei [[benchbb]] oder [[squat]] entscheidet die Technik oft über die letzten Kilo. Geh ein paar Wochen etwas leichter und arbeite an sauberer Ausführung.</p>
+<h2>Was sofort hilft</h2>
+<p>Ein kurzer Deload: eine Woche mit etwa 60 % des üblichen Gewichts. Danach startest du erholt und mit klarem Steigerungsplan wieder durch.</p>
+'''},
+{
+'slug': 'push-pull-beine-split',
+'title': 'Push Pull Beine Split: Trainingsplan für 3 bis 6 Tage',
+'desc': 'Der Push/Pull/Beine-Split erklärt: welche Übungen an welchen Tag gehören, Beispielplan, Sätze und für wen er sich lohnt.',
+'cat': 'Trainingspläne', 'min': 6,
+'body': '''
+<p>Beim Push/Pull/Beine-Split (PPL) teilst du dein Training nach Bewegungen auf: drücken, ziehen und Beine. Das ist übersichtlich und lässt sich mit 3 oder 6 Tagen pro Woche trainieren.</p>
+<h2>Push – Brust, Schultern, Trizeps</h2>
+<ul>
+<li>[[benchbb]] – 4 × 6–8</li>
+<li>[[inclinedb]] – 3 × 8–12</li>
+<li>[[ohpdb]] – 3 × 8–10</li>
+<li>[[lateral]] – 3 × 12–15</li>
+<li>[[ropepush]] – 3 × 10–12</li>
+</ul>
+<h2>Pull – Rücken, Bizeps, hintere Schulter</h2>
+<ul>
+<li>[[pullup]] oder [[latpull]] – 4 × 6–10</li>
+<li>[[cablerow]] – 3 × 8–12</li>
+<li>[[dbrow]] – 3 × 10 pro Seite</li>
+<li>[[facepull]] – 3 × 12–15</li>
+<li>[[ezcurl]] – 3 × 10–12</li>
+</ul>
+<h2>Beine – Oberschenkel, Po, Waden</h2>
+<ul>
+<li>[[squat]] – 4 × 5–8</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[legpress]] – 3 × 10–12</li>
+<li>[[legcurl]] – 3 × 10–12</li>
+<li>[[calf]] – 4 × 12–15</li>
+</ul>
+<h2>3 oder 6 Tage?</h2>
+<p>Mit 3 Tagen trainierst du jeden Muskel einmal pro Woche – gut für den Einstieg in den Split. Mit 6 Tagen (Push, Pull, Beine, Push, Pull, Beine, Ruhetag) trainierst du jeden Muskel zweimal, was für Muskelaufbau ideal ist, aber viel Zeit und Erholung braucht.</p>
+<h2>Für wen lohnt sich PPL?</h2>
+<p>Für alle, die schon ein paar Monate trainieren und mindestens 3 Tage pro Woche Zeit haben. Anfänger fahren mit einem <a href="trainingsplan-anfaenger-fitnessstudio.html">Ganzkörperplan</a> meist besser.</p>
+'''},
+]
