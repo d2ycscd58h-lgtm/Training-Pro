@@ -56,6 +56,7 @@ M = {
 'chinup':('Latissimus, Bizeps','mittlerer Rücken','Klimmzugstange'),
 'assistpullup':('Latissimus','Bizeps, mittlerer Rücken','Klimmzug-Maschine oder Band'),
 'latunder':('Latissimus','Bizeps','Latzug-Maschine'),
+'frontpull':('Latissimus','Bizeps, hintere Schulter, mittlerer Rücken','Front-Pulldown-Maschine'),
 'latone':('Latissimus','Bizeps, Rumpf','Kabelzug'),
 'straightarm':('Latissimus','Trizeps (langer Kopf), Rumpf','Kabelzug'),
 'shrug':('oberer Trapez','Unterarme','Kurzhanteln'),
