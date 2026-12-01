@@ -198,7 +198,7 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
 <meta property="og:type" content="{og_type}"><meta property="og:locale" content="{T["locale"]}"><meta property="og:site_name" content="Trainingstagebuch">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{T["og"]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f1012">
 <style>{CSS}</style>
 {ldh}
