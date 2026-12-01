@@ -1459,13 +1459,23 @@ const BODY = (() => {
   const mirror = pts => pts.map(([x, y]) => [200 - x, y]);
 
   // ---------- Umriss: eine Linie, linke Hälfte von oben nach unten ----------
-  const NECK = [[92, 44], [91, 56], [80, 61], [66, 65], [57, 68]];
-  const ARMO = [[49, 72], [44, 82], [42, 96], [40, 112], [40, 128], [41, 140], [38, 156], [35, 178], [34, 198], [32, 210], [32, 226], [35, 240], [41, 242], [44, 231], [45, 214], [46, 206], [49, 186], [53, 164], [54, 148], [56, 132], [57, 114], [58, 101]];
+  // Kopf (mit Ohr und Kieferwinkel) geht ohne Naht in den Hals über
+  const HEAD = [[100, 8.5], [93.5, 9.5], [88.5, 13], [86, 19], [85.4, 25], [84, 25.6], [83.2, 28.5], [83.8, 32.5], [85.6, 34], [87, 37.5], [89.6, 41], [92.2, 44.2]];
+  const NECK = [[92.3, 49], [91, 56], [80, 61], [66, 65], [57, 68]];
+  // Hand: vier Finger und ein Daumen mit breitem Ansatz an der Handfläche (H = eckige Punkte)
+  const HANDO = [[34.4, 203], [33, 212], [32.3, 220], [31.6, 226], [31.4, 232], [32, 235.2], [33.5, 236.4], [34.8, 234.8], [35, 226.4],
+    [36, 226.2], [35.8, 237.4], [36.6, 240.2], [38, 240.9], [39.2, 239.5], [39.1, 227], [40.1, 227], [40.2, 240.6], [41, 243.3], [42.4, 243.9], [43.5, 242.4], [43.4, 226.8],
+    [44.4, 226.6], [44.6, 237.8], [45.4, 240], [46.7, 240.2], [47.4, 238.2], [47.3, 226.6], [48.6, 228.2], [50.4, 230.9], [52.1, 230.6], [52.6, 228.4], [51.8, 224.6], [50.2, 219.2], [48.4, 213.6], [47.2, 207.5], [46.6, 203]];
+  const ARMO = [[49, 72], [44, 82], [42, 96], [40, 112], [40, 128], [41, 140], [38, 156], [35, 178], [34, 196], ...HANDO.map(p => [...p, 1]), [49, 186], [53, 164], [54, 148], [56, 132], [57, 114], [58, 101]];
   const BODYO = [[61, 104], [62, 124], [65, 146], [67, 166], [66, 184], [64, 200], [63, 216], [62, 240], [64, 270], [69, 296], [70, 310], [67, 330], [69, 356], [73, 380], [74, 392], [68, 400], [70, 407], [86, 407], [87, 398], [85, 390], [86, 370], [88, 345], [88, 318], [89, 305], [92, 285], [95, 258], [97, 234], [100, 228]];
+  const headT = (g, [x, y]) => [100 + (x - 100) * P[g].head[0] / 14.5, 27 + (y - 27) * P[g].head[1] / 18];
   const outline = g => {
-    const L = [...NECK.map(p => warp(g, p)), ...ARMO.map(p => armT(g, p)), ...BODYO.map(p => warp(g, p))], all = [...L, ...mirror(L).reverse().slice(1)];
+    const tag = (p, q) => (q.h = p[2], q);
+    const L = [...HEAD.map(p => headT(g, p)), ...NECK.map(p => warp(g, p)), ...ARMO.map(p => tag(p, armT(g, p))), ...BODYO.map(p => warp(g, p))];
+    const R = L.map(p => tag([0, 0, p.h], [200 - p[0], p[1]])).reverse(), all = [...L, ...R.slice(1, -1)];
     let d = `M${f1(all[0][0])} ${f1(all[0][1])}`;
-    for (let i = 1; i < all.length - 1; i++) d += `Q${f1(all[i][0])} ${f1(all[i][1])} ${f1((all[i][0] + all[i + 1][0]) / 2)} ${f1((all[i][1] + all[i + 1][1]) / 2)}`;
+    for (let i = 1; i < all.length; i++) { const a = all[i], b = all[(i + 1) % all.length];
+      d += a.h || b.h ? `L${f1(a[0])} ${f1(a[1])}` : `Q${f1(a[0])} ${f1(a[1])} ${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2)}`; }
     return d + 'Z';
   };
   // ---------- Muskeln ----------
@@ -1509,18 +1519,10 @@ const BODY = (() => {
   function svg(g, view, fill) {
     g = P[g] ? g : 'd';
     const M = view === 'front' ? FRONT : BACK, [hx, hy] = P[g].head;
-    let s = `<svg class="bodymap" viewBox="22 2 156 410" role="img" aria-hidden="true"><path class="sil" d="${outline(g)}"/><ellipse class="sil" cx="100" cy="27" rx="${hx}" ry="${hy}"/>`;
+    let s = `<svg class="bodymap" viewBox="22 2 156 410" role="img" aria-hidden="true"><path class="sil" d="${outline(g)}"/>`;
+    if (view === 'front') { const [ja, jb] = headT(g, [89.6, 41]); s += `<path class="ln" d="M${f1(ja)} ${f1(jb)}Q100 ${f1(headT(g, [100, 50])[1])} ${f1(200 - ja)} ${f1(jb)}"/>`; }
     if (g === 'f') s += view === 'front' ? `<path class="hair" d="M100 7C87 7 81 17 82 30L81 58C85 61 89 59 88 54L87 31C87 21 92 15 100 15C108 15 113 21 113 31L112 54C111 59 115 61 119 58L118 30C119 17 113 7 100 7Z"/>` : `<path class="hair" d="M100 7C87 7 81 17 82 30L80 60C90 66 110 66 120 60L118 30C119 17 113 7 100 7Z"/>`;
     else if (g === 'm') s += view === 'front' ? `<path class="hair" d="M85.5 27C84 11 92 7 100 7C108 7 116 11 114.5 27C113.5 22 112 18 108 17C103 19 97 19 92 17C88 18 86.5 22 85.5 27Z"/>` : `<path class="hair" d="M85.5 30C84 11 92 7 100 7C108 7 116 11 114.5 30C110 34 90 34 85.5 30Z"/>`;
-    // Hände: Handfläche, vier einzelne Finger und abgespreizter Daumen (linke Hand, gespiegelt für rechts)
-    const HAND = [[34.5, 203], [33, 212], [32.3, 220], [31.6, 226], [31.4, 232], [32, 235.2], [33.5, 236.4], [34.8, 234.8], [35, 226.4],
-      [36, 226.2], [35.8, 237.4], [36.6, 240.2], [38, 240.9], [39.2, 239.5], [39.1, 227],
-      [40.1, 227], [40.2, 240.6], [41, 243.3], [42.4, 243.9], [43.5, 242.4], [43.4, 226.8],
-      [44.4, 226.6], [44.6, 237.8], [45.4, 240], [46.7, 240.2], [47.4, 238.2], [47.2, 225.4], [47.6, 220.4], [49.8, 221.8], [51.8, 226], [52.6, 229.6], [51.6, 231.3], [50, 230.6], [48.1, 226.4],
-      [48, 214], [46.6, 203]];
-    const hp = pts => 'M' + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join('L');
-    const hl = HAND.map(p => armT(g, p));
-    s += `<path class="hand" d="${hp(hl)}"/><path class="hand" d="${hp(mirror(hl))}"/>`;
     Object.entries(M).forEach(([n, pts]) => {
       const base = n === 'chest' && g === 'f' ? CHEST_F : n === 'chest' && g === 'd' ? CHEST_D : pts;
       const [a, b] = shape(g, n, base), c = fill[n] || '', st = c.startsWith('#') ? ` style="fill:${c}"` : '', cl = st ? 'on' : c;
