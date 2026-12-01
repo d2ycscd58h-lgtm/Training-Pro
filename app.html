@@ -418,7 +418,7 @@
   .bodymap .m.l1,.mm-leg i.l1{fill:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 35%,transparent)}
   .bodymap .m.l2,.mm-leg i.l2{fill:color-mix(in srgb,var(--accent) 68%,transparent);background:color-mix(in srgb,var(--accent) 68%,transparent)}
   .bodymap .m.l3,.mm-leg i.l3{fill:var(--accent);background:var(--accent)}
-  .bodymap .hand{fill:color-mix(in srgb,var(--text) 13%,transparent);stroke:color-mix(in srgb,var(--text) 34%,transparent);stroke-width:.9}
+  .bodymap .hand{fill:color-mix(in srgb,var(--text) 14%,var(--surface));stroke:color-mix(in srgb,var(--text) 42%,transparent);stroke-width:.7;stroke-linejoin:round}
   .bodymap .m.on{stroke:color-mix(in srgb,#0b3d2a 45%,transparent)}
   .mm-leg{align-items:center}.mm-l0{white-space:nowrap}
   .mm-grad{flex:1;max-width:220px;min-width:150px}.mm-bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#aadaff,#48c4d6 40%,#22c55e)}
@@ -1512,12 +1512,15 @@ const BODY = (() => {
     let s = `<svg class="bodymap" viewBox="22 2 156 410" role="img" aria-hidden="true"><path class="sil" d="${outline(g)}"/><ellipse class="sil" cx="100" cy="27" rx="${hx}" ry="${hy}"/>`;
     if (g === 'f') s += view === 'front' ? `<path class="hair" d="M100 7C87 7 81 17 82 30L81 58C85 61 89 59 88 54L87 31C87 21 92 15 100 15C108 15 113 21 113 31L112 54C111 59 115 61 119 58L118 30C119 17 113 7 100 7Z"/>` : `<path class="hair" d="M100 7C87 7 81 17 82 30L80 60C90 66 110 66 120 60L118 30C119 17 113 7 100 7Z"/>`;
     else if (g === 'm') s += view === 'front' ? `<path class="hair" d="M85.5 27C84 11 92 7 100 7C108 7 116 11 114.5 27C113.5 22 112 18 108 17C103 19 97 19 92 17C88 18 86.5 22 85.5 27Z"/>` : `<path class="hair" d="M85.5 30C84 11 92 7 100 7C108 7 116 11 114.5 30C110 34 90 34 85.5 30Z"/>`;
-    // Hände: Handfläche mit Daumen und Fingerlinien
-    const HAND = [[34, 205], [31, 213], [30, 225], [31, 236], [35, 244], [41, 244.5], [44, 238], [45.5, 226], [46.5, 218], [49, 214], [47, 208]];
-    const FING = [[35, 230, 242], [38, 231, 244], [41, 230, 242.5]];
-    const hl = HAND.map(p => armT(g, p)), hr = mirror(hl);
-    s += `<path class="hand" d="${smooth(hl)}"/><path class="hand" d="${smooth(hr)}"/>`;
-    FING.forEach(([x, y1, y2]) => { const [a1, b1] = armT(g, [x, y1]), [a2, b2] = armT(g, [x, y2]); s += `<path class="ln" d="M${f1(a1)} ${y1}L${f1(a2)} ${b2}M${f1(200 - a1)} ${y1}L${f1(200 - a2)} ${b2}"/>`; });
+    // Hände: Handfläche, vier einzelne Finger und abgespreizter Daumen (linke Hand, gespiegelt für rechts)
+    const HAND = [[34.5, 203], [33, 212], [32.3, 220], [31.6, 226], [31.4, 232], [32, 235.2], [33.5, 236.4], [34.8, 234.8], [35, 226.4],
+      [36, 226.2], [35.8, 237.4], [36.6, 240.2], [38, 240.9], [39.2, 239.5], [39.1, 227],
+      [40.1, 227], [40.2, 240.6], [41, 243.3], [42.4, 243.9], [43.5, 242.4], [43.4, 226.8],
+      [44.4, 226.6], [44.6, 237.8], [45.4, 240], [46.7, 240.2], [47.4, 238.2], [47.2, 225.4], [47.6, 220.4], [49.8, 221.8], [51.8, 226], [52.6, 229.6], [51.6, 231.3], [50, 230.6], [48.1, 226.4],
+      [48, 214], [46.6, 203]];
+    const hp = pts => 'M' + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join('L');
+    const hl = HAND.map(p => armT(g, p));
+    s += `<path class="hand" d="${hp(hl)}"/><path class="hand" d="${hp(mirror(hl))}"/>`;
     Object.entries(M).forEach(([n, pts]) => {
       const base = n === 'chest' && g === 'f' ? CHEST_F : n === 'chest' && g === 'd' ? CHEST_D : pts;
       const [a, b] = shape(g, n, base), c = fill[n] || '', st = c.startsWith('#') ? ` style="fill:${c}"` : '', cl = st ? 'on' : c;
