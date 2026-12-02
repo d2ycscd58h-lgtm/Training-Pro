@@ -235,4 +235,51 @@ ARTICLES = [
 <h2>Für wen lohnt sich PPL?</h2>
 <p>Für alle, die schon ein paar Monate trainieren und mindestens 3 Tage pro Woche Zeit haben. Anfänger fahren mit einem <a href="trainingsplan-anfaenger-fitnessstudio.html">Ganzkörperplan</a> meist besser.</p>
 '''},
+{
+'slug': 'muskelkater-was-hilft',
+'title': 'Muskelkater: Was hilft wirklich und darf man trotzdem trainieren?',
+'desc': 'Muskelkater nach dem Training: woher er kommt, wie lange er dauert, was wirklich hilft und wann du trotz Muskelkater wieder trainieren kannst.',
+'cat': 'Grundlagen', 'min': 6, 'date': '2026-12-02',
+'body': '''
+<p>Am Tag nach dem ersten Beintraining kommst du kaum die Treppe runter, zwei Tage später ist es fast noch schlimmer: Muskelkater kennt jeder, der mit Krafttraining anfängt oder etwas Neues ausprobiert. Er ist unangenehm, aber in den meisten Fällen harmlos. Hier erfährst du, woher er kommt, was dagegen hilft und wie du dein Training trotzdem sinnvoll weiterführst.</p>
+<h2>Woher kommt Muskelkater?</h2>
+<p>Muskelkater entsteht, wenn du deine Muskeln anders oder stärker belastest, als sie es gewohnt sind. Dabei entstehen kleine Schäden in den Muskelfasern, auf die der Körper mit Reparaturprozessen reagiert. Die alte Erklärung mit der „Übersäuerung durch Milchsäure“ gilt heute als überholt.</p>
+<p>Besonders stark wird der Kater bei Bewegungen, in denen der Muskel unter Last gedehnt wird – also beim kontrollierten Absenken eines Gewichts. Typische Kandidaten sind [[rdl]], [[bulgarian]], [[walklunge]] oder tiefe [[squat]].</p>
+<h2>Wie lange dauert Muskelkater?</h2>
+<p>Meist setzt er nicht sofort ein, sondern erst einige Stunden nach dem Training. Am stärksten spürst du ihn häufig am zweiten Tag, danach klingt er innerhalb weniger Tage ab. Je ungewohnter die Belastung war, desto länger kann es dauern.</p>
+<p>Die gute Nachricht: Wiederholst du dieselbe Übung regelmäßig, passt sich der Körper an. Schon beim zweiten oder dritten Mal fällt der Muskelkater meist deutlich schwächer aus.</p>
+<h2>Ist Muskelkater ein Zeichen für gutes Training?</h2>
+<p>Nein. Muskelkater zeigt nur, dass die Belastung neu oder ungewohnt war – nicht, dass das Training besonders effektiv war. Wer seit Monaten denselben Plan trainiert und sich steigert, hat oft kaum noch Muskelkater und baut trotzdem Muskeln auf. Der bessere Gradmesser für Fortschritt sind steigende Gewichte und Wiederholungen in deinem <a href="trainingstagebuch-fuehren.html">Trainingstagebuch</a>.</p>
+<h2>Was hilft gegen Muskelkater?</h2>
+<p>Ein Wundermittel gibt es nicht – der Körper braucht einfach etwas Zeit. Einige Dinge machen die Tage aber angenehmer:</p>
+<ul>
+<li><b>Lockere Bewegung:</b> Spazierengehen, leichtes Radfahren auf dem [[bike]] oder ein paar Minuten auf dem [[crosstrainer]] fühlen sich oft besser an als komplettes Stillsitzen.</li>
+<li><b>Wärme:</b> Eine warme Dusche oder ein Bad empfinden viele als wohltuend.</li>
+<li><b>Schlaf:</b> In der Nacht erholt sich dein Körper am besten. Gerade in den ersten Trainingswochen lohnt es sich, auf ausreichend Schlaf zu achten.</li>
+<li><b>Genug essen und trinken:</b> Ausreichend Eiweiß, Kalorien und Flüssigkeit sind die Grundlage für jede Regeneration.</li>
+</ul>
+<p>Intensives Dehnen oder harte Massagen direkt auf den schmerzenden Muskel bringen dagegen meist wenig und können unangenehm sein. Leichtes [[stretching]] ist in Ordnung, solange es sich gut anfühlt.</p>
+<h2>Darf ich mit Muskelkater trainieren?</h2>
+<p>Das hängt davon ab, wie stark er ist und welche Muskeln betroffen sind:</p>
+<table>
+<tr><th>Situation</th><th>Empfehlung</th></tr>
+<tr><td>Leichter Muskelkater</td><td>Normal trainieren – nach dem Aufwärmen ist er oft kaum noch zu spüren.</td></tr>
+<tr><td>Starker Kater in den Beinen</td><td>Heute Oberkörper trainieren, Beine erst wieder, wenn es deutlich besser ist.</td></tr>
+<tr><td>Bewegungen sind stark eingeschränkt</td><td>Pause oder nur lockere Bewegung. Schwere Sätze mit schlechter Technik bringen nichts.</td></tr>
+</table>
+<p>Ein Split wie <a href="push-pull-beine-split.html">Push/Pull/Beine</a> hat hier einen Vorteil: Während die Beine sich erholen, kannst du problemlos Brust oder Rücken trainieren.</p>
+<h2>Muskelkater vorbeugen: so geht’s</h2>
+<h3>Langsam einsteigen</h3>
+<p>Der häufigste Fehler ist, im ersten Training gleich alles zu geben. Starte bei neuen Übungen mit weniger Sätzen und Gewichten, bei denen noch einige Wiederholungen im Tank bleiben. In den folgenden Wochen steigerst du dich Schritt für Schritt – genau das meint <a href="progressive-ueberlastung.html">progressive Überlastung</a>.</p>
+<h3>Regelmäßig trainieren</h3>
+<p>Wer nur alle zwei Wochen ins Studio geht, startet jedes Mal fast wieder bei null und bekommt entsprechend oft Muskelkater. Zwei bis drei Einheiten pro Woche sorgen dafür, dass sich der Körper an die Belastung gewöhnt.</p>
+<h3>Neue Übungen dosiert einbauen</h3>
+<p>Tauschst du mehrere Übungen auf einmal aus, ist Muskelkater fast sicher. Nimm lieber eine neue Übung pro Training dazu und beginne mit 2 statt 4 Sätzen.</p>
+<h3>Aufwärmen</h3>
+<p>Ein paar Minuten lockeres Cardio und ein bis zwei leichte Aufwärmsätze der ersten Übung bereiten Muskeln und Gelenke vor. Gegen Muskelkater ist das kein Garant, aber du trainierst sauberer und fühlst dich besser.</p>
+<h2>Wann solltest du genauer hinschauen?</h2>
+<p>Muskelkater fühlt sich dumpf und flächig an und wird von Tag zu Tag besser. Ein plötzlicher, stechender Schmerz während einer Übung, Schmerzen im Gelenk statt im Muskel, starke Schwellungen oder Beschwerden, die nach etwa einer Woche nicht nachlassen, sind etwas anderes. In solchen Fällen solltest du das Training pausieren und ärztlich abklären lassen.</p>
+<h2>Fazit</h2>
+<p>Muskelkater ist eine normale Reaktion auf ungewohnte Belastung und verschwindet von selbst. Steig behutsam ein, trainiere regelmäßig und steigere dich in kleinen Schritten. Dann wird der Kater schnell seltener – und deine Fortschritte siehst du nicht an schmerzenden Beinen, sondern an deinen Zahlen im Trainingstagebuch.</p>
+'''},
 ]

@@ -234,4 +234,51 @@ ARTICLES_EN = [
 <h2>Who is PPL for?</h2>
 <p>Anyone who has trained for a few months and has at least 3 days a week. Beginners usually do better with a <a href="beginner-gym-workout-plan.html">full-body plan</a>.</p>
 '''},
+{
+'slug': 'muscle-soreness-what-helps', 'de': 'muskelkater-was-hilft',
+'title': 'Muscle Soreness (DOMS): What Helps and Can You Still Train?',
+'desc': 'Sore after the gym? Where muscle soreness comes from, how long it lasts, what actually helps, and when you can train again despite DOMS.',
+'cat': 'Basics', 'min': 6, 'date': '2026-12-02',
+'body': '''
+<p>The day after your first leg workout you can barely walk down the stairs, and two days later it feels even worse. Anyone who starts lifting or tries something new knows muscle soreness, often called DOMS (delayed onset muscle soreness). It is unpleasant, but usually harmless. Here is where it comes from, what helps, and how to keep training sensibly.</p>
+<h2>What causes muscle soreness?</h2>
+<p>Soreness appears when you load your muscles differently or harder than they are used to. This causes small damage in the muscle fibres, and the body responds with repair processes. The old "lactic acid build-up" explanation is now considered outdated.</p>
+<p>It tends to be worst after movements where the muscle is stretched under load, meaning the controlled lowering of a weight. Typical culprits are the [[rdl]], [[bulgarian]], [[walklunge]] or deep [[squat]].</p>
+<h2>How long does it last?</h2>
+<p>It usually does not start right away but a few hours after training. It often peaks on the second day and fades over the next few days. The more unfamiliar the workout, the longer it can take.</p>
+<p>The good news: if you repeat the same exercise regularly, your body adapts. By the second or third session, soreness is usually much milder.</p>
+<h2>Is soreness a sign of a good workout?</h2>
+<p>No. Soreness only shows that the stimulus was new or unusual, not that the workout was especially effective. People who have followed the same plan for months and keep progressing often barely get sore and still build muscle. A better measure of progress is rising weights and reps in your <a href="why-keep-a-workout-log.html">workout log</a>.</p>
+<h2>What helps with sore muscles?</h2>
+<p>There is no miracle cure; your body simply needs some time. A few things make those days more pleasant:</p>
+<ul>
+<li><b>Light movement:</b> walking, easy cycling on the [[bike]] or a few minutes on the [[crosstrainer]] often feel better than sitting still all day.</li>
+<li><b>Warmth:</b> many people find a warm shower or bath soothing.</li>
+<li><b>Sleep:</b> your body recovers best at night. Especially in your first weeks of training, prioritise enough sleep.</li>
+<li><b>Eat and drink enough:</b> adequate protein, calories and fluids are the basis of any recovery.</li>
+</ul>
+<p>Intense stretching or hard massage right on the sore muscle usually does little and can be uncomfortable. Gentle [[stretching]] is fine as long as it feels good.</p>
+<h2>Can I train with sore muscles?</h2>
+<p>It depends on how sore you are and which muscles are affected:</p>
+<table>
+<tr><th>Situation</th><th>Recommendation</th></tr>
+<tr><td>Mild soreness</td><td>Train as normal; after warming up you often barely notice it.</td></tr>
+<tr><td>Very sore legs</td><td>Train upper body today and return to legs once it is clearly better.</td></tr>
+<tr><td>Movement is strongly restricted</td><td>Rest or just move lightly. Heavy sets with poor form get you nowhere.</td></tr>
+</table>
+<p>A split like <a href="push-pull-legs-split.html">push/pull/legs</a> has an advantage here: while your legs recover, you can train chest or back without a problem.</p>
+<h2>How to prevent muscle soreness</h2>
+<h3>Start slowly</h3>
+<p>The most common mistake is going all out in the first session. With new exercises, start with fewer sets and weights that leave a few reps in the tank. Then build up step by step over the following weeks; that is exactly what <a href="progressive-overload.html">progressive overload</a> means.</p>
+<h3>Train consistently</h3>
+<p>If you only go to the gym every other week, you start almost from scratch each time and get sore often. Two to three sessions a week let your body get used to the load.</p>
+<h3>Add new exercises gradually</h3>
+<p>Swap several exercises at once and soreness is almost guaranteed. Add one new exercise per workout instead and start with 2 sets rather than 4.</p>
+<h3>Warm up</h3>
+<p>A few minutes of easy cardio and one or two light warm-up sets of your first exercise prepare muscles and joints. It is no guarantee against soreness, but you will train with better form and feel better.</p>
+<h2>When should you look more closely?</h2>
+<p>Muscle soreness feels dull and spread out, and gets better day by day. A sudden, sharp pain during an exercise, pain in a joint rather than the muscle, strong swelling, or symptoms that do not ease after about a week are something different. In those cases, pause training and get it checked by a doctor.</p>
+<h2>Bottom line</h2>
+<p>Muscle soreness is a normal response to unfamiliar training and goes away on its own. Ease in, train regularly and progress in small steps. Soreness will quickly become rarer, and you will see your progress not in aching legs but in the numbers in your workout log.</p>
+'''},
 ]
