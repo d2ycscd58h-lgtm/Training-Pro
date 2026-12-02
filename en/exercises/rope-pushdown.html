@@ -18,10 +18,11 @@ html,body{margin:0;background:#0f1012;color:#f2f3f5;font-family:-apple-system,Bl
 a{color:#7fb3f0}a:hover{color:#a9cdf6}
 .w{max-width:860px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:5;background:rgba(15,16,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1f2125}
-header .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px;max-width:1080px}
+header .w{max-width:1080px}.hbar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+.tabs{display:flex;align-items:center;gap:4px}.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:#c9cdd3;font-size:14.5px;font-weight:550;white-space:nowrap}
+.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}.tabs a.on{background:rgba(57,135,229,.18);color:#fff}.tabs-m{display:none}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#f2f3f5;font-size:16px}
 .brand img{width:30px;height:30px;border-radius:8px}
-nav{display:flex;align-items:center;gap:16px;font-size:15px}nav a{color:#c9cdd3;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:13px;font-weight:700;font-size:16px;text-decoration:none;background:var(--accent);color:#fff!important;border:0;cursor:pointer}
 .btn.sm{height:36px;padding:0 13px;font-size:14px;border-radius:10px}
 .crumbs{font-size:13px;color:#8b9098;margin:22px 0 6px}.crumbs a{color:#8b9098;text-decoration:none}
@@ -55,15 +56,20 @@ details{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:1
 .bar{display:flex;align-items:center;justify-content:center;gap:3px;min-height:150px;margin:10px 0}
 .bar .rod{height:10px;width:70px;background:#8b9098;border-radius:3px}.bar .sl{height:22px;width:16px;background:#a3a8b0;border-radius:3px}
 .bar .p{border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;writing-mode:vertical-rl}
-footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}footer a{color:#a3a8b0;margin-right:16px}
-@media(max-width:600px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}nav .hm{display:none}}
+footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{color:#a3a8b0}
+html,body{overflow-x:clip}
+@media(max-width:760px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}.tabs-d{display:none}
+ .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}.tabs-m a{background:rgba(255,255,255,.06);font-size:13.5px}}
+.js .rv{opacity:0;transform:translate3d(0,40px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What muscles does the Rope pushdown work?", "acceptedAnswer": {"@type": "Answer", "text": "The Rope pushdown mainly works the triceps."}}, {"@type": "Question", "name": "What equipment do I need for the Rope pushdown?", "acceptedAnswer": {"@type": "Answer", "text": "Equipment: cable with rope."}}, {"@type": "Question", "name": "How many sets and reps for the Rope pushdown?", "acceptedAnswer": {"@type": "Answer", "text": "For muscle growth 3–4 sets of 6–12 reps, for strength 3–5 sets of 3–6 reps. Add weight or reps from session to session."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://meintrainingstagebuch.com/"}, {"@type": "ListItem", "position": 2, "name": "Exercises", "item": "https://meintrainingstagebuch.com/en/exercises/"}, {"@type": "ListItem", "position": 3, "name": "Arm exercises (biceps & triceps)", "item": "https://meintrainingstagebuch.com/en/exercises/arms.html"}, {"@type": "ListItem", "position": 4, "name": "Rope pushdown", "item": "https://meintrainingstagebuch.com/en/exercises/rope-pushdown.html"}]}</script>
 </head>
 <body>
 <header><div class="w">
-  <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
-  <nav><a href="/en/exercises/">Exercises</a><a class="hm" href="/en/guides/">Guides</a><a class="hm" href="/en/calculators/">Calculators</a><a class="hm" href="/uebungen/trizepsdruecken-mit-seil.html" hreflang="de">Deutsch</a><a class="btn sm" href="/app.html">Try free</a></nav>
+  <div class="hbar"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
+  <nav class="tabs tabs-d"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/trizepsdruecken-mit-seil.html" hreflang="de">Deutsch</a></nav><a class="btn sm" href="/app.html">Try free</a></div>
+  <nav class="tabs tabs-m"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/trizepsdruecken-mit-seil.html" hreflang="de">Deutsch</a></nav>
 </div></header>
 <main class="w">
 <div class="crumbs"><a href="/">Home</a> › <a href="/en/exercises/">Exercises</a> › <a href="/en/exercises/arms.html">Arm exercises (biceps &amp; triceps)</a> › Rope pushdown</div><div class="hero"><div class="fig"><svg class="ex" viewBox="0 0 64 64" width="92" height="92" aria-hidden="true"><line class="gr" x1="6" y1="58" x2="58" y2="58"/><circle class="eq" cx="46" cy="6" r="3"/><polyline class="eq" points="46,9 39,34"/><polyline class="eq" points="39,34 35,41"/><polyline class="eq" points="39,34 43,41"/><polyline class="fg" points="28,18 28,37"/><polyline class="fg" points="28,37 28,47 28,58"/><polyline class="fg" points="28,18 30,30 38,41"/><circle class="hd" cx="28" cy="10" r="5"/></svg></div><div><h1>Rope pushdown: How to, Muscles Worked &amp; Tips</h1><p class="lead" style="margin:0">The Rope pushdown is an exercise for the <b>triceps</b>.</p></div></div>
@@ -76,8 +82,10 @@ footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8
 </main>
 <footer><div class="w">
 <p style="margin:0 0 10px;font-size:13px;color:#8b9098">Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.</p>
-<a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a>
+<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a></div>
 </div></footer>
+<script>document.documentElement.classList.add('js');(function(){var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table');
+if(!('IntersectionObserver' in window))return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();</script>
 
 </body>
 </html>

@@ -65,115 +65,206 @@
 <meta name="theme-color" content="#0f1012">
 <style>
   /* ===== Hier anpassen ===== */
-  :root{--accent:#3987e5}
+  :root{--accent:#3987e5;--bg:#0b0c0e;--card:#141619;--line:#24272c;--t2:#a3a8b0;--t3:#7d838c}
   *{box-sizing:border-box}
-  html,body{margin:0;background:#0f1012;color:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;background:var(--bg);color:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit}
-  .w{max-width:1080px;margin:0 auto;padding:0 22px}
-  .muted{color:#a3a8b0}
-  header{position:sticky;top:0;z-index:5;background:rgba(15,16,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1f2125}
-  header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:17px}
+  img{max-width:100%}
+  .w{max-width:1120px;margin:0 auto;padding:0 22px}
+  .muted{color:var(--t2)}
+  /* ---------- Kopfzeile mit Reitern ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.72);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:17px;flex:none}
   .brand img{width:32px;height:32px;border-radius:8px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid #2a2d33;background:#1a1c20;color:#f2f3f5;cursor:pointer}
-  .btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:11px}
-  .hero{padding:64px 0 30px;background:radial-gradient(900px 500px at 70% 10%, color-mix(in srgb,var(--accent) 28%,transparent), transparent 70%)}
-  .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  h1{font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lead{font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:#c9cdd3;margin:0 0 26px;max-width:540px}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .note{font-size:13px;color:#8b9098;margin-top:14px}
-  .phone{width:min(300px,78vw);aspect-ratio:390/844;border-radius:44px;padding:10px;background:#1b1d21;border:1px solid #2c2f35;box-shadow:0 30px 80px rgba(0,0,0,.55);margin:0 auto}
-  .phone img{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block}
-  section{padding:64px 0}
-  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 12px}
-  .sub{font-size:17px;color:#a3a8b0;margin:0 0 34px;max-width:620px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:#16181b;border:1px solid #23262b;border-radius:20px;padding:22px}
-  .card .ic{font-size:26px;margin-bottom:10px}
-  .card h3{margin:0 0 6px;font-size:18px}
-  .card p{margin:0;color:#a3a8b0;line-height:1.5;font-size:15px}
-  .strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 20px;margin:0 -22px}
-  .strip figure{margin:0;flex:none;scroll-snap-align:center;text-align:center}
-  .strip .phone{width:240px}
-  .strip figcaption{margin-top:12px;color:#a3a8b0;font-size:14px}
-  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .steps .card{position:relative;padding-top:56px}
-  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
-  .price{max-width:440px;margin:0 auto;text-align:center;padding:34px 28px;border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,#16181b),#16181b);border:1px solid color-mix(in srgb,var(--accent) 40%,#23262b)}
-  .price .amt{font-size:56px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
-  .price ul{list-style:none;padding:0;margin:20px 0 26px;text-align:left;display:grid;gap:10px}
-  .price li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:10px}
-  details{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:16px 20px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:650;font-size:16px}
-  details p{color:#a3a8b0;line-height:1.55;margin:10px 0 0}
-  footer{border-top:1px solid #1f2125;padding:30px 0 50px;color:#8b9098;font-size:14px}
-  footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  footer a{margin-left:18px}
-  @media (max-width:820px){
-    .hero{padding-top:40px}
-    .hero .w{grid-template-columns:1fr}
-    .grid,.steps{grid-template-columns:1fr}
-    .hide-m{display:none}
+  .tabs{display:flex;align-items:center;gap:4px}
+  .tabs a{padding:8px 13px;border-radius:999px;text-decoration:none;color:#c9cdd3;font-size:14.5px;font-weight:550;transition:background .2s,color .2s;white-space:nowrap}
+  .tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tabs-m{display:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid #2a2d33;background:#1a1c20;color:#f2f3f5;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.p{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .btn.sm{height:38px;padding:0 16px;font-size:14px}
+  @media (max-width:860px){
+    .tabs-d{display:none}
+    .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}
+    .tabs-m a{background:rgba(255,255,255,.06);padding:7px 12px;font-size:13.5px}
   }
-.steps[hidden]{display:none!important}.os-switch{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface,#1b1d21);border:1px solid var(--line,#2c2f35);margin:6px 0 18px}.os-switch button{border:0;border-radius:10px;padding:9px 20px;font:inherit;font-weight:600;background:transparent;color:inherit;opacity:.7;cursor:pointer}.os-switch button.on{background:#3987e5;color:#fff;opacity:1}
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:90px 0 40px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(700px 480px at 72% 18%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),radial-gradient(520px 380px at 12% 70%,rgba(34,197,94,.16),transparent 70%);pointer-events:none;animation:glow 12s ease-in-out infinite alternate}
+  @keyframes glow{to{transform:translate3d(-3%,4%,0) scale(1.08)}}
+  .hero .w{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#c9cdd3;margin-bottom:18px}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#58c7e8 50%,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(17px,2.2vw,21px);line-height:1.5;color:#c9cdd3;margin:0 0 28px;max-width:560px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .note{font-size:13px;color:var(--t3);margin-top:16px}
+  .phone{width:min(300px,74vw);aspect-ratio:390/844;border-radius:46px;padding:10px;background:#1b1d21;border:1px solid #2c2f35;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;margin:0 auto}
+  .phone img{width:100%;height:100%;object-fit:cover;border-radius:36px;display:block}
+  .hero .phone{will-change:transform}
+  /* ---------- Abschnitte ---------- */
+  section{padding:90px 0}
+  h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.035em;line-height:1.05;margin:0 0 14px;font-weight:800}
+  .sub{font-size:clamp(17px,2vw,20px);color:var(--t2);margin:0 0 40px;max-width:640px;line-height:1.5}
+  .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:30px 0 10px}
+  .stat{text-align:center;padding:22px 10px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+  .stat b{display:block;font-size:clamp(30px,4.5vw,44px);letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#b9c2cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:14px;color:var(--t2)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;transition:border-color .3s,transform .3s}
+  .card:hover{border-color:#3a3e45}
+  .card .ic{font-size:30px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--t2);line-height:1.55;font-size:15.5px}
+  /* Entdecken: große Bildkarten */
+  .explore{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .xcard{background:linear-gradient(160deg,#1d2a3d,#0f1114);position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid var(--line);isolation:isolate}
+  .xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .xcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.82))}
+  .xcard:hover img{transform:scale(1.12)}
+  .xcard .in{padding:26px}
+  .xcard small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9cc4f5;margin-bottom:8px}
+  .xcard h3{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+  .xcard p{margin:0 0 14px;color:#d3d6db;line-height:1.45;font-size:15px}
+  .xcard .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+  .xcard .go::after{content:"→";transition:transform .3s}.xcard:hover .go::after{transform:translateX(4px)}
+  /* Bildband mit Parallaxe */
+  .band{background:linear-gradient(160deg,#16202c,#0b0c0e);position:relative;height:min(78vh,620px);overflow:hidden;display:grid;place-items:center;text-align:center}
+  .band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform;filter:brightness(.42)}
+  .band .w{position:relative}
+  .band h2{font-size:clamp(34px,6vw,68px)}
+  .band p{font-size:clamp(17px,2.2vw,21px);color:#e3e6ea;max-width:620px;margin:0 auto}
+  .strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 24px;margin:0 -22px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{margin:0;flex:none;scroll-snap-align:center;text-align:center}
+  .strip .phone{width:230px}
+  .strip figcaption{margin-top:14px;color:var(--t2);font-size:14px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .steps .card{position:relative;padding-top:60px}
+  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:26px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+  .steps[hidden]{display:none!important}
+  .os-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#1b1d21;border:1px solid #2c2f35;margin:6px 0 20px}
+  .os-switch button{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .os-switch button.on{background:var(--accent);color:#fff}
+  .price{max-width:460px;margin:0 auto;text-align:center;padding:40px 30px;border-radius:32px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 22%,#16181b),#141619 70%);border:1px solid color-mix(in srgb,var(--accent) 45%,#2c2f35);box-shadow:0 30px 80px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .price .amt{font-size:64px;font-weight:800;letter-spacing:-.04em;margin:6px 0}
+  .price ul{list-style:none;padding:0;margin:22px 0 28px;text-align:left;display:grid;gap:11px}
+  .price li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:10px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:650;font-size:16px}
+  details p{color:var(--t2);line-height:1.55;margin:10px 0 0}
+  /* ---------- Fußzeile: bricht um statt seitlich zu scrollen ---------- */
+  footer{border-top:1px solid #1c1e22;padding:44px 0 50px;color:var(--t3);font-size:14px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+  .fgrid b{display:block;color:#e7e9ec;margin-bottom:10px;font-size:14px}
+  .fgrid a{display:block;text-decoration:none;color:var(--t2);padding:4px 0}
+  .fgrid a:hover{color:#fff}
+  .fnote{margin-top:30px;padding-top:20px;border-top:1px solid #1c1e22;font-size:12.5px;line-height:1.6}
+  @media (max-width:860px){
+    .hero{padding-top:44px}
+    .hero .w,.grid,.steps,.explore{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .xcard{min-height:300px}
+    section{padding:70px 0}
+  }
+  /* ---------- Scroll-Effekte: fliegen beim Scrollen hinein und beim Zurückscrollen wieder hinaus ---------- */
+  .js [data-r]{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js [data-r=up]{transform:translate3d(0,60px,0)}
+  .js [data-r=left]{transform:translate3d(-70px,0,0)}
+  .js [data-r=right]{transform:translate3d(70px,0,0)}
+  .js [data-r=zoom]{transform:scale(.86)}
+  .js [data-r=tilt]{transform:perspective(900px) rotateX(18deg) translate3d(0,70px,0)}
+  .js [data-r].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1!important;transform:none!important;transition:none}.hero::before{animation:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <header><div class="w">
-  <a class="brand" href="#"><img src="apple-touch-icon.png" alt="">Trainingstagebuch</a>
-  <a class="btn sm p" href="#preis">Kaufen</a>
+  <div class="bar">
+    <a class="brand" href="/"><img src="apple-touch-icon.png" alt="">Trainingstagebuch</a>
+    <nav class="tabs tabs-d" aria-label="Hauptmenü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
+    <a class="btn sm p" href="app.html">Gratis testen</a>
+  </div>
+  <nav class="tabs tabs-m" aria-label="Menü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
 </div></header>
 
 <div class="hero"><div class="w">
   <div>
-    <h1>Jedes Training<br>ein bisschen <em>stärker.</em></h1>
-    <p class="lead">Trag Gewicht und Wiederholungen in Sekunden ein. Die App zeigt dir sofort, was du letztes Mal geschafft hast – und schlägt dir das Ziel für heute vor.</p>
-    <div class="ctas">
+    <span class="eyebrow" data-r="up">Neu: Muskelkarte · Programme · Freunde-Ranglisten</span>
+    <h1 data-r="up" style="--d:.08s">Jedes Training<br>ein bisschen <em>stärker.</em></h1>
+    <p class="lead" data-r="up" style="--d:.16s">Trag Gewicht und Wiederholungen in Sekunden ein. Die App zeigt dir sofort, was du letztes Mal geschafft hast – und schlägt dir das Ziel für heute vor.</p>
+    <div class="ctas" data-r="up" style="--d:.24s">
       <a class="btn p" href="app.html">7 Tage gratis testen</a>
       <a class="btn" href="#preis">Einmalig 4,99 €</a>
     </div>
-    <div class="note">Kein Abo · Kein Konto · Deine Daten bleiben auf deinem Handy</div>
+    <div class="note" data-r="up" style="--d:.32s">Kein Abo · Kein Konto · Deine Daten bleiben auf deinem Handy</div>
   </div>
-  <div class="phone"><img src="shot-exercise.png" alt="Übung mit Ziel für heute"></div>
+  <div data-r="zoom" style="--d:.2s"><div class="phone" id="heroPhone"><img src="shot-exercise.png" alt="Übung mit Ziel für heute"></div></div>
 </div></div>
 
-<section><div class="w">
-  <h2>Gemacht fürs Studio</h2>
-  <p class="sub">Keine Social-Feeds, keine Werbung, kein Schnickschnack. Nur das, was du zwischen zwei Sätzen brauchst.</p>
+<div class="w"><div class="stats">
+  <div class="stat" data-r="up"><b data-count="117">117</b><span>Übungen mit Animation</span></div>
+  <div class="stat" data-r="up" style="--d:.08s"><b data-count="7">7</b><span>Tage gratis testen</span></div>
+  <div class="stat" data-r="up" style="--d:.16s"><b>4,99 €</b><span>einmalig, für immer</span></div>
+  <div class="stat" data-r="up" style="--d:.24s"><b>0 €</b><span>Abo – nie</span></div>
+</div></div>
+
+<section id="funktionen"><div class="w">
+  <h2 data-r="up">Gemacht fürs Studio.</h2>
+  <p class="sub" data-r="up" style="--d:.08s">Keine Social-Feeds, keine Werbung, kein Schnickschnack. Nur das, was du zwischen zwei Sätzen brauchst.</p>
   <div class="grid">
-    <div class="card"><div class="ic">🎯</div><h3>Ziel für jeden Satz</h3><p>Aus deinem letzten Training berechnet: mehr Wiederholungen oder mehr Gewicht – du siehst es direkt über dem Eingabefeld.</p></div>
-    <div class="card"><div class="ic">🏋️</div><h3>Über 100 Übungen</h3><p>Jede mit eigenem Bild, Zeitlupen-Animation der Bewegung, markierten Knackpunkten und Tipps zu Griff und Stand.</p></div>
-    <div class="card"><div class="ic">📋</div><h3>Routinen</h3><p>Brust-Tag, Rücken-Tag, Bein-Tag: einmal anlegen, beim Training nur noch abarbeiten.</p></div>
-    <div class="card"><div class="ic">📈</div><h3>Fortschritt</h3><p>Diagramme für Gewicht, geschätztes 1RM und Volumen. Neue Bestwerte werden markiert.</p></div>
-    <div class="card"><div class="ic">📅</div><h3>Planen & erinnern</h3><p>Trainingstage planen und mit Erinnerung in den Kalender deines Handys übernehmen.</p></div>
-    <div class="card"><div class="ic">🔒</div><h3>Privat & offline</h3><p>Alles bleibt auf deinem Gerät, funktioniert auch ohne Netz im Keller-Gym. Backup jederzeit als Datei.</p></div>
+    <div class="card" data-r="up"><div class="ic">🎯</div><h3>Ziel für jeden Satz</h3><p>Aus deinem letzten Training berechnet: mehr Wiederholungen oder mehr Gewicht. Nach einer Pause steigst du sanft wieder ein.</p></div>
+    <div class="card" data-r="up" style="--d:.08s"><div class="ic">🏋️</div><h3>Über 100 Übungen</h3><p>Jede mit Zeitlupen-Animation, markierten Knackpunkten und Tipps zu Griff und Stand.</p></div>
+    <div class="card" data-r="up" style="--d:.16s"><div class="ic">🫀</div><h3>Muskelkarte</h3><p>Sieh auf einen Blick, welche Muskeln du diese Woche trainiert hast – und welche zu kurz kommen.</p></div>
+    <div class="card" data-r="up"><div class="ic">📋</div><h3>Fertige Programme</h3><p>Anfängerplan, 5×5, Push/Pull/Beine, Po & Beine: mit einem Tipp starten, die App schaltet automatisch weiter.</p></div>
+    <div class="card" data-r="up" style="--d:.08s"><div class="ic">🏆</div><h3>Mit Freunden messen</h3><p>Gruppe per Link starten und Abzeichen, Trainings und Bestwerte vergleichen.</p></div>
+    <div class="card" data-r="up" style="--d:.16s"><div class="ic">🔒</div><h3>Privat & offline</h3><p>Alles bleibt auf deinem Gerät und funktioniert ohne Netz. Umzug aus Strong oder Hevy mit einem Klick.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:10px"><div class="w">
-  <h2>So sieht's aus</h2>
-  <p class="sub">Hell oder dunkel, in deiner Lieblingsfarbe, auf Deutsch oder Englisch.</p>
+<section style="padding-top:20px"><div class="w">
+  <h2 data-r="up">Mehr als eine App.</h2>
+  <p class="sub" data-r="up" style="--d:.08s">Kostenloses Wissen für dein Training – zum Nachschlagen, Planen und Ausrechnen.</p>
+  <div class="explore">
+    <a class="xcard" href="uebungen/" data-r="tilt"><img src="https://images.unsplash.com/photo-1734630341082-0fec0e10126c?auto=format&fit=crop&w=1000&q=72" alt="Kurzhanteln im Fitnessstudio" loading="lazy"><div class="in"><small>Übungslexikon</small><h3>117 Übungen</h3><p>Ausführung, trainierte Muskeln, Sätze und Wiederholungen – sortiert nach Muskelgruppe.</p><span class="go">Übungen ansehen</span></div></a>
+    <a class="xcard" href="ratgeber/" data-r="tilt" style="--d:.1s"><img src="https://images.unsplash.com/photo-1511871893393-82e9c16b81e3?auto=format&fit=crop&w=1000&q=72" alt="Notizbuch mit Stift" loading="lazy"><div class="in"><small>Ratgeber</small><h3>Trainingspläne & Tipps</h3><p>Anfängerplan, Push/Pull/Beine, progressive Überlastung, Muskelkater und mehr.</p><span class="go">Ratgeber lesen</span></div></a>
+    <a class="xcard" href="rechner/" data-r="tilt" style="--d:.2s"><img src="https://images.unsplash.com/photo-1689514226761-336eaf77e311?auto=format&fit=crop&w=1000&q=72" alt="Langhantel mit Hantelscheiben" loading="lazy"><div class="in"><small>Rechner</small><h3>1RM & Hantelscheiben</h3><p>Maximalgewicht berechnen und sofort sehen, welche Scheiben auf die Stange kommen.</p><span class="go">Zu den Rechnern</span></div></a>
+  </div>
+</div></section>
+
+<div class="band"><img src="https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&fit=crop&w=1800&q=70" alt="" id="bandImg" loading="lazy"><div class="w">
+  <h2 data-r="zoom">Weißt du noch, was du letztes Mal gedrückt hast?</h2>
+  <p data-r="up" style="--d:.12s">Die App schon. Und sie sagt dir, was heute drin ist.</p>
+</div></div>
+
+<section><div class="w center">
+  <h2 data-r="up">So sieht's aus.</h2>
+  <p class="sub" data-r="up" style="--d:.08s">Hell oder dunkel, in deiner Lieblingsfarbe, auf Deutsch oder Englisch.</p>
+</div><div class="w">
   <div class="strip">
-    <figure><div class="phone"><img src="shot-home.png" alt="" loading="lazy"></div><figcaption>Übungen & Routinen</figcaption></figure>
-    <figure><div class="phone"><img src="shot-exercise.png" alt="" loading="lazy"></div><figcaption>Sätze eintragen</figcaption></figure>
-    <figure><div class="phone"><img src="shot-progress.png" alt="" loading="lazy"></div><figcaption>Fortschritt</figcaption></figure>
-    <figure><div class="phone"><img src="shot-history.png" alt="" loading="lazy"></div><figcaption>Verlauf</figcaption></figure>
-    <figure><div class="phone"><img src="shot-splash.png" alt="" loading="lazy"></div><figcaption>Persönliche Begrüßung</figcaption></figure>
+    <figure data-r="right"><div class="phone"><img src="shot-home.png" alt="" loading="lazy"></div><figcaption>Übungen & Routinen</figcaption></figure>
+    <figure data-r="right" style="--d:.08s"><div class="phone"><img src="shot-exercise.png" alt="" loading="lazy"></div><figcaption>Sätze eintragen</figcaption></figure>
+    <figure data-r="right" style="--d:.16s"><div class="phone"><img src="shot-progress.png" alt="" loading="lazy"></div><figcaption>Fortschritt</figcaption></figure>
+    <figure data-r="right" style="--d:.24s"><div class="phone"><img src="shot-history.png" alt="" loading="lazy"></div><figcaption>Verlauf</figcaption></figure>
+    <figure data-r="right" style="--d:.32s"><div class="phone"><img src="shot-splash.png" alt="" loading="lazy"></div><figcaption>Persönliche Begrüßung</figcaption></figure>
   </div>
 </div></section>
 
 <section><div class="w">
-  <h2>In 30 Sekunden auf deinem Handy</h2>
-  <p class="sub">Kein App Store nötig – die App läuft direkt vom Startbildschirm, wie jede andere App. Für iPhone und Android.</p>
-  <p style="margin:0 0 22px"><a class="btn p" href="app.html?install">App auf den Startbildschirm holen</a></p>
+  <h2 data-r="up">In 30 Sekunden auf deinem Handy.</h2>
+  <p class="sub" data-r="up" style="--d:.08s">Kein App Store nötig – die App läuft direkt vom Startbildschirm, wie jede andere App. Für iPhone und Android.</p>
+  <p style="margin:0 0 22px;--d:.12s" data-r="up"><a class="btn p" href="app.html?install">App auf den Startbildschirm holen</a></p>
   <div class="os-switch" role="tablist"><button type="button" data-os="ios" class="on">iPhone</button><button type="button" data-os="and">Android</button></div>
   <div class="steps" data-steps="ios">
-    <div class="card"><h3>In Safari öffnen</h3><p>Tippe auf „Gratis testen“. Die App öffnet sich in Safari.</p></div>
-    <div class="card"><h3>Teilen → Zum Home-Bildschirm</h3><p>Unten in Safari auf ••• bzw. ☰ oder das Teilen-Symbol tippen, dann „Teilen“ und „Zum Home-Bildschirm“ wählen.</p></div>
-    <div class="card"><h3>Loslegen</h3><p>App-Symbol antippen, Namen eingeben, trainieren. 7 Tage lang alles gratis.</p></div>
+    <div class="card" data-r="up"><h3>In Safari öffnen</h3><p>Tippe auf „Gratis testen“. Die App öffnet sich in Safari.</p></div>
+    <div class="card" data-r="up" style="--d:.08s"><h3>Teilen → Zum Home-Bildschirm</h3><p>Unten in Safari auf ••• bzw. ☰ oder das Teilen-Symbol tippen, dann „Teilen“ und „Zum Home-Bildschirm“ wählen.</p></div>
+    <div class="card" data-r="up" style="--d:.16s"><h3>Loslegen</h3><p>App-Symbol antippen, Namen eingeben, trainieren. 7 Tage lang alles gratis.</p></div>
   </div>
   <div class="steps" data-steps="and" hidden>
     <div class="card"><h3>In Chrome öffnen</h3><p>Tippe auf „Gratis testen“. Die App öffnet sich in Chrome.</p></div>
@@ -184,7 +275,7 @@
 </div></section>
 
 <section id="preis"><div class="w">
-  <div class="price">
+  <div class="price" data-r="zoom">
     <div class="muted">Einmalkauf</div>
     <div class="amt">4,99 €</div>
     <div class="muted">inkl. MwSt. · kein Abo</div>
@@ -201,12 +292,7 @@
 </div></section>
 
 <section style="padding-top:10px"><div class="w" style="max-width:760px">
-  <h2>Übungen und Trainingspläne</h2>
-  <p class="sub" style="margin-bottom:18px">Über 100 Übungen mit Anleitung im <a href="uebungen/">Übungslexikon</a> – und Trainingspläne, Tipps und Grundlagen im <a href="ratgeber/">Ratgeber</a>. Dazu kostenlos: der <a href="rechner/1rm-rechner.html">1RM-Rechner</a> und der <a href="rechner/scheiben-rechner.html">Scheiben-Rechner</a>.</p>
-</div></section>
-
-<section style="padding-top:10px"><div class="w" style="max-width:760px">
-  <h2>Häufige Fragen</h2>
+  <h2 data-r="up">Häufige Fragen.</h2>
   <details><summary>Wie schalte ich die App nach dem Kauf frei?</summary><p>Du bekommst direkt nach dem Kauf eine E-Mail mit deinem Lizenzcode. Öffne die App, tippe auf „Freischalten“ (oder Zahnrad → Lizenz) und füge den Code ein. Fertig.</p></details>
   <details><summary>Wo werden meine Trainingsdaten gespeichert?</summary><p>Nur auf deinem Gerät. Es gibt kein Konto und keinen Server, der deine Trainings sieht. Über „Backup sichern“ kannst du jederzeit eine Datei in iCloud Drive oder der Dateien-App ablegen.</p></details>
   <details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Nach dem ersten Öffnen läuft sie komplett offline. Internet brauchst du nur einmal zum Freischalten.</p></details>
@@ -216,9 +302,14 @@
   <details><summary>Kann ich mein Geld zurückbekommen?</summary><p>Wenn etwas nicht passt, schreib uns innerhalb von 14 Tagen über das Impressum – wir kümmern uns darum.</p></details>
 </div></section>
 
-<footer><div class="w" style="display:block;margin-bottom:14px;font-size:13px">Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.</div><div class="w">
-  <span>© <span id="yr"></span> Trainingstagebuch</span>
-  <span><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="en/exercises/" hreflang="en">English</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+<footer><div class="w">
+  <div class="fgrid">
+    <div><a class="brand" href="/" style="margin-bottom:10px"><img src="apple-touch-icon.png" alt="">Trainingstagebuch</a><span>Die Trainings-App fürs Gym – ohne Abo.</span></div>
+    <div><b>App</b><a href="app.html">Gratis testen</a><a href="#funktionen">Funktionen</a><a href="#preis">Preis</a></div>
+    <div><b>Wissen</b><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="en/exercises/" hreflang="en">English</a></div>
+    <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+  <div class="fnote">© <span id="yr"></span> Trainingstagebuch · Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.<br>Fotos: Jason Grant, JESHOOTS.COM, Alex Saks, Samuel Girven via <a href="https://unsplash.com" style="display:inline;padding:0">Unsplash</a>.</div>
 </div></footer>
 
 <script>
@@ -226,6 +317,24 @@
   const CHECKOUT = 'https://buy.polar.sh/polar_cl_HQlI0e8lITHFglq4iEA69gxeA8emvku4Bp97x3wLJ6V';
   document.querySelectorAll('[data-buy]').forEach(a => a.href = CHECKOUT);
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Scroll-Effekte: Elemente fliegen hinein, wenn sie sichtbar werden, und wieder hinaus, wenn sie den Bildschirm verlassen
+  (function () {
+    const els = document.querySelectorAll('[data-r]');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+    // Zahlen hochzählen
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target, n = +el.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(e => cio.observe(e));
+    // Parallaxe: Handy im Kopfbereich neigt sich, Bildband bewegt sich langsamer als die Seite
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ph = document.getElementById('heroPhone'), band = document.getElementById('bandImg'); let tick = false;
+    const upd = () => { tick = false; const y = scrollY, vh = innerHeight;
+      if (ph) ph.style.transform = `translate3d(0,${y * -.12}px,0) rotate(${Math.min(y * .012, 6)}deg)`;
+      if (band) { const r = band.parentNode.getBoundingClientRect(); const p = (r.top + r.height / 2 - vh / 2) / vh; band.style.transform = `translate3d(0,${p * 70}px,0) scale(1.05)`; } };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
 </script>
 </body>
 </html>

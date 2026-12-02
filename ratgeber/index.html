@@ -18,10 +18,11 @@ html,body{margin:0;background:#0f1012;color:#f2f3f5;font-family:-apple-system,Bl
 a{color:#7fb3f0}a:hover{color:#a9cdf6}
 .w{max-width:860px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:5;background:rgba(15,16,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1f2125}
-header .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px;max-width:1080px}
+header .w{max-width:1080px}.hbar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+.tabs{display:flex;align-items:center;gap:4px}.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:#c9cdd3;font-size:14.5px;font-weight:550;white-space:nowrap}
+.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}.tabs a.on{background:rgba(57,135,229,.18);color:#fff}.tabs-m{display:none}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#f2f3f5;font-size:16px}
 .brand img{width:30px;height:30px;border-radius:8px}
-nav{display:flex;align-items:center;gap:16px;font-size:15px}nav a{color:#c9cdd3;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:13px;font-weight:700;font-size:16px;text-decoration:none;background:var(--accent);color:#fff!important;border:0;cursor:pointer}
 .btn.sm{height:36px;padding:0 13px;font-size:14px;border-radius:10px}
 .crumbs{font-size:13px;color:#8b9098;margin:22px 0 6px}.crumbs a{color:#8b9098;text-decoration:none}
@@ -55,23 +56,30 @@ details{background:#16181b;border:1px solid #23262b;border-radius:14px;padding:1
 .bar{display:flex;align-items:center;justify-content:center;gap:3px;min-height:150px;margin:10px 0}
 .bar .rod{height:10px;width:70px;background:#8b9098;border-radius:3px}.bar .sl{height:22px;width:16px;background:#a3a8b0;border-radius:3px}
 .bar .p{border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;writing-mode:vertical-rl}
-footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}footer a{color:#a3a8b0;margin-right:16px}
-@media(max-width:600px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}nav .hm{display:none}}
+footer{border-top:1px solid #1f2125;margin-top:50px;padding:26px 0 44px;color:#8b9098;font-size:13.5px;line-height:1.6}.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{color:#a3a8b0}
+html,body{overflow-x:clip}
+@media(max-width:760px){.hero{flex-direction:column;align-items:flex-start}.facts{grid-template-columns:1fr}.tabs-d{display:none}
+ .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}.tabs-m a{background:rgba(255,255,255,.06);font-size:13.5px}}
+.js .rv{opacity:0;transform:translate3d(0,40px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meintrainingstagebuch.com/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://meintrainingstagebuch.com/ratgeber/"}]}</script>
 </head>
 <body>
 <header><div class="w">
-  <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
-  <nav><a href="/uebungen/">Übungen</a><a class="hm" href="/ratgeber/">Ratgeber</a><a class="hm" href="/rechner/">Rechner</a><a class="hm" href="/en/guides/" hreflang="en">English</a><a class="btn sm" href="/app.html">Gratis testen</a></nav>
+  <div class="hbar"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
+  <nav class="tabs tabs-d"><a href="/uebungen/">Übungen</a><a href="/ratgeber/" class=on>Ratgeber</a><a href="/rechner/">Rechner</a><a href="/en/guides/" hreflang="en">English</a></nav><a class="btn sm" href="/app.html">Gratis testen</a></div>
+  <nav class="tabs tabs-m"><a href="/uebungen/">Übungen</a><a href="/ratgeber/" class=on>Ratgeber</a><a href="/rechner/">Rechner</a><a href="/en/guides/" hreflang="en">English</a></nav>
 </div></header>
 <main class="w">
 <div class="crumbs"><a href="/">Startseite</a> › Ratgeber</div><h1>Ratgeber: Krafttraining verstehen und besser trainieren</h1><p class="lead">Trainingspläne, Grundlagen und Übungen: verständlich erklärt, damit du jedes Training ein bisschen stärker wirst.</p><div class="cards"><a class="card" href="/ratgeber/trainingstagebuch-fuehren.html"><span class="meta">Grundlagen · 5 Min.</span><b>Trainingstagebuch führen: Warum du damit schneller stärker wirst</b><span>Warum ein Trainingstagebuch der einfachste Hebel für mehr Kraft und Muskeln ist – und wie du es führst, ohne Zeit im Gym zu verlieren.</span></a><a class="card" href="/ratgeber/progressive-ueberlastung.html"><span class="meta">Grundlagen · 6 Min.</span><b>Progressive Überlastung einfach erklärt – so steigerst du dich richtig</b><span>Progressive Überlastung ist das Grundprinzip für Muskelaufbau und Kraft. So steigerst du Gewicht, Wiederholungen und Sätze sinnvoll.</span></a><a class="card" href="/ratgeber/wiederholungen-kraft-muskelaufbau-ausdauer.html"><span class="meta">Grundlagen · 5 Min.</span><b>Wie viele Wiederholungen? Kraft, Muskelaufbau oder Ausdauer</b><span>Wie viele Wiederholungen und Sätze für Kraft, Muskelaufbau oder Kraftausdauer? Die Bereiche, Pausenzeiten und Gewichte im Überblick.</span></a><a class="card" href="/ratgeber/ganzkoerpertraining-2x-pro-woche.html"><span class="meta">Trainingspläne · 5 Min.</span><b>Ganzkörpertraining 2x pro Woche: Trainingsplan für Kraft</b><span>Nur zweimal pro Woche Zeit fürs Gym? Mit diesem Ganzkörperplan wirst du trotzdem stärker – inklusive Übungen, Sätzen und Steigerung.</span></a><a class="card" href="/ratgeber/trainingsplan-anfaenger-fitnessstudio.html"><span class="meta">Trainingspläne · 6 Min.</span><b>Trainingsplan für Anfänger im Fitnessstudio (3 Tage pro Woche)</b><span>Neu im Gym? Dieser einfache 3-Tage-Plan für Anfänger zeigt dir, welche Übungen, wie viele Sätze und wie du dich jede Woche steigerst.</span></a><a class="card" href="/ratgeber/po-training-beste-uebungen.html"><span class="meta">Übungen · 5 Min.</span><b>Po-Training im Gym: Die besten Übungen für einen runden Po</b><span>Hip Thrust, Bulgarian Split Squat, Abduktoren &amp; Co.: Die effektivsten Übungen fürs Gesäß, mit Plan und Tipps zur Steigerung.</span></a><a class="card" href="/ratgeber/plateau-ueberwinden.html"><span class="meta">Grundlagen · 6 Min.</span><b>Plateau im Krafttraining: 7 Gründe, warum du nicht stärker wirst</b><span>Seit Wochen keine Fortschritte beim Bankdrücken oder Kniebeugen? Die 7 häufigsten Gründe für ein Plateau und was wirklich hilft.</span></a><a class="card" href="/ratgeber/push-pull-beine-split.html"><span class="meta">Trainingspläne · 6 Min.</span><b>Push Pull Beine Split: Trainingsplan für 3 bis 6 Tage</b><span>Der Push/Pull/Beine-Split erklärt: welche Übungen an welchen Tag gehören, Beispielplan, Sätze und für wen er sich lohnt.</span></a><a class="card" href="/ratgeber/muskelkater-was-hilft.html"><span class="meta">Grundlagen · 6 Min.</span><b>Muskelkater: Was hilft wirklich und darf man trotzdem trainieren?</b><span>Muskelkater nach dem Training: woher er kommt, wie lange er dauert, was wirklich hilft und wann du trotz Muskelkater wieder trainieren kannst.</span></a></div><h2>Kostenlose Rechner</h2><div class="chips"><a href="/rechner/1rm-rechner.html">1RM-Rechner</a><a href="/rechner/scheiben-rechner.html">Scheiben-Rechner</a></div><h2>Übungen nach Muskelgruppe</h2><div class="chips"><a href="/uebungen/brust.html">Brustübungen</a><a href="/uebungen/ruecken.html">Rückenübungen</a><a href="/uebungen/beine.html">Beinübungen</a><a href="/uebungen/po.html">Po-Übungen</a><a href="/uebungen/schultern.html">Schulterübungen</a><a href="/uebungen/arme.html">Armübungen (Bizeps &amp; Trizeps)</a><a href="/uebungen/bauch.html">Bauchübungen</a><a href="/uebungen/cardio.html">Cardio-Übungen</a></div><div class="cta"><h2>Jedes Training ein bisschen stärker</h2><p>Das Trainingstagebuch zeigt dir bei jeder Übung sofort, was du letztes Mal geschafft hast, und schlägt dir das Ziel für heute vor. Über 100 Übungen mit Animation, Abzeichen und Rangliste mit Freunden.</p><a class="btn" href="/app.html">7 Tage gratis testen</a><small>Kein Abo · kein Konto · danach einmalig 4,99 €</small></div>
 </main>
 <footer><div class="w">
 <p style="margin:0 0 10px;font-size:13px;color:#8b9098">Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen abbrechen und ärztlichen Rat einholen.</p>
-<a href="/">Trainingstagebuch</a><a href="/uebungen/">Übungen</a><a href="/ratgeber/">Ratgeber</a><a href="/rechner/">Rechner</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/uebungen/">Übungen</a><a href="/ratgeber/">Ratgeber</a><a href="/rechner/">Rechner</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div>
 </div></footer>
+<script>document.documentElement.classList.add('js');(function(){var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table');
+if(!('IntersectionObserver' in window))return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();</script>
 
 </body>
 </html>
