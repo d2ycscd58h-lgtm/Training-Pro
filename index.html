@@ -93,7 +93,7 @@
   }
   /* ---------- Hero ---------- */
   .hero{position:relative;padding:90px 0 40px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(700px 480px at 72% 18%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),radial-gradient(520px 380px at 12% 70%,rgba(34,197,94,.16),transparent 70%);pointer-events:none;animation:glow 12s ease-in-out infinite alternate}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;will-change:transform;background:radial-gradient(700px 480px at 72% 18%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),radial-gradient(520px 380px at 12% 70%,rgba(34,197,94,.16),transparent 70%);pointer-events:none;animation:glow 12s ease-in-out infinite alternate}
   @keyframes glow{to{transform:translate3d(-3%,4%,0) scale(1.08)}}
   .hero .w{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
   .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#c9cdd3;margin-bottom:18px}
@@ -104,7 +104,15 @@
   .note{font-size:13px;color:var(--t3);margin-top:16px}
   .phone{width:min(300px,74vw);aspect-ratio:390/844;border-radius:46px;padding:10px;background:#1b1d21;border:1px solid #2c2f35;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;margin:0 auto}
   .phone img{width:100%;height:100%;object-fit:cover;border-radius:36px;display:block}
-  .hero .phone{will-change:transform}
+  .hero .phone{will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
+  /* Flüssige Bewegung beim Scrollen: Browser berechnen sie selbst, ohne Ruckeln */
+  @supports (animation-timeline: scroll()){
+    .hero .phone{animation:phoneTilt linear both;animation-timeline:scroll(root);animation-range:0px 640px}
+    .band{view-timeline:--band}
+    .band img{animation:bandPar linear both;animation-timeline:--band}
+  }
+  @keyframes phoneTilt{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(0,-77px,0) rotate(6deg)}}
+  @keyframes bandPar{from{transform:translate3d(0,70px,0) scale(1.05)}to{transform:translate3d(0,-70px,0) scale(1.05)}}
   /* ---------- Abschnitte ---------- */
   section{padding:90px 0}
   h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.035em;line-height:1.05;margin:0 0 14px;font-weight:800}
@@ -134,8 +142,9 @@
   .xcard .go::after{content:"→";transition:transform .3s}.xcard:hover .go::after{transform:translateX(4px)}
   /* Bildband mit Parallaxe */
   .band{background:linear-gradient(160deg,#16202c,#0b0c0e);position:relative;height:min(78vh,620px);overflow:hidden;display:grid;place-items:center;text-align:center}
-  .band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform;filter:brightness(.42)}
-  .band .w{position:relative}
+  .band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform;backface-visibility:hidden}
+  .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.58);pointer-events:none}
+  .band .w{position:relative;z-index:1}
   .band h2{font-size:clamp(34px,6vw,68px)}
   .band p{font-size:clamp(17px,2.2vw,21px);color:#e3e6ea;max-width:620px;margin:0 auto}
   .strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 24px;margin:0 -22px;scrollbar-width:none}
@@ -180,7 +189,7 @@
   .js [data-r=zoom]{transform:scale(.86)}
   .js [data-r=tilt]{transform:perspective(900px) rotateX(18deg) translate3d(0,70px,0)}
   .js [data-r].in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1!important;transform:none!important;transition:none}.hero::before{animation:none}}
+  @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1!important;transform:none!important;transition:none}.hero::before,.hero .phone,.band img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -329,11 +338,23 @@
     document.querySelectorAll('[data-count]').forEach(e => cio.observe(e));
     // Parallaxe: Handy im Kopfbereich neigt sich, Bildband bewegt sich langsamer als die Seite
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ph = document.getElementById('heroPhone'), band = document.getElementById('bandImg'); let tick = false;
-    const upd = () => { tick = false; const y = scrollY, vh = innerHeight;
-      if (ph) ph.style.transform = `translate3d(0,${y * -.12}px,0) rotate(${Math.min(y * .012, 6)}deg)`;
-      if (band) { const r = band.parentNode.getBoundingClientRect(); const p = (r.top + r.height / 2 - vh / 2) / vh; band.style.transform = `translate3d(0,${p * 70}px,0) scale(1.05)`; } };
-    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    // Wo der Browser scrollgesteuerte Animationen kann, übernimmt das CSS (läuft am flüssigsten)
+    if (window.CSS && CSS.supports('animation-timeline: scroll()')) return;
+    // Sonst: weich nachziehen statt ruckartig springen
+    const ph = document.getElementById('heroPhone'), band = document.getElementById('bandImg');
+    let cy = scrollY, cb = null, run = false;
+    const bandTarget = () => { const r = band.parentNode.getBoundingClientRect(), vh = innerHeight; const p = (r.top + r.height / 2 - vh / 2) / vh; return Math.max(-1, Math.min(1, p)) * 70; };
+    const frame = () => {
+      const ty = scrollY; cy += (ty - cy) * .16; if (Math.abs(ty - cy) < .3) cy = ty;
+      const y = Math.min(cy, 640);
+      if (ph) ph.style.transform = `translate3d(0,${(y * -.12).toFixed(2)}px,0) rotate(${(y / 640 * 6).toFixed(3)}deg)`;
+      let moving = cy !== ty;
+      if (band) { const tb = bandTarget(); cb = cb === null ? tb : cb + (tb - cb) * .16; if (Math.abs(tb - cb) < .3) cb = tb; else moving = true;
+        band.style.transform = `translate3d(0,${cb.toFixed(2)}px,0) scale(1.05)`; }
+      if (moving) requestAnimationFrame(frame); else run = false;
+    };
+    const kick = () => { if (!run) { run = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   })();
 </script>
 </body>
