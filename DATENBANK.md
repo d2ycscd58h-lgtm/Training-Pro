@@ -2,7 +2,7 @@
 
 Stand: 26. November 2026
 
-meintrainingstagebuch.com hat bei DolphinPage eine eigene Datenbank. Diese Datei erklärt, was sie kann, was schon eingerichtet ist und wie man sie in `app.html` oder `index.html` einbaut. Sie ist für Menschen und für KI-Agenten gedacht, die an diesem Repository arbeiten. Markdown-Dateien werden nicht mit der Website veröffentlicht.
+meintrainingstagebuch.com hat bei Bakeup eine eigene Datenbank. Diese Datei erklärt, was sie kann, was schon eingerichtet ist und wie man sie in `app.html` oder `index.html` einbaut. Sie ist für Menschen und für KI-Agenten gedacht, die an diesem Repository arbeiten. Markdown-Dateien werden nicht mit der Website veröffentlicht.
 
 ## Das Wichtigste in Kürze
 
@@ -10,14 +10,14 @@ meintrainingstagebuch.com hat bei DolphinPage eine eigene Datenbank. Diese Datei
 - Sie ist unter derselben Adresse wie die Website erreichbar: `/_data/<sammlung>`. Es braucht kein Konto und keine Bibliothek, nur `fetch`.
 - Sie besteht aus **Sammlungen** mit **Einträgen**. Ein Eintrag ist ein JSON-Objekt.
 - Es gibt zwei Arten von Sammlungen:
-  - **Gemeinsame Sammlungen** haben zwei Regeln, lesen und hinzufügen, jeweils `public` (die Seiten dieser Website, also alle Besucher) oder `owner` (nur der Inhaber im DolphinPage-Dashboard). Seiten können dort lesen und hinzufügen, aber nie ändern oder löschen.
+  - **Gemeinsame Sammlungen** haben zwei Regeln, lesen und hinzufügen, jeweils `public` (die Seiten dieser Website, also alle Besucher) oder `owner` (nur der Inhaber im Bakeup-Dashboard). Seiten können dort lesen und hinzufügen, aber nie ändern oder löschen.
   - **Private Sammlungen** (Regel `user`) halten für jede Person eigene Einträge. Die App erzeugt für die Person einen Schlüssel, der auf ihrem Gerät bleibt. Nur wer den Schlüssel hat, kann diese Einträge lesen, ändern und löschen. Andere Nutzer können es nicht, und der Inhaber im Dashboard auch nicht.
 
 ## Was schon eingerichtet ist
 
 | Sammlung | Art | Wofür |
 | --- | --- | --- |
-| `feedback` | gemeinsam: lesen `owner`, hinzufügen `public`, Felder `message`, `name`, `appVersion`, `lang` | Rückmeldungen aus der App. Der Inhaber liest sie im DolphinPage-Dashboard unter „Gespeicherte Einträge“. Die App selbst kann sie nicht lesen. |
+| `feedback` | gemeinsam: lesen `owner`, hinzufügen `public`, Felder `message`, `name`, `appVersion`, `lang` | Rückmeldungen aus der App. Der Inhaber liest sie im Bakeup-Dashboard unter „Gespeicherte Einträge“. Die App selbst kann sie nicht lesen. |
 | `diary` | privat: Regel `user` | Die Trainingsdaten einer Person, damit sie auf mehreren Geräten dieselben sind. |
 
 `feedback` wird noch von keiner Seite benutzt. `diary` nutzt die App seit dem 26. November 2026 für die Freunde-Gruppen (siehe unten).
@@ -51,7 +51,7 @@ Antwort `200`, neueste zuerst: `{"records":[{"id":"…","data":{…},"createdAt"
 
 ### Private Sammlung: die Einträge einer Person
 
-Jeder Aufruf trägt den Schlüssel der Person in der Kopfzeile `Authorization: Bearer <schlüssel>`. Der Schlüssel hat 32 bis 128 Zeichen aus `A–Z a–z 0–9 - _`. DolphinPage speichert ihn nicht, sondern nur seinen Fingerabdruck (SHA-256), unter dem die Einträge liegen.
+Jeder Aufruf trägt den Schlüssel der Person in der Kopfzeile `Authorization: Bearer <schlüssel>`. Der Schlüssel hat 32 bis 128 Zeichen aus `A–Z a–z 0–9 - _`. Bakeup speichert ihn nicht, sondern nur seinen Fingerabdruck (SHA-256), unter dem die Einträge liegen.
 
 ```
 PUT    /_data/diary/<id>      speichert den Eintrag mit dieser Kennung (neu oder erneut)
@@ -93,7 +93,7 @@ Fehler kommen als JSON, zum Beispiel `{"error":"Not found."}`. Die App muss imme
 Der Baustein passt zum Stil von `app.html` (ein Skript, keine Module). `lsGet`, `lsSet`, `PREF` und `LANG` gibt es dort schon. Er ist getestet: Rückmeldung senden, auf einem zweiten Gerät mit demselben Schlüssel lesen, gleichzeitiges Speichern auf zwei Geräten und Löschen.
 
 ```js
-/* ================= Datenbank der Website (DolphinPage) ================= */
+/* ================= Datenbank der Website (Bakeup) ================= */
 // Erreichbar nur unter meintrainingstagebuch.com, unter derselben Adresse wie die App.
 // Unter der alten GitHub-Adresse und ohne Netz gibt es sie nicht: dann leise darauf verzichten.
 const DB = {
@@ -133,7 +133,7 @@ async function sendFeedback(text) {
 So ist es gedacht:
 
 - Die Person schaltet den Abgleich in den Einstellungen ein. Die App erzeugt einen **Abgleich-Schlüssel** und zeigt ihn an (zum Kopieren und als QR-Code). Auf dem zweiten Gerät gibt die Person denselben Schlüssel ein.
-- Die Daten werden **auf dem Gerät verschlüsselt**, bevor sie gesendet werden. Aus dem Abgleich-Schlüssel entstehen zwei Schlüssel: einer zum Anmelden, der gesendet wird, und einer zum Verschlüsseln, der das Gerät nie verlässt. DolphinPage speichert damit nur unlesbare Daten.
+- Die Daten werden **auf dem Gerät verschlüsselt**, bevor sie gesendet werden. Aus dem Abgleich-Schlüssel entstehen zwei Schlüssel: einer zum Anmelden, der gesendet wird, und einer zum Verschlüsseln, der das Gerät nie verlässt. Bakeup speichert damit nur unlesbare Daten.
 - Gespeichert wird ein Eintrag je Monat (`2026-11`) mit den Trainingstagen dieses Monats, dazu ein Eintrag `settings`.
 - Die App bleibt die Quelle: Alles liegt weiter lokal (`tt_cache`). Der Abgleich läuft zusätzlich, wenn Netz da ist.
 
@@ -249,7 +249,7 @@ async function syncStart() {
    if (new URL(req.url).pathname.startsWith('/_data/')) return;
    ```
 
-2. **Datenschutz (`datenschutz.html`), Pflicht.** Dort steht, dass die App Daten ausschließlich auf dem Gerät speichert, dass wir sie nicht erhalten und dass es kein Nutzerkonto gibt. Vor dem Freischalten ergänzen: Der Abgleich ist freiwillig; welche Daten gesendet werden; dass sie verschlüsselt bei DolphinPage (Cloudflare) liegen und ohne den Schlüssel der Person nicht lesbar sind; wie man sie löscht (in der App „Alles löschen“, das ruft `Sync.wipe()` auf). Für Rückmeldungen: welche Angaben, wozu, und wie man sie löschen lässt.
+2. **Datenschutz (`datenschutz.html`), Pflicht.** Dort steht, dass die App Daten ausschließlich auf dem Gerät speichert, dass wir sie nicht erhalten und dass es kein Nutzerkonto gibt. Vor dem Freischalten ergänzen: Der Abgleich ist freiwillig; welche Daten gesendet werden; dass sie verschlüsselt bei Bakeup (Cloudflare) liegen und ohne den Schlüssel der Person nicht lesbar sind; wie man sie löscht (in der App „Alles löschen“, das ruft `Sync.wipe()` auf). Für Rückmeldungen: welche Angaben, wozu, und wie man sie löschen lässt.
 
 3. **Der Schlüssel ist das Konto.** Wer ihn hat, hat die Daten; wer ihn verliert, kommt an die Kopie auf dem Server nicht mehr heran, und niemand kann ihn zurücksetzen. Die lokalen Daten bleiben. Deshalb den Schlüssel in den Einstellungen anzeigen, zum Aufbewahren auffordern und das Backup der App behalten. Den Schlüssel nie in eine Adresse nach `?` schreiben; für einen QR-Code gehört er hinter `#`, wie beim Umzug der App.
 
@@ -266,7 +266,7 @@ async function syncStart() {
 
 ## Neue Sammlungen und andere Regeln
 
-Sammlungen legt DolphinPage an, nicht der Code dieser Website. Für eine neue Sammlung oder andere Regeln eine Anfrage im DolphinPage-Dashboard stellen oder an dolph@dolphinpage.org schreiben, mit:
+Sammlungen legt Bakeup an, nicht der Code dieser Website. Für eine neue Sammlung oder andere Regeln eine Anfrage im Bakeup-Dashboard stellen oder an hello@bakeup.ai schreiben, mit:
 
 - dem Namen (Kleinbuchstaben, Ziffern, `-` und `_`, beginnt mit einem Buchstaben, höchstens 40 Zeichen),
 - der Art: gemeinsam mit den Regeln für lesen und hinzufügen (`public` oder `owner`) und den Feldern, die eine Seite schicken darf, oder privat (`user`).
@@ -275,7 +275,7 @@ Danach diese Datei um die neue Sammlung ergänzen.
 
 ## Freunde-Gruppen in `app.html` (seit 26. November 2026)
 
-Der Reiter „Freunde“ nutzt die private Sammlung `diary` (Konstante `FR_COLL`). Eine Gruppe ist ein zufälliger **Gruppen-Schlüssel** (32 Bytes, Base64 mit `-` und `_`), der im Einladungslink hinter `#join=` steht und von allen Mitgliedern geteilt wird. Daraus werden wie beim Abgleich per HKDF ein Token (`Authorization: Bearer …`) und ein AES-GCM-Schlüssel abgeleitet (Info-Texte `trainingstagebuch gruppe anmelden v1` und `trainingstagebuch gruppe daten v1`). DolphinPage speichert nur verschlüsselte Einträge.
+Der Reiter „Freunde“ nutzt die private Sammlung `diary` (Konstante `FR_COLL`). Eine Gruppe ist ein zufälliger **Gruppen-Schlüssel** (32 Bytes, Base64 mit `-` und `_`), der im Einladungslink hinter `#join=` steht und von allen Mitgliedern geteilt wird. Daraus werden wie beim Abgleich per HKDF ein Token (`Authorization: Bearer …`) und ein AES-GCM-Schlüssel abgeleitet (Info-Texte `trainingstagebuch gruppe anmelden v1` und `trainingstagebuch gruppe daten v1`). Bakeup speichert nur verschlüsselte Einträge.
 
 Einträge unter einem Gruppen-Schlüssel:
 
