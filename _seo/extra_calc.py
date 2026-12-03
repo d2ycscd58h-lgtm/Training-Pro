@@ -74,7 +74,7 @@ XC = {
 <p>Wichtig: Jede Formel ist eine Schätzung. Beobachte dein Gewicht 2–3 Wochen lang und passe die Kalorien dann um 100–200 kcal an.</p>''',
      faq=[('Was ist der Unterschied zwischen Grundumsatz und Gesamtumsatz?', 'Der Grundumsatz ist der Energieverbrauch in Ruhe. Der Gesamtumsatz enthält zusätzlich Alltag, Arbeit und Sport und ist damit die Zahl, an der du dich beim Essen orientierst.'),
           ('Welchen Aktivitätsfaktor soll ich wählen?', 'Im Zweifel den niedrigeren. Die meisten Menschen überschätzen ihre Aktivität. Bei einem Bürojob und 3–4 Trainings pro Woche passt meist „leicht aktiv“ oder „mäßig aktiv“.')]),
-   dict(id='pr', slug='protein-rechner', img='food', name='Protein-Rechner', card='Wie viel Eiweiß pro Tag für Muskelaufbau, Diät oder Gesundheit?',
+   dict(id='pr', slug='protein-rechner', img='c_pr', name='Protein-Rechner', card='Wie viel Eiweiß pro Tag für Muskelaufbau, Diät oder Gesundheit?',
      t='Protein-Rechner: Wie viel Eiweiß pro Tag für Muskelaufbau? | Trainingstagebuch',
      d='Kostenloser Protein-Rechner: Wie viel Eiweiß brauchst du pro Tag für Muskelaufbau, in der Diät oder für die Gesundheit? Mit Menge pro Mahlzeit.',
      h1='Protein-Rechner: Wie viel Eiweiß brauchst du am Tag?', lead='Gib dein Gewicht und dein Ziel ein und sieh, wie viel Protein du pro Tag und pro Mahlzeit essen solltest.',
@@ -84,7 +84,7 @@ XC = {
 <p>Verteile das Protein auf 3–5 Mahlzeiten mit jeweils etwa 20–40 g. Gute Quellen sind Magerquark, Skyr, Eier, Hähnchen, Fisch, Hülsenfrüchte und Tofu. Bei Nierenerkrankungen sprich bitte vorher mit deiner Ärztin oder deinem Arzt.</p>''',
      faq=[('Ist zu viel Protein schädlich?', 'Für gesunde Menschen gelten Mengen bis etwa 2 g/kg als unbedenklich. Bei Nierenerkrankungen sollte die Proteinmenge ärztlich abgesprochen werden.'),
           ('Brauche ich Proteinpulver?', 'Nein. Es ist nur eine bequeme Ergänzung, wenn du deinen Bedarf mit normalem Essen schwer erreichst.')]),
-   dict(id='bmi', slug='bmi-rechner', img='calc', name='BMI-Rechner', card='Body-Mass-Index berechnen und Normalgewicht für deine Größe sehen.',
+   dict(id='bmi', slug='bmi-rechner', img='c_bmi', name='BMI-Rechner', card='Body-Mass-Index berechnen und Normalgewicht für deine Größe sehen.',
      t='BMI-Rechner: Body-Mass-Index berechnen | Trainingstagebuch', d='Kostenloser BMI-Rechner: Berechne deinen Body-Mass-Index und sieh, welches Gewicht für deine Größe als Normalgewicht gilt, mit Hinweisen für Sportler.',
      h1='BMI-Rechner: Body-Mass-Index berechnen', lead='Größe und Gewicht eingeben: Der Rechner zeigt deinen BMI, die Einordnung nach der WHO und dein Normalgewicht.',
      form='row:h,w', out='bout',
@@ -93,7 +93,7 @@ XC = {
 <h2>Warum der BMI bei Kraftsportlern täuscht</h2><p>Der BMI unterscheidet nicht zwischen Fett und Muskeln. Wer viel Muskelmasse hat, landet schnell im Bereich „Übergewicht“, obwohl er schlank ist. Aussagekräftiger sind dann der <a href="/rechner/koerperfett-rechner.html">Körperfettanteil</a> und der <a href="/rechner/ffmi-rechner.html">FFMI</a>.</p>''',
      faq=[('Gilt der BMI auch für Kinder?', 'Nein. Für Kinder und Jugendliche werden altersabhängige Perzentilen verwendet, die der Rechner nicht abbildet.'),
           ('Ist ein BMI von 26 bei Sportlern schlimm?', 'Nicht unbedingt. Bei viel Muskelmasse ist der BMI wenig aussagekräftig. Miss lieber deinen Taillenumfang oder Körperfettanteil.')]),
-   dict(id='bf', slug='koerperfett-rechner', img='calc', name='Körperfett-Rechner', card='Körperfettanteil mit dem Maßband schätzen (US-Navy-Methode).',
+   dict(id='bf', slug='koerperfett-rechner', img='c_bf', name='Körperfett-Rechner', card='Körperfettanteil mit dem Maßband schätzen (US-Navy-Methode).',
      t='Körperfett-Rechner: Körperfettanteil mit Maßband berechnen | Trainingstagebuch', d='Kostenloser Körperfett-Rechner nach der US-Navy-Methode: Körperfettanteil mit Maßband aus Hals-, Taillen- und Hüftumfang schätzen.',
      h1='Körperfett-Rechner: Körperfettanteil mit dem Maßband', lead='Alles, was du brauchst, ist ein Maßband. Aus Größe, Hals- und Taillenumfang (bei Frauen zusätzlich Hüfte) schätzt der Rechner deinen Körperfettanteil.',
      form='row:sex,h|row:neck,waist|row:hip,w', out='fout',
@@ -102,7 +102,7 @@ XC = {
 <table><tr><th>Einordnung</th><th>Männer</th><th>Frauen</th></tr><tr><td>sportlich</td><td>6–13 %</td><td>14–20 %</td></tr><tr><td>fit</td><td>14–17 %</td><td>21–24 %</td></tr><tr><td>durchschnittlich</td><td>18–24 %</td><td>25–31 %</td></tr><tr><td>erhöht</td><td>ab 25 %</td><td>ab 32 %</td></tr></table>''',
      faq=[('Warum brauche ich bei Frauen den Hüftumfang?', 'Frauen speichern mehr Fett an Hüfte und Oberschenkeln. Die Formel für Frauen bezieht deshalb den Hüftumfang mit ein.'),
           ('Wofür brauche ich das Gewicht?', 'Nur, um Fettmasse und fettfreie Masse in Kilogramm anzuzeigen. Den Körperfettanteil berechnet der Rechner auch ohne.')]),
-   dict(id='ff', slug='ffmi-rechner', img='lex', name='FFMI-Rechner', card='Fettfreie-Masse-Index: Wie muskulös bist du im Vergleich?',
+   dict(id='ff', slug='ffmi-rechner', img='c_ff', name='FFMI-Rechner', card='Fettfreie-Masse-Index: Wie muskulös bist du im Vergleich?',
      t='FFMI-Rechner: Fettfreie-Masse-Index berechnen | Trainingstagebuch', d='Kostenloser FFMI-Rechner: Berechne deinen Fettfreie-Masse-Index aus Größe, Gewicht und Körperfett und sieh, wie muskulös du im Vergleich bist.',
      h1='FFMI-Rechner: Wie muskulös bist du?', lead='Der FFMI zeigt, wie viel fettfreie Masse du im Verhältnis zu deiner Größe hast. Anders als der BMI misst er also Muskeln statt Gewicht.',
      form='row:sex,h|row:w,bfp', out='ffout',
@@ -111,7 +111,7 @@ XC = {
 <p>Die Werte sind grobe Orientierungswerte. Eine bekannte Studie an Bodybuildern (Kouri und Kollegen, 1995) fand bei Sportlern ohne Doping Werte bis etwa 25.</p>''',
      faq=[('Wie genau ist der FFMI?', 'Er ist nur so genau wie der eingegebene Körperfettanteil. Für den Verlauf über Monate ist er trotzdem ein guter Maßstab.'),
           ('Was ist ein guter FFMI?', 'Bei Männern sind Werte über 20, bei Frauen über 17 überdurchschnittlich. Wer mehrere Jahre gezielt trainiert, kommt oft auf 22–24 (Männer).')]),
-   dict(id='wu', slug='aufwaermsaetze-rechner', img='plans', name='Aufwärmsätze-Rechner', card='Die richtigen Aufwärmgewichte vor deinem ersten schweren Satz.',
+   dict(id='wu', slug='aufwaermsaetze-rechner', img='c_wu', name='Aufwärmsätze-Rechner', card='Die richtigen Aufwärmgewichte vor deinem ersten schweren Satz.',
      t='Aufwärmsätze-Rechner: Richtig aufwärmen beim Krafttraining | Trainingstagebuch', d='Kostenloser Aufwärmsätze-Rechner: Gib dein Arbeitsgewicht ein und erhalte die passenden Aufwärmsätze mit Gewicht und Wiederholungen.',
      h1='Aufwärmsätze-Rechner: Richtig aufwärmen vor schweren Sätzen', lead='Gib das Gewicht deiner Arbeitssätze ein. Der Rechner zeigt dir, mit welchen Gewichten und Wiederholungen du dich davor aufwärmst.',
      form='row:ww,bar', out='wout', table='wtb',
@@ -119,7 +119,7 @@ XC = {
 <p>Das Schema: leere Stange × 10, dann 40 % × 5, 60 % × 3 und 80 % × 2 des Arbeitsgewichts, gerundet auf 2,5 kg. Bei leichten Gewichten fallen einzelne Stufen weg. In der Trainingstagebuch-App kannst du Aufwärmsätze markieren, dann zählen sie nicht für Ziele und Rekorde.</p>''',
      faq=[('Brauche ich bei jeder Übung Aufwärmsätze?', 'Vor allem bei der ersten schweren Übung und bei großen Grundübungen. Bei späteren Übungen für dieselben Muskeln reicht oft ein leichter Satz.'),
           ('Wie lange Pause zwischen den Aufwärmsätzen?', 'Kurz, etwa 30–60 Sekunden. Vor dem ersten Arbeitssatz ruhig 1–2 Minuten.')]),
-   dict(id='wd', slug='wilks-dots-rechner', img='band', name='Wilks- & DOTS-Rechner', card='Wie stark bist du im Verhältnis zu deinem Körpergewicht?',
+   dict(id='wd', slug='wilks-dots-rechner', img='c_wd', name='Wilks- & DOTS-Rechner', card='Wie stark bist du im Verhältnis zu deinem Körpergewicht?',
      t='Wilks- und DOTS-Rechner: Kraft im Verhältnis zum Körpergewicht | Trainingstagebuch', d='Kostenloser Wilks- und DOTS-Rechner: Vergleiche deine Kraft unabhängig vom Körpergewicht, für Kniebeuge, Bankdrücken, Kreuzheben oder das Total.',
      h1='Wilks- und DOTS-Rechner: Wie stark bist du wirklich?', lead='Wer ist stärker: 60 kg Körpergewicht mit 120 kg Kreuzheben oder 100 kg mit 180 kg? DOTS- und Wilks-Punkte machen Kraft über alle Gewichtsklassen vergleichbar.',
      form='row:sex,bw|tot', out='dout',
@@ -147,7 +147,7 @@ XC = {
 <p>Every formula is an estimate. Track your weight for 2–3 weeks and then adjust by 100–200 kcal.</p>''',
      faq=[('What is the difference between BMR and TDEE?', 'BMR is your energy use at rest. TDEE adds daily life, work and exercise, so it is the number to base your eating on.'),
           ('Which activity level should I pick?', 'If in doubt, the lower one. Most people overestimate their activity. With a desk job and 3–4 workouts a week, “lightly active” or “moderately active” usually fits.')]),
-   dict(id='pr', slug='protein-calculator', img='food', name='Protein calculator', card='How much protein per day for muscle, fat loss or health?',
+   dict(id='pr', slug='protein-calculator', img='c_pr', name='Protein calculator', card='How much protein per day for muscle, fat loss or health?',
      t='Protein Calculator: How Much Protein to Build Muscle? | Trainingstagebuch', d='Free protein calculator: how much protein do you need per day to build muscle, during a diet or for health? Including amount per meal.',
      h1='Protein Calculator: How Much Protein Do You Need a Day?', lead='Enter your weight and goal and see how much protein to eat per day and per meal.',
      form='row:w,meals|goal', out='pout',
@@ -156,7 +156,7 @@ XC = {
 <p>Spread your protein over 3–5 meals of about 20–40 g each. Good sources are Greek yogurt, skyr, eggs, chicken, fish, legumes and tofu. If you have kidney disease, talk to your doctor first.</p>''',
      faq=[('Is too much protein harmful?', 'For healthy people, intakes up to about 2 g/kg are considered safe. With kidney disease, protein intake should be agreed with a doctor.'),
           ('Do I need protein powder?', 'No. It is just a convenient addition if you struggle to reach your target with normal food.')]),
-   dict(id='bmi', slug='bmi-calculator', img='calc', name='BMI calculator', card='Calculate your body mass index and healthy weight range.',
+   dict(id='bmi', slug='bmi-calculator', img='c_bmi', name='BMI calculator', card='Calculate your body mass index and healthy weight range.',
      t='BMI Calculator: Body Mass Index (Free) | Trainingstagebuch', d='Free BMI calculator: calculate your body mass index and see the healthy weight range for your height, with notes for people who lift.',
      h1='BMI Calculator: Calculate Your Body Mass Index', lead='Enter your height and weight: the calculator shows your BMI, the WHO category and your healthy weight range.',
      form='row:h,w', out='bout',
@@ -165,7 +165,7 @@ XC = {
 <h2>Why BMI misleads people who lift</h2><p>BMI does not distinguish fat from muscle. With a lot of muscle you quickly land in “overweight” even if you are lean. Your <a href="/en/calculators/body-fat-calculator.html">body fat percentage</a> and <a href="/en/calculators/ffmi-calculator.html">FFMI</a> tell you more.</p>''',
      faq=[('Does BMI apply to children?', 'No. Children and teenagers use age-based percentiles, which this calculator does not cover.'),
           ('Is a BMI of 26 bad if I lift?', 'Not necessarily. With a lot of muscle mass BMI says little. Measure your waist or body fat instead.')]),
-   dict(id='bf', slug='body-fat-calculator', img='calc', name='Body fat calculator', card='Estimate your body fat with a tape measure (US Navy method).',
+   dict(id='bf', slug='body-fat-calculator', img='c_bf', name='Body fat calculator', card='Estimate your body fat with a tape measure (US Navy method).',
      t='Body Fat Calculator: US Navy Method (Tape Measure) | Trainingstagebuch', d='Free body fat calculator using the US Navy method: estimate your body fat percentage from neck, waist and hip measurements.',
      h1='Body Fat Calculator: Measure Body Fat with a Tape', lead='All you need is a tape measure. From your height, neck and waist (plus hips for women) the calculator estimates your body fat percentage.',
      form='row:sex,h|row:neck,waist|row:hip,w', out='fout',
@@ -174,7 +174,7 @@ XC = {
 <table><tr><th>Category</th><th>Men</th><th>Women</th></tr><tr><td>athletic</td><td>6–13%</td><td>14–20%</td></tr><tr><td>fit</td><td>14–17%</td><td>21–24%</td></tr><tr><td>average</td><td>18–24%</td><td>25–31%</td></tr><tr><td>high</td><td>25% +</td><td>32% +</td></tr></table>''',
      faq=[('Why do women need a hip measurement?', 'Women store more fat on hips and thighs, so the formula for women includes the hip circumference.'),
           ('Why enter my weight?', 'Only to show fat mass and lean mass in kilograms. The body fat percentage works without it.')]),
-   dict(id='ff', slug='ffmi-calculator', img='lex', name='FFMI calculator', card='Fat-free mass index: how muscular are you?',
+   dict(id='ff', slug='ffmi-calculator', img='c_ff', name='FFMI calculator', card='Fat-free mass index: how muscular are you?',
      t='FFMI Calculator: Fat-Free Mass Index | Trainingstagebuch', d='Free FFMI calculator: work out your fat-free mass index from height, weight and body fat and see how muscular you are in comparison.',
      h1='FFMI Calculator: How Muscular Are You?', lead='FFMI shows how much lean mass you carry relative to your height. Unlike BMI it measures muscle rather than weight.',
      form='row:sex,h|row:w,bfp', out='ffout',
@@ -183,7 +183,7 @@ XC = {
 <p>These are rough guide values. A well-known study of bodybuilders (Kouri and colleagues, 1995) found values up to about 25 in drug-free athletes.</p>''',
      faq=[('How accurate is FFMI?', 'Only as accurate as the body fat percentage you enter. For tracking over months it is still a good measure.'),
           ('What is a good FFMI?', 'Above 20 for men and above 17 for women is above average. Many men who train consistently for years reach 22–24.')]),
-   dict(id='wu', slug='warm-up-calculator', img='plans', name='Warm-up calculator', card='The right warm-up weights before your first heavy set.',
+   dict(id='wu', slug='warm-up-calculator', img='c_wu', name='Warm-up calculator', card='The right warm-up weights before your first heavy set.',
      t='Warm-Up Set Calculator for Lifting | Trainingstagebuch', d='Free warm-up calculator: enter your working weight and get the right warm-up sets with weight and reps.',
      h1='Warm-Up Calculator: Warm Up Right Before Heavy Sets', lead='Enter the weight of your working sets. The calculator shows which weights and reps to warm up with.',
      form='row:ww,bar', out='wout', table='wtb',
@@ -191,7 +191,7 @@ XC = {
 <p>The scheme: empty bar × 10, then 40% × 5, 60% × 3 and 80% × 2 of your working weight, rounded to 2.5 kg. With light weights some steps are skipped. In the Trainingstagebuch app you can mark warm-up sets so they don't count toward targets and records.</p>''',
      faq=[('Do I need warm-up sets for every exercise?', 'Mainly for the first heavy exercise and for big compound lifts. For later exercises hitting the same muscles, one light set is usually enough.'),
           ('How long to rest between warm-up sets?', 'Short, about 30–60 seconds. Before the first working set take 1–2 minutes.')]),
-   dict(id='wd', slug='wilks-dots-calculator', img='band', name='Wilks & DOTS calculator', card='How strong are you relative to your bodyweight?',
+   dict(id='wd', slug='wilks-dots-calculator', img='c_wd', name='Wilks & DOTS calculator', card='How strong are you relative to your bodyweight?',
      t='Wilks & DOTS Calculator: Strength Relative to Bodyweight | Trainingstagebuch', d='Free Wilks and DOTS calculator: compare your strength regardless of bodyweight, for squat, bench press, deadlift or your total.',
      h1='Wilks & DOTS Calculator: How Strong Are You Really?', lead='Who is stronger: 60 kg bodyweight with a 120 kg deadlift or 100 kg with 180 kg? DOTS and Wilks points make strength comparable across weight classes.',
      form='row:sex,bw|tot', out='dout',
@@ -224,8 +224,8 @@ def calc_form(c, l):
         else: out += '<div style="margin-bottom:12px">' + one(part) + '</div>'
     return f'<div class="calc" id="{c["id"]}">{out}<div class="res" id="{c["out"]}"></div></div>' + (f'<div class="tw"><table id="{c["table"]}"></table></div>' if c.get('table') else '')
 
-OLD = {'de': [('1rm-rechner', '1RM-Rechner', CALC['de']['orm_card'], 'calc'), ('scheiben-rechner', 'Scheiben-Rechner', CALC['de']['pl_card'], 'lex')],
-       'en': [('one-rep-max-calculator', 'One rep max calculator', CALC['en']['orm_card'], 'calc'), ('plate-calculator', 'Plate calculator', CALC['en']['pl_card'], 'lex')]}
+OLD = {'de': [('1rm-rechner', '1RM-Rechner', CALC['de']['orm_card'], 'calc'), ('scheiben-rechner', 'Scheiben-Rechner', CALC['de']['pl_card'], 'c_pl')],
+       'en': [('one-rep-max-calculator', 'One rep max calculator', CALC['en']['orm_card'], 'calc'), ('plate-calculator', 'Plate calculator', CALC['en']['pl_card'], 'c_pl')]}
 for l in ('de', 'en'):
     T = L[l]; X = XC[l]; home = (T['home_name'], '/'); hubu = f'/{T["calc"]}/'; tools = CALC[l]['tools']
     cs = X['calcs']; ocs = {c['id']: c for c in XC[other(l)]['calcs']}
@@ -240,6 +240,6 @@ for l in ('de', 'en'):
     train = [(s, n, d, k) for s, n, d, k in OLD[l]] + [(c['slug'], c['name'], c['card'], c['img']) for c in cs if c['id'] in ('wu', 'wd')]
     bodyc = [(c['slug'], c['name'], c['card'], c['img']) for c in cs if c['id'] not in ('wu', 'wd')]
     grid = lambda xs: '<div class="icards">' + ''.join(icard(k, f'{hubu}{s}.html', E(n), E(d)) for s, n, d, k in xs) + '</div>'
-    body = banner('calc', X['hub_h1'], X['hub_lead']) + f'<h2>{X["g_train"]}</h2>' + grid(train) + f'<h2>{X["g_body"]}</h2>' + grid(bodyc) + cta(l)
+    body = banner('c_hub', X['hub_h1'], X['hub_lead']) + f'<h2>{X["g_train"]}</h2>' + grid(train) + f'<h2>{X["g_body"]}</h2>' + grid(bodyc) + cta(l)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": X['hub_h1'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + u, "name": n} for i, (u, n) in enumerate(allc)]}
-    page(l, f'{T["calc"]}/index.html', X['hub_t'], X['hub_d'], body, ld, [home, (tools, hubu)], alt=f'/{L[other(l)]["calc"]}/index.html', credit=['calc', 'lex', 'plans', 'band', 'food'])
+    page(l, f'{T["calc"]}/index.html', X['hub_t'], X['hub_d'], body, ld, [home, (tools, hubu)], alt=f'/{L[other(l)]["calc"]}/index.html', credit=['c_hub', 'calc', 'c_pl'] + [c['img'] for c in cs])

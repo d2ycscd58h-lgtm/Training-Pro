@@ -16,7 +16,7 @@ def prescription(pid, x, i, l):
 
 PLAN_TXT = {
  'de': {
-  'beg3': dict(slug='anfaenger-ganzkoerper-trainingsplan', img='plans', art='trainingsplan-anfaenger-fitnessstudio',
+  'beg3': dict(slug='anfaenger-ganzkoerper-trainingsplan', img='pl_beg', art='trainingsplan-anfaenger-fitnessstudio',
     h1='Trainingsplan für Anfänger: Ganzkörper 3× pro Woche', t='Trainingsplan für Anfänger im Fitnessstudio (Ganzkörper, 3× pro Woche) | Trainingstagebuch',
     d='Kostenloser Trainingsplan für Anfänger im Fitnessstudio: zwei Ganzkörper-Einheiten im Wechsel, 3× pro Woche, mit Sätzen, Wiederholungen und Pausen.',
     lead='Der ideale Start im Fitnessstudio: zwei Ganzkörper-Trainings, die du abwechselnd dreimal pro Woche machst. Viele Übungen laufen an Maschinen, damit du die Bewegungen sicher lernst.',
@@ -27,7 +27,7 @@ PLAN_TXT = {
     faq=[('Wie lange sollte ich den Anfänger-Trainingsplan machen?', 'Etwa 8 bis 12 Wochen, solange du regelmäßig stärker wirst. Danach kannst du auf einen Oberkörper/Unterkörper- oder Push/Pull/Beine-Plan wechseln.'),
          ('Kann ich auch nur 2× pro Woche trainieren?', 'Ja. Mach dann Training A und B im Wechsel. Du wirst trotzdem stärker, nur etwas langsamer.'),
          ('Was mache ich, wenn eine Maschine besetzt ist?', 'Nimm eine ähnliche Übung für dieselbe Muskelgruppe, z. B. Kurzhantel-Bankdrücken statt Brustpresse. Im Übungslexikon findest du passende Alternativen.')]),
-  'fb2': dict(slug='ganzkoerper-trainingsplan-2x-pro-woche', img='plans', art='ganzkoerpertraining-2x-pro-woche',
+  'fb2': dict(slug='ganzkoerper-trainingsplan-2x-pro-woche', img='pl_fb2', art='ganzkoerpertraining-2x-pro-woche',
     h1='Ganzkörper-Trainingsplan: 2× pro Woche stärker werden', t='Ganzkörper-Trainingsplan 2× pro Woche (Kraft) | Trainingstagebuch',
     d='Ganzkörper-Trainingsplan für 2 Tage pro Woche: Kniebeuge, Kreuzheben, Bankdrücken, Schulterdrücken und Klimmzüge. Mit Sätzen, Wiederholungen und Steigerung.',
     lead='Wenig Zeit, aber trotzdem stärker werden? Zwei schwere Ganzkörper-Einheiten pro Woche mit den großen Grundübungen reichen dafür völlig aus.',
@@ -37,7 +37,7 @@ PLAN_TXT = {
     prog='Schaffst du bei den ersten beiden Übungen 4 × 6 sauber, kommen beim nächsten Mal 2,5 kg dazu (bei Kreuzheben und Kniebeuge auch 5 kg). Hängst du drei Einheiten fest, reduziere um 10 % und steigere dich erneut.',
     faq=[('Reichen 2 Trainings pro Woche für Muskelaufbau?', 'Ja, besonders für Einsteiger und Wiedereinsteiger. Wichtig ist, dass du jede Woche ein bisschen mehr Gewicht oder Wiederholungen schaffst.'),
          ('Kann ich Klimmzüge ersetzen?', 'Wenn du noch keinen Klimmzug schaffst, nimm Klimmzüge mit Unterstützung oder Latziehen.')]),
-  '5x5': dict(slug='5x5-trainingsplan', img='plans', art='progressive-ueberlastung',
+  '5x5': dict(slug='5x5-trainingsplan', img='pl_5x5', art='progressive-ueberlastung',
     h1='5×5 Trainingsplan: Kraft mit den Langhantel-Grundübungen', t='5x5 Trainingsplan: Kraft aufbauen mit Langhantel | Trainingstagebuch',
     d='Der 5x5 Trainingsplan: zwei Einheiten A und B mit Kniebeuge, Bankdrücken, Rudern, Schulterdrücken und Kreuzheben. 3× pro Woche, mit Steigerung.',
     lead='Der Klassiker für mehr Kraft: drei Langhantel-Übungen pro Training, je fünf Sätze à fünf Wiederholungen, und jedes Mal ein bisschen mehr Gewicht.',
@@ -48,7 +48,7 @@ PLAN_TXT = {
     faq=[('Mit welchem Gewicht fange ich bei 5x5 an?', 'Lieber zu leicht als zu schwer: etwa 50–60 % des Gewichts, das du fünfmal schaffen würdest. So lernst du die Technik und hast viele Wochen, in denen du steigern kannst.'),
          ('Warum Kreuzheben nur 1 × 5?', 'Kreuzheben ist sehr anstrengend für Rücken und Nervensystem und kommt nach den Kniebeugen. Ein schwerer Satz reicht als Reiz.'),
          ('Was ist das Aufwärmen bei 5x5?', 'Vor jeder Übung ein paar leichte Sätze mit steigendem Gewicht. Der Aufwärmsätze-Rechner zeigt dir die passenden Gewichte.')]),
-  'ppl': dict(slug='push-pull-beine-trainingsplan', img='plans', art='push-pull-beine-split',
+  'ppl': dict(slug='push-pull-beine-trainingsplan', img='pl_ppl', art='push-pull-beine-split',
     h1='Push Pull Beine Trainingsplan (3 oder 6 Tage pro Woche)', t='Push Pull Beine Trainingsplan: 3 oder 6 Tage | Trainingstagebuch',
     d='Push Pull Beine Trainingsplan mit allen Übungen, Sätzen und Wiederholungen. Als 3er-Split mit 3 oder 6 Trainingstagen pro Woche, ideal für Muskelaufbau.',
     lead='Der beliebteste Split für Muskelaufbau: ein Tag für Drückübungen (Brust, Schultern, Trizeps), einer für Zugübungen (Rücken, Bizeps) und einer für die Beine.',
@@ -58,7 +58,7 @@ PLAN_TXT = {
     prog='Arbeite im Bereich von 8–12 Wiederholungen. Schaffst du in allen Sätzen 12, erhöhst du das Gewicht. Bei den Grundübungen (Bankdrücken, Kniebeuge, Rumänisches Kreuzheben) darfst du auch schwerer mit 6–8 Wiederholungen trainieren.',
     faq=[('Ist Push Pull Beine gut für Anfänger?', 'Als 3-Tage-Version ja, aber Anfänger kommen mit einem Ganzkörperplan meist schneller voran, weil sie jeden Muskel öfter trainieren.'),
          ('Kann ich Push Pull Beine 4× pro Woche machen?', 'Ja. Dann läuft der Plan einfach weiter: Push, Pull, Beine, Push, und in der nächsten Woche geht es mit Pull weiter.')]),
-  'ul': dict(slug='oberkoerper-unterkoerper-trainingsplan', img='plans', art='progressive-ueberlastung',
+  'ul': dict(slug='oberkoerper-unterkoerper-trainingsplan', img='pl_ul', art='progressive-ueberlastung',
     h1='Oberkörper/Unterkörper-Trainingsplan: 4× pro Woche', t='Oberkörper Unterkörper Trainingsplan (4er-Split) | Trainingstagebuch',
     d='Oberkörper/Unterkörper-Trainingsplan für 4 Tage pro Woche: jeder Muskel zweimal pro Woche, mit Übungen, Sätzen, Wiederholungen und Pausen.',
     lead='Ausgewogen und effektiv: Du trainierst abwechselnd Oberkörper und Unterkörper, viermal pro Woche. So kommt jeder Muskel zweimal pro Woche dran.',
@@ -80,7 +80,7 @@ PLAN_TXT = {
          ('Brauche ich zusätzlich Cardio?', 'Nicht zwingend. Für die Gesundheit sind 2–3 lockere Ausdauereinheiten pro Woche aber eine gute Ergänzung.')]),
  },
  'en': {
-  'beg3': dict(slug='beginner-full-body-workout-plan', img='plans', h1='Beginner Gym Workout Plan: Full Body 3 Days a Week', t='Beginner Gym Workout Plan (Full Body, 3 Days a Week) | Trainingstagebuch',
+  'beg3': dict(slug='beginner-full-body-workout-plan', img='pl_beg', h1='Beginner Gym Workout Plan: Full Body 3 Days a Week', t='Beginner Gym Workout Plan (Full Body, 3 Days a Week) | Trainingstagebuch',
     d='Free beginner gym workout plan: two full-body workouts alternated three times a week, with sets, reps and rest times.',
     lead='The perfect start at the gym: two full-body workouts you alternate three times a week. Many exercises use machines so you can learn the movements safely.',
     facts=[('Goal', 'Muscle & base strength'), ('Level', 'Beginner'), ('Days', '3 per week'), ('Duration', 'about 45–60 min')],
@@ -90,7 +90,7 @@ PLAN_TXT = {
     faq=[('How long should I follow the beginner plan?', 'About 8 to 12 weeks, as long as you keep getting stronger. Then move on to an upper/lower or push/pull/legs plan.'),
          ('Can I train only twice a week?', 'Yes. Alternate workout A and B. You will still get stronger, just a little slower.'),
          ('What if a machine is taken?', 'Pick a similar exercise for the same muscle group, e.g. dumbbell bench press instead of the chest press. The exercise library lists alternatives.')]),
-  'fb2': dict(slug='full-body-workout-2-days-a-week', img='plans', h1='Full Body Workout Plan: Get Stronger in 2 Days a Week', t='Full Body Workout Plan 2 Days a Week (Strength) | Trainingstagebuch',
+  'fb2': dict(slug='full-body-workout-2-days-a-week', img='pl_fb2', h1='Full Body Workout Plan: Get Stronger in 2 Days a Week', t='Full Body Workout Plan 2 Days a Week (Strength) | Trainingstagebuch',
     d='Full-body workout plan for 2 days a week: squats, deadlifts, bench press, overhead press and pull-ups. With sets, reps and progression.',
     lead='Short on time but want to get stronger? Two heavy full-body sessions a week built on the big compound lifts are all you need.',
     facts=[('Goal', 'Max strength'), ('Level', 'Beginner to intermediate'), ('Days', '2 per week'), ('Duration', 'about 50–70 min')],
@@ -99,7 +99,7 @@ PLAN_TXT = {
     prog='When you can do 4 × 6 cleanly on the first two exercises, add 2.5 kg next time (5 kg on squats and deadlifts is fine too). Stuck for three sessions? Drop 10% and build back up.',
     faq=[('Is training twice a week enough to build muscle?', 'Yes, especially for beginners and people returning to training. What matters is adding a little weight or a few reps each week.'),
          ('Can I replace pull-ups?', 'If you cannot do a pull-up yet, use assisted pull-ups or lat pulldowns.')]),
-  '5x5': dict(slug='5x5-workout-plan', img='plans', h1='5×5 Workout Plan: Build Strength with the Barbell Basics', t='5x5 Workout Plan: Build Strength with the Barbell | Trainingstagebuch',
+  '5x5': dict(slug='5x5-workout-plan', img='pl_5x5', h1='5×5 Workout Plan: Build Strength with the Barbell Basics', t='5x5 Workout Plan: Build Strength with the Barbell | Trainingstagebuch',
     d='The 5x5 workout plan: two workouts A and B with squats, bench press, rows, overhead press and deadlifts. 3 days a week, with progression.',
     lead='The classic for strength: three barbell lifts per workout, five sets of five reps each, and a little more weight every time.',
     facts=[('Goal', 'Max strength'), ('Level', 'Beginner to intermediate'), ('Days', '3 per week'), ('Duration', 'about 45–60 min')],
@@ -109,7 +109,7 @@ PLAN_TXT = {
     faq=[('What weight should I start 5x5 with?', 'Rather too light than too heavy: about 50–60% of what you could lift five times. That way you learn the technique and have many weeks to progress.'),
          ('Why only 1 × 5 deadlifts?', 'Deadlifts are very demanding for your back and nervous system and come after squats. One heavy set is enough stimulus.'),
          ('How do I warm up for 5x5?', 'Do a few light sets with increasing weight before each exercise. The warm-up calculator shows you the right weights.')]),
-  'ppl': dict(slug='push-pull-legs-workout-plan', img='plans', h1='Push Pull Legs Workout Plan (3 or 6 Days a Week)', t='Push Pull Legs Workout Plan: 3 or 6 Days | Trainingstagebuch',
+  'ppl': dict(slug='push-pull-legs-workout-plan', img='pl_ppl', h1='Push Pull Legs Workout Plan (3 or 6 Days a Week)', t='Push Pull Legs Workout Plan: 3 or 6 Days | Trainingstagebuch',
     d='Push pull legs workout plan with every exercise, set and rep. As a 3-day split with 3 or 6 training days a week, ideal for muscle growth.',
     lead='The most popular split for muscle growth: one day for pushing (chest, shoulders, triceps), one for pulling (back, biceps) and one for legs.',
     facts=[('Goal', 'Muscle growth'), ('Level', 'Intermediate'), ('Days', '3 or 6 per week'), ('Duration', 'about 60 min')],
@@ -118,7 +118,7 @@ PLAN_TXT = {
     prog='Work in the 8–12 rep range. When you hit 12 in every set, add weight. On the big lifts (bench press, squats, Romanian deadlifts) you can also go heavier for 6–8 reps.',
     faq=[('Is push pull legs good for beginners?', 'The 3-day version works, but beginners usually progress faster on a full-body plan because they train each muscle more often.'),
          ('Can I do push pull legs 4 days a week?', 'Yes. The plan simply rolls on: push, pull, legs, push, and next week continues with pull.')]),
-  'ul': dict(slug='upper-lower-workout-plan', img='plans', h1='Upper/Lower Workout Plan: 4 Days a Week', t='Upper Lower Workout Plan (4-Day Split) | Trainingstagebuch',
+  'ul': dict(slug='upper-lower-workout-plan', img='pl_ul', h1='Upper/Lower Workout Plan: 4 Days a Week', t='Upper Lower Workout Plan (4-Day Split) | Trainingstagebuch',
     d='Upper/lower workout plan for 4 days a week: every muscle twice a week, with exercises, sets, reps and rest times.',
     lead='Balanced and effective: alternate upper-body and lower-body workouts four times a week, so every muscle is trained twice a week.',
     facts=[('Goal', 'Muscle growth'), ('Level', 'Intermediate'), ('Days', '4 per week'), ('Duration', 'about 60 min')],
@@ -190,8 +190,8 @@ for l in ('de', 'en'):
              alt=plan_url(pid, other(l)), credit=[X['img']])
     # Übersicht
     rows = ''.join(f'<tr><td><a href="{plan_url(q, l)}">{E(PLAN_TXT[l][q]["h1"].split(":")[0].split(" (")[0])}</a></td><td>{E(PLAN_TXT[l][q]["facts"][2][1])}</td><td>{E(PLAN_TXT[l][q]["facts"][0][1])}</td><td>{E(PLAN_TXT[l][q]["facts"][1][1])}</td></tr>' for q in PROGS)
-    cards = ''.join(icard(PLAN_TXT[l][q]['img'] if q == 'glute' else ('plans' if i % 2 == 0 else 'lex'), plan_url(q, l), E(PLAN_TXT[l][q]['h1'].split(':')[0].split(' (')[0]),
+    cards = ''.join(icard(PLAN_TXT[l][q]['img'], plan_url(q, l), E(PLAN_TXT[l][q]['h1'].split(':')[0].split(' (')[0]),
                           E(PLAN_TXT[l][q]['lead'][:120].rsplit(' ', 1)[0] + ' …'), E(PLAN_TXT[l][q]['facts'][2][1] + ' · ' + PLAN_TXT[l][q]['facts'][0][1])) for i, q in enumerate(PROGS))
-    body = banner('plans', U['h1'], U['lead']) + f'<div class="icards">{cards}</div><h2>{U["which"]}</h2><div class="tw"><table><tr>' + ''.join(f'<th>{h}</th>' for h in U['th']) + f'</tr>{rows}</table></div>' + cta(l)
+    body = banner('pl_hub', U['h1'], U['lead']) + f'<div class="icards">{cards}</div><h2>{U["which"]}</h2><div class="tw"><table><tr>' + ''.join(f'<th>{h}</th>' for h in U['th']) + f'</tr>{rows}</table></div>' + cta(l)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": U['h1'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + plan_url(q, l), "name": PLAN_TXT[l][q]['h1']} for i, q in enumerate(PROGS)]}
-    page(l, f'{T["pl"]}/index.html', U['t'], U['d'], body, ld, [home, (T['nav_pl'], hub)], alt=f'/{L[other(l)]["pl"]}/index.html', credit=['plans', 'women', 'lex'])
+    page(l, f'{T["pl"]}/index.html', U['t'], U['d'], body, ld, [home, (T['nav_pl'], hub)], alt=f'/{L[other(l)]["pl"]}/index.html', credit=['pl_hub'] + [PLAN_TXT[l][q]['img'] for q in PROGS])

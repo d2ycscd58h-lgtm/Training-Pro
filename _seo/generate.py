@@ -212,6 +212,27 @@ IMG = {
  'food': ('https://images.unsplash.com/photo-1543352632-5a4b24e4d2a6', 'Ella Olsson'),
  'vs': ('https://images.unsplash.com/photo-1625834317364-b32c140fd360', 'Towfiqu barbhuiya'),
  'band': ('https://images.unsplash.com/photo-1623874514711-0f321325f318', 'Samuel Girven'),
+ 'pl_hub': ('https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470', 'Rick Barrett'),
+ 'pl_beg': ('https://images.unsplash.com/photo-1790094181041-add24d34ccfd', 'Stefan Vibes'),
+ 'pl_fb2': ('https://images.unsplash.com/photo-1517836357463-d25dfeac3438', 'Victor Freitas'),
+ 'pl_5x5': ('https://images.unsplash.com/photo-1574680096145-d05b474e2155', 'Sven Mieke'),
+ 'pl_ppl': ('https://images.unsplash.com/photo-1690731033723-ad718c6e585a', 'Shoham Avisrur'),
+ 'pl_ul': ('https://images.unsplash.com/photo-1604233098531-90b71b1b17a6', 'Alexander Red'),
+ 'c_hub': ('https://images.unsplash.com/photo-1775993703558-e7afab02b7bd', 'Palak Pitroda'),
+ 'c_pr': ('https://images.unsplash.com/photo-1529411081224-84ac0d0bf6ab', 'Thought Catalog'),
+ 'c_bmi': ('https://images.unsplash.com/photo-1522844990619-4951c40f7eda', 'i yunmai'),
+ 'c_bf': ('https://images.unsplash.com/photo-1523901839036-a3030662f220', 'Siora Photography'),
+ 'c_ff': ('https://images.unsplash.com/photo-1605296867304-46d5465a13f1', 'Anastase Maragos'),
+ 'c_wu': ('https://images.unsplash.com/photo-1791388891306-8bff414568d2', 'Speedy Sandy'),
+ 'c_wd': ('https://images.unsplash.com/photo-1646492169621-d8da8016354a', 'Benjamin Brunner'),
+ 'c_pl': ('https://images.unsplash.com/photo-1671321666765-f4630f7eb5f6', 'Tim Bish'),
+ 'a_hub': ('https://images.unsplash.com/photo-1544033527-b192daee1f5b', 'Luis Reyes'),
+ 'a_noabo': ('https://images.unsplash.com/photo-1607863680198-23d4b2565df0', 'Andre Taissin'),
+ 'a_plan': ('https://images.unsplash.com/photo-1585342565162-3704ff9b221d', 'Sebastian Pociecha'),
+ 'a_gym': ('https://images.unsplash.com/photo-1580983693000-5654250f64d1', 'ThisisEngineering'),
+ 'a_work': ('https://images.unsplash.com/photo-1652363722833-509b3aac287b', 'Michael DeMoya'),
+ 'a_women': ('https://images.unsplash.com/photo-1567598317136-3cd762432241', 'Benjamin Klaver'),
+ 'a_off': ('https://images.unsplash.com/photo-1558611848-73f7eb4001a1', 'Jelmer Assink'),
 }
 def iu(k, w=1400): return IMG[k][0] + f'?auto=format&fit=crop&w={w}&q=70'
 def banner(k, h1, lead, meta=''):
@@ -457,14 +478,14 @@ for l in ('de', 'en'):
     page(l, C['orm_path'], C['orm_t'], C['orm_d'], body, [faqld(C['faq']), app_ld(C['orm_name'], SITE + '/' + C['orm_path'], C['orm_d'])],
          [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['orm_name'], '/' + C['orm_path'])], alt='/' + O['orm_path'], script=CALC_JS, credit=['calc'])
     plates = ''.join(f'<label class="pl"><input type="checkbox" value="{p}" checked> {p.replace(".", ",") if l == "de" else p} kg</label>' for p in ['25', '20', '15', '10', '5', '2.5', '1.25'])
-    body = banner('lex', C["pl_h1"], C["pl_lead"]) + f'''
+    body = banner('c_pl', C["pl_h1"], C["pl_lead"]) + f'''
 <div class="calc" id="pc"><div class="row"><div><label for="t">{C["target"]}</label><input id="t" type="number" inputmode="decimal" min="0" step="1.25" value="100"></div>
 <div><label for="b">{C["barl"]}</label><select id="b">{"".join(f'<option value="{v}">{E(n)}</option>' for v, n in C["bars"])}</select></div></div>
 <label>{C["avail"]}</label><div class="plates">{plates}</div><div class="bar" id="bar"></div><div class="res" id="pout"></div></div>
 {cta(l)}{C["pl_text"]}{faqhtml(l, C["faq2"])}
 <h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
-         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['lex'])
+         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['c_pl'])
 for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py'):
     exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
