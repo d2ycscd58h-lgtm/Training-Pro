@@ -62,14 +62,39 @@ html,body{overflow-x:clip}
  .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}.tabs-m a{background:rgba(255,255,255,.06);font-size:13.5px}}
 .js .rv{opacity:0;transform:translate3d(0,40px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+.ban{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;min-height:310px;margin:14px -22px 18px;padding:26px 22px;background:linear-gradient(160deg,#16202c,#0b0c0e)}
+@media(min-width:761px){.ban{margin:16px 0 22px;border-radius:26px;min-height:360px;padding:34px}}
+.ban img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2}
+.ban::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,.1) 0%,rgba(15,16,18,.55) 45%,rgba(15,16,18,.94) 100%)}
+.ban h1{margin:0 0 10px;text-shadow:0 2px 24px rgba(0,0,0,.45)}.ban .lead{margin:0;color:#e3e6ea;max-width:620px}
+.ban .bt{animation:banIn 1s cubic-bezier(.2,.7,.2,1) both}@keyframes banIn{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.ban img{animation:banPar linear both;animation-timeline:view()}@keyframes banPar{from{transform:translate3d(0,-7%,0)}to{transform:translate3d(0,7%,0)}}}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
+.icard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(160deg,#1d2733,#101114);border:1px solid #23262b}
+.icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.icard:hover img{transform:scale(1.06)}
+.icard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,0) 15%,rgba(15,16,18,.93) 85%)}
+.icard div{padding:18px}.icard b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}.icard span{color:#c9cdd3;font-size:14.5px;line-height:1.45}.icard .meta{color:#9fb8d8}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.feat>div{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:16px}.feat b{display:block;color:#f2f3f5;margin:6px 0 4px}.feat span{color:#a3a8b0;font-size:15px;line-height:1.5}.feat i{font-style:normal;font-size:22px}
+td.y{color:#4ade80;font-weight:700}td.n{color:#a3a8b0}
+.steps{counter-reset:s;display:grid;gap:10px;margin:14px 0}.step{position:relative;padding:14px 16px 14px 56px;background:#16181b;border:1px solid #23262b;border-radius:16px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.pday{margin:22px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pday small{color:#8b9098;font-weight:500;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.week div{background:#16181b;border:1px solid #23262b;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:#8b9098}
+.week div b{display:block;color:#f2f3f5;font-size:13px;margin-top:4px;line-height:1.25}.week div.on{border-color:rgba(57,135,229,.6);background:rgba(57,135,229,.12)}
+@media(max-width:520px){.week{grid-template-columns:repeat(4,1fr)}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){.facts.s{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ban .bt,.ban img{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What muscles does the Concentration curl work?", "acceptedAnswer": {"@type": "Answer", "text": "The Concentration curl mainly works the biceps."}}, {"@type": "Question", "name": "What equipment do I need for the Concentration curl?", "acceptedAnswer": {"@type": "Answer", "text": "Equipment: dumbbell."}}, {"@type": "Question", "name": "How many sets and reps for the Concentration curl?", "acceptedAnswer": {"@type": "Answer", "text": "For muscle growth 3–4 sets of 6–12 reps, for strength 3–5 sets of 3–6 reps. Add weight or reps from session to session."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://meintrainingstagebuch.com/"}, {"@type": "ListItem", "position": 2, "name": "Exercises", "item": "https://meintrainingstagebuch.com/en/exercises/"}, {"@type": "ListItem", "position": 3, "name": "Arm exercises (biceps & triceps)", "item": "https://meintrainingstagebuch.com/en/exercises/arms.html"}, {"@type": "ListItem", "position": 4, "name": "Concentration curl", "item": "https://meintrainingstagebuch.com/en/exercises/concentration-curl.html"}]}</script>
 </head>
 <body>
 <header><div class="w">
   <div class="hbar"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
-  <nav class="tabs tabs-d"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/konzentrationscurls.html" hreflang="de">Deutsch</a></nav><a class="btn sm" href="/app.html">Try free</a></div>
-  <nav class="tabs tabs-m"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/konzentrationscurls.html" hreflang="de">Deutsch</a></nav>
+  <nav class="tabs tabs-d"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/konzentrationscurls.html" hreflang="de">Deutsch</a></nav><a class="btn sm" href="/app.html">Try free</a></div>
+  <nav class="tabs tabs-m"><a href="/en/exercises/" class=on>Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/uebungen/konzentrationscurls.html" hreflang="de">Deutsch</a></nav>
 </div></header>
 <main class="w">
 <div class="crumbs"><a href="/">Home</a> › <a href="/en/exercises/">Exercises</a> › <a href="/en/exercises/arms.html">Arm exercises (biceps &amp; triceps)</a> › Concentration curl</div><div class="hero"><div class="fig"><svg class="ex" viewBox="0 0 64 64" width="92" height="92" aria-hidden="true"><line class="gr" x1="6" y1="58" x2="58" y2="58"/><polyline class="eq" points="4,44 28,44"/><polyline class="eq" points="8,44 8,58"/><polyline class="eq" points="24,44 24,58"/><polyline class="fg" points="30,24 18,42"/><polyline class="fg" points="18,42 34,44 36,57"/><polyline class="fg" points="30,24 33,38 40,30"/><circle class="hd" cx="36" cy="17" r="5"/><line class="eq" x1="41" y1="21" x2="41" y2="33"/><rect class="eqf" x="36.5" y="19" width="9" height="4" rx="1"/><rect class="eqf" x="36.5" y="31" width="9" height="4" rx="1"/></svg></div><div><h1>Concentration curl: How to, Muscles Worked &amp; Tips</h1><p class="lead" style="margin:0">The Concentration curl is an exercise for the <b>biceps</b>.</p></div></div>
@@ -82,10 +107,10 @@ html,body{overflow-x:clip}
 </main>
 <footer><div class="w">
 <p style="margin:0 0 10px;font-size:13px;color:#8b9098">Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.</p>
-<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a></div>
+<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/en/app/">App &amp; comparison</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a></div>
 </div></footer>
-<script>document.documentElement.classList.add('js');(function(){var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table');
-if(!('IntersectionObserver' in window))return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();</script>
+<script>document.documentElement.classList.add('js');(function(){var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table,main .icard,main .feat>div,main .step,main h2');
+if(!('IntersectionObserver' in window))return;els.forEach(function(e){e.classList.add('rv');var p=e.parentNode,i=[].indexOf.call(p.children,e);if(p.children.length>1&&!/H2|TABLE|DETAILS/.test(e.tagName))e.style.transitionDelay=(i%4)*70+'ms'});var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();</script>
 
 </body>
 </html>

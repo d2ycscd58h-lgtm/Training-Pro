@@ -45,7 +45,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Trainingstagebuch – Trainings-App fürs Gym ohne Abo</title>
+<title>Trainingstagebuch – Trainingsplan-App &amp; Gym-Tracker ohne Abo</title>
 <link rel="canonical" href="https://meintrainingstagebuch.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
@@ -59,7 +59,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trainingstagebuch","applicationCategory":"HealthApplication","operatingSystem":"iOS, Android, Web","description":"Trainings-App für Krafttraining: Sätze mit Gewicht und Wiederholungen eintragen, Ziel für jedes Training, über 100 Übungen mit Animation, Fortschrittsdiagramme. Ohne Abo, ohne Konto.","url":"https://meintrainingstagebuch.com/","image":"https://meintrainingstagebuch.com/og-image.png","inLanguage":["de","en"],"offers":{"@type":"Offer","price":"4.99","priceCurrency":"EUR"}}</script>
-<meta name="description" content="Trainings-App fürs Gym ohne Abo: Gewicht und Wiederholungen in Sekunden eintragen, sehen was du letztes Mal geschafft hast, Ziel für jedes Training, über 100 Übungen mit Zeitlupen-Animation. 7 Tage gratis, dann 4,99 € einmalig.">
+<meta name="description" content="Trainingsplan-App &amp; Gym-Tracker ohne Abo: fertige Pläne, Ziel für jeden Satz, über 100 Übungen mit Animation, Muskelkarte. 7 Tage gratis, dann einmalig 4,99 €.">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f1012">
@@ -88,8 +88,8 @@
   .btn.sm{height:38px;padding:0 16px;font-size:14px}
   @media (max-width:860px){
     .tabs-d{display:none}
-    .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}
-    .tabs-m a{background:rgba(255,255,255,.06);padding:7px 12px;font-size:13.5px}
+    .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 0 9px}
+    .tabs-m a{background:rgba(255,255,255,.06);padding:6px 10px;font-size:13px}
   }
   /* ---------- Hero ---------- */
   .hero{position:relative;padding:90px 0 40px;overflow:hidden}
@@ -129,7 +129,7 @@
   .card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
   .card p{margin:0;color:var(--t2);line-height:1.55;font-size:15.5px}
   /* Entdecken: große Bildkarten */
-  .explore{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .explore{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.explore.three{grid-template-columns:repeat(3,1fr)}.xcard.sm{min-height:270px}.xcard.sm h3{font-size:21px}
   .xcard{background:linear-gradient(160deg,#1d2a3d,#0f1114);position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid var(--line);isolation:isolate}
   .xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .xcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.82))}
@@ -175,7 +175,7 @@
   .fnote{margin-top:30px;padding-top:20px;border-top:1px solid #1c1e22;font-size:12.5px;line-height:1.6}
   @media (max-width:860px){
     .hero{padding-top:44px}
-    .hero .w,.grid,.steps,.explore{grid-template-columns:1fr}
+    .hero .w,.grid,.steps,.explore,.explore.three{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
     .fgrid{grid-template-columns:1fr 1fr}
     .xcard{min-height:300px}
@@ -197,10 +197,10 @@
 <header><div class="w">
   <div class="bar">
     <a class="brand" href="/"><img src="apple-touch-icon.png" alt="">Trainingstagebuch</a>
-    <nav class="tabs tabs-d" aria-label="Hauptmenü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
+    <nav class="tabs tabs-d" aria-label="Hauptmenü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="trainingsplaene/">Trainingspläne</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
     <a class="btn sm p" href="app.html">Gratis testen</a>
   </div>
-  <nav class="tabs tabs-m" aria-label="Menü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
+  <nav class="tabs tabs-m" aria-label="Menü"><a href="#funktionen">Funktionen</a><a href="uebungen/">Übungslexikon</a><a href="trainingsplaene/">Trainingspläne</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="#preis">Preis</a></nav>
 </div></header>
 
 <div class="hero"><div class="w">
@@ -241,13 +241,24 @@
   <h2 data-r="up">Mehr als eine App.</h2>
   <p class="sub" data-r="up" style="--d:.08s">Kostenloses Wissen für dein Training – zum Nachschlagen, Planen und Ausrechnen.</p>
   <div class="explore">
-    <a class="xcard" href="uebungen/" data-r="tilt"><img src="https://images.unsplash.com/photo-1734630341082-0fec0e10126c?auto=format&fit=crop&w=1000&q=72" alt="Kurzhanteln im Fitnessstudio" loading="lazy"><div class="in"><small>Übungslexikon</small><h3>117 Übungen</h3><p>Ausführung, trainierte Muskeln, Sätze und Wiederholungen – sortiert nach Muskelgruppe.</p><span class="go">Übungen ansehen</span></div></a>
-    <a class="xcard" href="ratgeber/" data-r="tilt" style="--d:.1s"><img src="https://images.unsplash.com/photo-1511871893393-82e9c16b81e3?auto=format&fit=crop&w=1000&q=72" alt="Notizbuch mit Stift" loading="lazy"><div class="in"><small>Ratgeber</small><h3>Trainingspläne & Tipps</h3><p>Anfängerplan, Push/Pull/Beine, progressive Überlastung, Muskelkater und mehr.</p><span class="go">Ratgeber lesen</span></div></a>
-    <a class="xcard" href="rechner/" data-r="tilt" style="--d:.2s"><img src="https://images.unsplash.com/photo-1689514226761-336eaf77e311?auto=format&fit=crop&w=1000&q=72" alt="Langhantel mit Hantelscheiben" loading="lazy"><div class="in"><small>Rechner</small><h3>1RM & Hantelscheiben</h3><p>Maximalgewicht berechnen und sofort sehen, welche Scheiben auf die Stange kommen.</p><span class="go">Zu den Rechnern</span></div></a>
+    <a class="xcard" href="trainingsplaene/" data-r="tilt"><img src="https://images.unsplash.com/photo-1758875568547-f0ac61f1c7ad?auto=format&fit=crop&w=1000&q=72" alt="Frau bei Kniebeugen mit der Langhantel" loading="lazy" onerror="this.remove()"><div class="in"><small>Trainingspläne</small><h3>6 fertige Pläne</h3><p>Anfänger, 5×5, Push/Pull/Beine, Oberkörper/Unterkörper und Po-Plan – mit einem Tipp in der App starten.</p><span class="go">Plan finden</span></div></a>
+    <a class="xcard" href="uebungen/" data-r="tilt" style="--d:.1s"><img src="https://images.unsplash.com/photo-1734630341082-0fec0e10126c?auto=format&fit=crop&w=1000&q=72" alt="Kurzhanteln im Fitnessstudio" loading="lazy" onerror="this.remove()"><div class="in"><small>Übungslexikon</small><h3>117 Übungen</h3><p>Ausführung, trainierte Muskeln, Sätze und Wiederholungen – sortiert nach Muskelgruppe.</p><span class="go">Übungen ansehen</span></div></a>
+    <a class="xcard" href="ratgeber/" data-r="tilt"><img src="https://images.unsplash.com/photo-1511871893393-82e9c16b81e3?auto=format&fit=crop&w=1000&q=72" alt="Notizbuch mit Stift" loading="lazy" onerror="this.remove()"><div class="in"><small>Ratgeber</small><h3>Trainingspläne & Tipps</h3><p>Anfängerplan, Push/Pull/Beine, progressive Überlastung, Muskelkater und mehr.</p><span class="go">Ratgeber lesen</span></div></a>
+    <a class="xcard" href="rechner/" data-r="tilt" style="--d:.1s"><img src="https://images.unsplash.com/photo-1689514226761-336eaf77e311?auto=format&fit=crop&w=1000&q=72" alt="Langhantel mit Hantelscheiben" loading="lazy" onerror="this.remove()"><div class="in"><small>Rechner</small><h3>9 kostenlose Rechner</h3><p>Kalorienbedarf, Protein, 1RM, Körperfett, FFMI, Aufwärmsätze, Hantelscheiben und mehr.</p><span class="go">Zu den Rechnern</span></div></a>
   </div>
 </div></section>
 
-<div class="band"><img src="https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&fit=crop&w=1800&q=70" alt="" id="bandImg" loading="lazy"><div class="w">
+<section style="padding-top:10px"><div class="w">
+  <h2 data-r="up">Welche App passt zu dir?</h2>
+  <p class="sub" data-r="up" style="--d:.08s">Ehrlich verglichen – mit allem, was dafür und dagegen spricht.</p>
+  <div class="explore three">
+    <a class="xcard sm" href="fitness-app/strong-alternative.html" data-r="up"><img src="https://images.unsplash.com/photo-1625834317364-b32c140fd360?auto=format&fit=crop&w=900&q=70" alt="Smartphone neben Trainingsgeräten" loading="lazy" onerror="this.remove()"><div class="in"><small>Vergleich</small><h3>Strong-Alternative</h3><p>Unbegrenzte Routinen ohne Abo, Umzug per CSV.</p><span class="go">Vergleichen</span></div></a>
+    <a class="xcard sm" href="fitness-app/hevy-alternative.html" data-r="up" style="--d:.1s"><img src="https://images.unsplash.com/photo-1719239163994-6413670c4e9f?auto=format&fit=crop&w=900&q=70" alt="Mann im Fitnessstudio schaut auf sein Handy" loading="lazy" onerror="this.remove()"><div class="in"><small>Vergleich</small><h3>Hevy-Alternative</h3><p>Ohne Social Feed und ohne Abo.</p><span class="go">Vergleichen</span></div></a>
+    <a class="xcard sm" href="fitness-app/" data-r="up" style="--d:.2s"><img src="https://images.unsplash.com/photo-1758875568800-29fb434c7b17?auto=format&fit=crop&w=900&q=70" alt="Frau beim Langhanteltraining" loading="lazy" onerror="this.remove()"><div class="in"><small>Für dich</small><h3>App &amp; Vergleich</h3><p>Trainingsplan-App, Gym-Tracker, für Frauen, offline.</p><span class="go">Alles ansehen</span></div></a>
+  </div>
+</div></section>
+
+<div class="band"><img src="https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&fit=crop&w=1800&q=70" alt="" id="bandImg" loading="lazy" onerror="this.remove()"><div class="w">
   <h2 data-r="zoom">Weißt du noch, was du letztes Mal gedrückt hast?</h2>
   <p data-r="up" style="--d:.12s">Die App schon. Und sie sagt dir, was heute drin ist.</p>
 </div></div>
@@ -314,11 +325,11 @@
 <footer><div class="w">
   <div class="fgrid">
     <div><a class="brand" href="/" style="margin-bottom:10px"><img src="apple-touch-icon.png" alt="">Trainingstagebuch</a><span>Die Trainings-App fürs Gym – ohne Abo.</span></div>
-    <div><b>App</b><a href="app.html">Gratis testen</a><a href="#funktionen">Funktionen</a><a href="#preis">Preis</a></div>
-    <div><b>Wissen</b><a href="uebungen/">Übungslexikon</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="en/exercises/" hreflang="en">English</a></div>
+    <div><b>App</b><a href="app.html">Gratis testen</a><a href="#funktionen">Funktionen</a><a href="#preis">Preis</a><a href="fitness-app/">App &amp; Vergleich</a><a href="fitness-app/strong-alternative.html">Strong-Alternative</a><a href="fitness-app/hevy-alternative.html">Hevy-Alternative</a></div>
+    <div><b>Wissen</b><a href="uebungen/">Übungslexikon</a><a href="trainingsplaene/">Trainingspläne</a><a href="ratgeber/">Ratgeber</a><a href="rechner/">Rechner</a><a href="en/exercises/" hreflang="en">English</a></div>
     <div><b>Rechtliches</b><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </div>
-  <div class="fnote">© <span id="yr"></span> Trainingstagebuch · Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.<br>Fotos: Jason Grant, JESHOOTS.COM, Alex Saks, Samuel Girven via <a href="https://unsplash.com" style="display:inline;padding:0">Unsplash</a>.</div>
+  <div class="fnote">© <span id="yr"></span> Trainingstagebuch · Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.<br>Fotos: Vitaly Gariev, Jason Grant, JESHOOTS.COM, Alex Saks, Towfiqu barbhuiya, Kobe Clata, Samuel Girven via <a href="https://unsplash.com" style="display:inline;padding:0">Unsplash</a>.</div>
 </div></footer>
 
 <script>
@@ -349,7 +360,7 @@
       const y = Math.min(cy, 640);
       if (ph) ph.style.transform = `translate3d(0,${(y * -.12).toFixed(2)}px,0) rotate(${(y / 640 * 6).toFixed(3)}deg)`;
       let moving = cy !== ty;
-      if (band) { const tb = bandTarget(); cb = cb === null ? tb : cb + (tb - cb) * .16; if (Math.abs(tb - cb) < .3) cb = tb; else moving = true;
+      if (band && band.isConnected) { const tb = bandTarget(); cb = cb === null ? tb : cb + (tb - cb) * .16; if (Math.abs(tb - cb) < .3) cb = tb; else moving = true;
         band.style.transform = `translate3d(0,${cb.toFixed(2)}px,0) scale(1.05)`; }
       if (moving) requestAnimationFrame(frame); else run = false;
     };

@@ -23,7 +23,7 @@ def slugify(s):
 # ---------------- Sprachen ----------------
 CATS = ['Brust', 'Rücken', 'Beine', 'Po', 'Schultern', 'Arme', 'Bauch', 'Cardio']
 L = {
- 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', home='/', lang='de', locale='de_DE', og='og-image.png',
+ 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', pl='trainingsplaene', app='fitness-app', nav_pl='Trainingspläne', nav_app='App & Vergleich', photo='Fotos', via='via Unsplash', home='/', lang='de', locale='de_DE', og='og-image.png',
    catslug={'Brust': 'brust', 'Rücken': 'ruecken', 'Beine': 'beine', 'Po': 'po', 'Schultern': 'schultern', 'Arme': 'arme', 'Bauch': 'bauch', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Brustübungen', 'Rücken': 'Rückenübungen', 'Beine': 'Beinübungen', 'Po': 'Po-Übungen', 'Schultern': 'Schulterübungen', 'Arme': 'Armübungen (Bizeps & Trizeps)', 'Bauch': 'Bauchübungen', 'Cardio': 'Cardio-Übungen'},
    catintro={
@@ -37,7 +37,7 @@ L = {
      'Cardio': 'Ausdauertraining für Herz und Kreislauf, zum Aufwärmen, als Ergänzung zum Krafttraining oder zum Kalorienverbrauch.'},
    nav_ex='Übungen', nav_gd='Ratgeber', nav_calc='Rechner', nav_try='Gratis testen', home_name='Startseite', other='English',
    disclaimer='Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen abbrechen und ärztlichen Rat einholen.',
-   foot=[('/', 'Trainingstagebuch'), ('/uebungen/', 'Übungen'), ('/ratgeber/', 'Ratgeber'), ('/rechner/', 'Rechner'), ('/impressum.html', 'Impressum'), ('/datenschutz.html', 'Datenschutz')],
+   foot=[('/', 'Trainingstagebuch'), ('/uebungen/', 'Übungen'), ('/trainingsplaene/', 'Trainingspläne'), ('/ratgeber/', 'Ratgeber'), ('/rechner/', 'Rechner'), ('/fitness-app/', 'App & Vergleich'), ('/impressum.html', 'Impressum'), ('/datenschutz.html', 'Datenschutz')],
    cta_t='Jedes Training ein bisschen stärker', cta_x='Deinen Fortschritt bei {n} verfolgen',
    cta_p='Das Trainingstagebuch zeigt dir bei jeder Übung sofort, was du letztes Mal geschafft hast, und schlägt dir das Ziel für heute vor. Über 100 Übungen mit Animation, Abzeichen und Rangliste mit Freunden.',
    cta_b='7 Tage gratis testen', cta_s='Kein Abo · kein Konto · danach einmalig 4,99 €',
@@ -63,7 +63,7 @@ L = {
    by_group='Übungen nach Muskelgruppe', t_gd='Ratgeber Krafttraining: Trainingspläne & Tipps | Trainingstagebuch', d_gd='Trainingspläne für Anfänger, Ganzkörper und Push/Pull/Beine, progressive Überlastung, Wiederholungsbereiche und die besten Po-Übungen.',
    calc_links='Kostenlose Rechner',
  ),
- 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', home='/', lang='en', locale='en_US', og='og-image-en.png',
+ 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
    catslug={'Brust': 'chest', 'Rücken': 'back', 'Beine': 'legs', 'Po': 'glutes', 'Schultern': 'shoulders', 'Arme': 'arms', 'Bauch': 'abs', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Chest exercises', 'Rücken': 'Back exercises', 'Beine': 'Leg exercises', 'Po': 'Glute exercises', 'Schultern': 'Shoulder exercises', 'Arme': 'Arm exercises (biceps & triceps)', 'Bauch': 'Ab exercises', 'Cardio': 'Cardio exercises'},
    catintro={
@@ -77,7 +77,7 @@ L = {
      'Cardio': 'Cardio for heart and lungs, for warming up, alongside strength training or to burn calories.'},
    nav_ex='Exercises', nav_gd='Guides', nav_calc='Calculators', nav_try='Try free', home_name='Home', other='Deutsch',
    disclaimer='Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.',
-   foot=[('/', 'Trainingstagebuch'), ('/en/exercises/', 'Exercises'), ('/en/guides/', 'Guides'), ('/en/calculators/', 'Calculators'), ('/impressum.html', 'Imprint'), ('/datenschutz.html', 'Privacy')],
+   foot=[('/', 'Trainingstagebuch'), ('/en/exercises/', 'Exercises'), ('/en/workout-plans/', 'Workout plans'), ('/en/guides/', 'Guides'), ('/en/calculators/', 'Calculators'), ('/en/app/', 'App & comparison'), ('/impressum.html', 'Imprint'), ('/datenschutz.html', 'Privacy')],
    cta_t='Get a little stronger every workout', cta_x='Track your progress on the {n}',
    cta_p='The Trainingstagebuch app shows your last set the moment you open an exercise and suggests your target for today. 100+ exercises with animations, badges and a leaderboard with friends. Works in English.',
    cta_b='Start 7-day free trial', cta_s='No subscription · no account · then a one-time €4.99',
@@ -174,10 +174,51 @@ html,body{overflow-x:clip}
  .tabs-m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 0 10px}.tabs-m a{background:rgba(255,255,255,.06);font-size:13.5px}}
 .js .rv{opacity:0;transform:translate3d(0,40px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+.ban{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;min-height:310px;margin:14px -22px 18px;padding:26px 22px;background:linear-gradient(160deg,#16202c,#0b0c0e)}
+@media(min-width:761px){.ban{margin:16px 0 22px;border-radius:26px;min-height:360px;padding:34px}}
+.ban img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2}
+.ban::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,.1) 0%,rgba(15,16,18,.55) 45%,rgba(15,16,18,.94) 100%)}
+.ban h1{margin:0 0 10px;text-shadow:0 2px 24px rgba(0,0,0,.45)}.ban .lead{margin:0;color:#e3e6ea;max-width:620px}
+.ban .bt{animation:banIn 1s cubic-bezier(.2,.7,.2,1) both}@keyframes banIn{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.ban img{animation:banPar linear both;animation-timeline:view()}@keyframes banPar{from{transform:translate3d(0,-7%,0)}to{transform:translate3d(0,7%,0)}}}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
+.icard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(160deg,#1d2733,#101114);border:1px solid #23262b}
+.icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.icard:hover img{transform:scale(1.06)}
+.icard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,0) 15%,rgba(15,16,18,.93) 85%)}
+.icard div{padding:18px}.icard b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}.icard span{color:#c9cdd3;font-size:14.5px;line-height:1.45}.icard .meta{color:#9fb8d8}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.feat>div{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:16px}.feat b{display:block;color:#f2f3f5;margin:6px 0 4px}.feat span{color:#a3a8b0;font-size:15px;line-height:1.5}.feat i{font-style:normal;font-size:22px}
+td.y{color:#4ade80;font-weight:700}td.n{color:#a3a8b0}
+.steps{counter-reset:s;display:grid;gap:10px;margin:14px 0}.step{position:relative;padding:14px 16px 14px 56px;background:#16181b;border:1px solid #23262b;border-radius:16px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.pday{margin:22px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pday small{color:#8b9098;font-weight:500;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.week div{background:#16181b;border:1px solid #23262b;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:#8b9098}
+.week div b{display:block;color:#f2f3f5;font-size:13px;margin-top:4px;line-height:1.25}.week div.on{border-color:rgba(57,135,229,.6);background:rgba(57,135,229,.12)}
+@media(max-width:520px){.week{grid-template-columns:repeat(4,1fr)}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){.facts.s{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ban .bt,.ban img{animation:none!important}}
 '''
 
 URLS = []
-def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', alt=None, script=''):
+IMG = {
+ 'lex': ('https://images.unsplash.com/photo-1734630341082-0fec0e10126c', 'Jason Grant'),
+ 'gd': ('https://images.unsplash.com/photo-1511871893393-82e9c16b81e3', 'JESHOOTS.COM'),
+ 'calc': ('https://images.unsplash.com/photo-1689514226761-336eaf77e311', 'Alex Saks'),
+ 'plans': ('https://images.unsplash.com/photo-1758875568547-f0ac61f1c7ad', 'Vitaly Gariev'),
+ 'women': ('https://images.unsplash.com/photo-1758875568800-29fb434c7b17', 'Vitaly Gariev'),
+ 'app': ('https://images.unsplash.com/photo-1719239163994-6413670c4e9f', 'Kobe Clata'),
+ 'food': ('https://images.unsplash.com/photo-1543352632-5a4b24e4d2a6', 'Ella Olsson'),
+ 'vs': ('https://images.unsplash.com/photo-1625834317364-b32c140fd360', 'Towfiqu barbhuiya'),
+ 'band': ('https://images.unsplash.com/photo-1623874514711-0f321325f318', 'Samuel Girven'),
+}
+def iu(k, w=1400): return IMG[k][0] + f'?auto=format&fit=crop&w={w}&q=70'
+def banner(k, h1, lead, meta=''):
+    return f'''<div class="ban"><img src="{iu(k)}" alt="" fetchpriority="high" onerror="this.remove()"><div class="bt">{f'<p class="meta" style="color:#c9cdd3;margin:0 0 6px">{meta}</p>' if meta else ''}<h1>{h1}</h1><p class="lead">{lead}</p></div></div>'''
+def icard(k, href, title, text, meta=''):
+    return f'<a class="icard" href="{href}"><img src="{iu(k, 800)}" alt="" loading="lazy" onerror="this.remove()"><div><span class="meta">{meta}</span><b>{title}</b><span>{text}</span></div></a>'
+def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', alt=None, script='', credit=()):
     T = L[l]; url = SITE + '/' + path.replace('index.html', '')
     lds = [ld] if isinstance(ld, dict) else list(ld or [])
     if crumbs:
@@ -192,7 +233,9 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
         sw = f'<a href="{alt.replace("index.html", "")}" hreflang="{other}">{T["other"]}</a>'
     exhub, gdhub, calchub = f'/{T["ex"]}/', f'/{T["gd"]}/', f'/{T["calc"]}/'
     cur = '/' + path
-    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (gdhub, T['nav_gd']), (calchub, T['nav_calc'])])
+    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (calchub, T['nav_calc'])])
+    cr = list(dict.fromkeys(IMG[k][1] for k in credit))
+    crh = f'<p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">{T["photo"]}: {E(", ".join(cr))} {T["via"]}</p>' if cr else ''
     doc = f'''<!DOCTYPE html>
 <html lang="{T["lang"]}">
 <head>
@@ -221,10 +264,10 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
 </main>
 <footer><div class="w">
 <p style="margin:0 0 10px;font-size:13px;color:#8b9098">{T["disclaimer"]}</p>
-<div class="flinks">{"".join(f'<a href="{u}">{E(n)}</a>' for u, n in T["foot"])}</div>
+<div class="flinks">{"".join(f'<a href="{u}">{E(n)}</a>' for u, n in T["foot"])}</div>{crh}
 </div></footer>
-<script>document.documentElement.classList.add('js');(function(){{var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table');
-if(!('IntersectionObserver' in window))return;els.forEach(function(e){{e.classList.add('rv')}});var io=new IntersectionObserver(function(es){{es.forEach(function(e){{e.target.classList.toggle('in',e.isIntersecting)}})}},{{threshold:.08}});els.forEach(function(e){{io.observe(e)}})}})();</script>
+<script>document.documentElement.classList.add('js');(function(){{var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table,main .icard,main .feat>div,main .step,main h2');
+if(!('IntersectionObserver' in window))return;els.forEach(function(e){{e.classList.add('rv');var p=e.parentNode,i=[].indexOf.call(p.children,e);if(p.children.length>1&&!/H2|TABLE|DETAILS/.test(e.tagName))e.style.transitionDelay=(i%4)*70+'ms'}});var io=new IntersectionObserver(function(es){{es.forEach(function(e){{e.target.classList.toggle('in',e.isIntersecting)}})}},{{threshold:.08}});els.forEach(function(e){{io.observe(e)}})}})();</script>
 {script}
 </body>
 </html>
@@ -382,11 +425,11 @@ for l in ('de', 'en'):
         page(l, caturl(c, l)[1:], T['t_cat'].format(t=t, k=len(xs)), (T['d_cat'].format(t=t, k=len(xs)) + T['catintro'][c])[:158], body, ld,
              [home, (T['nav_ex'], f'/{T["ex"]}/'), (t, caturl(c, l))], alt=caturl(c, other(l)))
     # ----- Lexikon-Übersicht -----
-    body = f'<h1>{E(T["h1_hub"].format(k=len(EX)))}</h1><p class="lead">{T["lead_hub"]}</p><div class="chips">' + ''.join(f'<a href="{caturl(c, l)}">{E(T["cattitle"][c])}</a>' for c in CATS) + '</div>'
+    body = banner('lex', E(T["h1_hub"].format(k=len(EX))), T["lead_hub"]) + '<div class="chips">' + ''.join(f'<a href="{caturl(c, l)}">{E(T["cattitle"][c])}</a>' for c in CATS) + '</div>'
     for c in CATS:
         body += f'<h2><a href="{caturl(c, l)}" style="color:inherit;text-decoration:none">{E(T["cattitle"][c])}</a></h2><div class="tiles">' + ''.join(tile(x, l) for x in EX if x['cat'] == c) + '</div>'
     body += cta(l)
-    page(l, f'{T["ex"]}/index.html', T['t_hub'].format(k=len(EX)), T['d_hub'].format(k=len(EX)), body, None, [home, (T['nav_ex'], f'/{T["ex"]}/')], alt=f'/{L[other(l)]["ex"]}/index.html')
+    page(l, f'{T["ex"]}/index.html', T['t_hub'].format(k=len(EX)), T['d_hub'].format(k=len(EX)), body, None, [home, (T['nav_ex'], f'/{T["ex"]}/')], alt=f'/{L[other(l)]["ex"]}/index.html', credit=['lex'])
     # ----- Ratgeber -----
     for a in ART[l]:
         others = [b for b in ART[l] if b is not a][:3]
@@ -400,31 +443,30 @@ for l in ('de', 'en'):
         if l == 'de': alt = arturl(next((b for b in ARTICLES_EN if b['de'] == a['slug'])), 'en') if a['slug'] in DE2EN else None
         else: alt = f'/ratgeber/{a["de"]}.html'
         page(l, arturl(a, l)[1:], a['title'] + ' | Trainingstagebuch', a['desc'], body, ld, [home, (T['nav_gd'], f'/{T["gd"]}/'), (a['title'], arturl(a, l))], 'article', alt=alt)
-    body = f'<h1>{T["h1_gd"]}</h1><p class="lead">{T["lead_gd"]}</p><div class="cards">' + ''.join(card(a, l) for a in ART[l]) + '</div>' + \
-        f'<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{C["pl_path"]}">{C["pl_name"]}</a></div>' + \
+    body = banner('gd', T["h1_gd"], T["lead_gd"]) + '<div class="cards">' + ''.join(card(a, l) for a in ART[l]) + '</div>' + \
+        f'<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{C["pl_path"]}">{C["pl_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a></div><h2>{T["nav_pl"]}</h2><div class="chips"><a href="/{T["pl"]}/">{T["nav_pl"]} →</a></div>' + \
         f'<h2>{T["by_group"]}</h2><div class="chips">' + ''.join(f'<a href="{caturl(c, l)}">{E(T["cattitle"][c])}</a>' for c in CATS) + '</div>' + cta(l)
-    page(l, f'{T["gd"]}/index.html', T['t_gd'], T['d_gd'], body, None, [home, (T['nav_gd'], f'/{T["gd"]}/')], alt=f'/{L[other(l)]["gd"]}/index.html')
+    page(l, f'{T["gd"]}/index.html', T['t_gd'], T['d_gd'], body, None, [home, (T['nav_gd'], f'/{T["gd"]}/')], alt=f'/{L[other(l)]["gd"]}/index.html', credit=['gd'])
     # ----- Rechner -----
-    body = f'''<h1>{C["orm_h1"]}</h1><p class="lead">{C["orm_lead"]}</p>
+    body = banner('calc', C["orm_h1"], C["orm_lead"]) + f'''
 <div class="calc" id="orm"><div class="row"><div><label for="w">{C["w"]}</label><input id="w" type="number" inputmode="decimal" min="1" step="0.5" value="80"></div><div><label for="r">{C["r"]}</label><input id="r" type="number" inputmode="numeric" min="1" max="30" value="8"></div></div>
 <div class="res" id="out"></div></div>
 <h2>{C["goals"]}</h2><table id="goals"></table><h2>{C["pct"]}</h2><table id="tb"></table>
 {cta(l)}{C["orm_text"]}{faqhtml(l, C["faq"])}
-<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["pl_path"]}">{C["pl_name"]}</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
+<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["pl_path"]}">{C["pl_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['orm_path'], C['orm_t'], C['orm_d'], body, [faqld(C['faq']), app_ld(C['orm_name'], SITE + '/' + C['orm_path'], C['orm_d'])],
-         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['orm_name'], '/' + C['orm_path'])], alt='/' + O['orm_path'], script=CALC_JS)
+         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['orm_name'], '/' + C['orm_path'])], alt='/' + O['orm_path'], script=CALC_JS, credit=['calc'])
     plates = ''.join(f'<label class="pl"><input type="checkbox" value="{p}" checked> {p.replace(".", ",") if l == "de" else p} kg</label>' for p in ['25', '20', '15', '10', '5', '2.5', '1.25'])
-    body = f'''<h1>{C["pl_h1"]}</h1><p class="lead">{C["pl_lead"]}</p>
+    body = banner('lex', C["pl_h1"], C["pl_lead"]) + f'''
 <div class="calc" id="pc"><div class="row"><div><label for="t">{C["target"]}</label><input id="t" type="number" inputmode="decimal" min="0" step="1.25" value="100"></div>
 <div><label for="b">{C["barl"]}</label><select id="b">{"".join(f'<option value="{v}">{E(n)}</option>' for v, n in C["bars"])}</select></div></div>
 <label>{C["avail"]}</label><div class="plates">{plates}</div><div class="bar" id="bar"></div><div class="res" id="pout"></div></div>
 {cta(l)}{C["pl_text"]}{faqhtml(l, C["faq2"])}
-<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
+<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
-         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS)
-    body = f'''<h1>{C["hub_h1"]}</h1><p class="lead">{C["hub_lead"]}</p><div class="cards">
-<a class="card" href="/{C["orm_path"]}"><b>{C["orm_name"]}</b><span>{C["orm_card"]}</span></a><a class="card" href="/{C["pl_path"]}"><b>{C["pl_name"]}</b><span>{C["pl_card"]}</span></a></div>{cta(l)}'''
-    page(l, C['hub'], C['hub_t'], C['hub_d'], body, None, [home, (C['tools'], '/' + C['hub'].replace('index.html', ''))], alt='/' + O['hub'])
+         [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['lex'])
+for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py'):
+    exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
 # ---------------- Sitemap ----------------
 base = [(SITE + '/', '1.0'), (SITE + '/app.html', '0.6'), (SITE + '/impressum.html', '0.1'), (SITE + '/datenschutz.html', '0.1')]
