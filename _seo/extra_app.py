@@ -1,7 +1,7 @@
 # App- und Vergleichsseiten (per exec() aus generate.py)
 FEAT = {
  'de': {
-  'goal': ('🎯', 'Ziel für jeden Satz', 'Die App rechnet aus deinem letzten Training aus, ob heute mehr Gewicht oder mehr Wiederholungen dran sind. Nach einer Pause steigst du sanft wieder ein.'),
+  'goal': ('🎯', 'Ziel für jeden Satz', 'Deine Sätze stehen schon vorbereitet da: mit mehr Gewicht oder mehr Wiederholungen – oder genau wie letztes Mal, wenn du dein Niveau halten willst. Nach einer Pause steigst du sanft wieder ein.'),
   'last': ('⏱️', 'Letztes Mal auf einen Blick', 'Sobald du eine Übung öffnest, siehst du, was du beim letzten Mal geschafft hast. Eintragen dauert nur ein paar Tipps.'),
   'ex': ('🏋️', 'Über 100 Übungen', 'Jede mit Animation, trainierten Muskeln und Tipps zur Ausführung. Eigene Übungen kannst du jederzeit ergänzen.'),
   'map': ('🫀', 'Muskelkarte', 'Zeigt farbig, welche Muskeln du diese Woche trainiert hast und welche zu kurz kommen. Mit Körperbild für Mann, Frau oder divers.'),
@@ -15,7 +15,7 @@ FEAT = {
   'lang': ('🌍', 'Deutsch & Englisch', 'Die ganze App gibt es auf Deutsch und Englisch.'),
  },
  'en': {
-  'goal': ('🎯', 'A target for every set', 'The app works out from your last workout whether today calls for more weight or more reps. After a break you ease back in.'),
+  'goal': ('🎯', 'A target for every set', 'Your sets are prepared for you: with more weight or more reps – or exactly like last time if you just want to maintain. After a break you ease back in.'),
   'last': ('⏱️', 'Last time at a glance', 'The moment you open an exercise you see what you did last time. Logging takes just a few taps.'),
   'ex': ('🏋️', '100+ exercises', 'Each with an animation, muscles worked and form tips. Add your own exercises any time.'),
   'map': ('🫀', 'Muscle map', 'Shows in colour which muscles you trained this week and which are lagging. With a male, female or neutral body.'),

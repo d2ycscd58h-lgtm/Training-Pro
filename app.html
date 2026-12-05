@@ -272,6 +272,7 @@
 
   /* icons */
   svg.ex{display:block;overflow:visible}
+  tr.plan input{color:var(--text-2);font-style:italic}.okset{border:1.5px solid var(--accent)!important;color:var(--accent)!important;border-radius:50%!important;font-weight:800;font-size:16px}.planhint{margin:0 4px 8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
   .goal-pick{display:grid;gap:8px}.goal-opt{display:flex;align-items:center;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2)}.goal-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}.goal-opt>button[data-act=goal]{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:0;background:none;color:var(--text);font:inherit;text-align:left}.goal-opt>button span{font-size:13px;color:var(--text-2)}.gi-btn{flex:none;width:34px;height:34px;margin-right:12px;border-radius:50%;border:1.5px solid var(--accent);background:none;color:var(--accent);font:700 16px/1 Georgia,serif;font-style:italic}.gi{display:grid;gap:8px}.gi-row{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.gi-row span{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-2)}
   .sw-btn{display:block;width:100%;margin-top:5px;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--accent);font:inherit;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
   .sw-btn.on{background:#e5484d;border-color:#e5484d;color:#fff}
@@ -1266,7 +1267,7 @@ const S = { settings: false,
 const allExercises = () => [...BUILTIN.filter(b => !S.hidden.includes(b.id)), ...S.custom];
 const exById = id => BUILTIN.find(b => b.id === id) || S.custom.find(c => c.id === id);
 const sortedDayKeys = () => Object.keys(S.days).filter(k => (S.days[k].entries || []).some(e => validSets(e.sets).length)).sort().reverse();
-const validSets = sets => (sets || []).filter(s => s.w != null || s.r != null || s.m != null);
+const validSets = sets => (sets || []).filter(s => !s.plan && (s.w != null || s.r != null || s.m != null));
 const isCardio = id => { const x = exById(id); return !!(x && x.kind === 'cardio'); };
 
 const Store = {
@@ -1442,7 +1443,8 @@ function suggestion(prev) {
         : t.w == null ? tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Wiederholungen. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% fewer reps. From your next workout you progress again.`)
         : tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Gewicht. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% less weight. From your next workout you progress again.`))
       : tx(`Willkommen zurück! Nach ${wk} Wochen Pause ist das Ziel heute, die Werte vom letzten Mal zu schaffen. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off, today's goal is to match last time. From your next workout you progress again.`)}</div>` : '';
-  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${tm ? tx('Sek.', 's') : 'Wdh.'}</b> im 1. Satz <span class="small t2">– Ziele für jeden Satz stehen unten</span>${pause}`;
+  const pz = goalOf().keep ? pause.replace('Ab dem nächsten Training steigerst du dich wieder.', 'Danach geht es mit deinen gewohnten Werten weiter.').replace('From your next workout you progress again.', 'After that you continue with your usual numbers.') : pause;
+  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${tm ? tx('Sek.', 's') : 'Wdh.'}</b> im 1. Satz <span class="small t2">– Ziele für jeden Satz stehen unten</span>${pz}`;
 }
 
 /* ================= Muskelkarte: Körperbild (Mann / Frau / Divers) ================= */
@@ -1872,9 +1874,9 @@ function viewSettings() {
     <label class="lab" style="margin-top:14px">${tx('Körperbild für die Muskelkarte', 'Body for the muscle map')}</label>
     <div class="seg">${[['m', tx('Mann', 'Male')], ['f', tx('Frau', 'Female')], ['d', tx('Divers', 'Diverse')]].map(([v, l]) => `<button data-act="mm-body" data-v="${v}" class="${PREF.body === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     <h2>${LANG === 'en' ? 'Training goal' : 'Trainingsziel'}</h2>
-    <div class="small muted" style="margin:-4px 0 8px">${LANG === 'en' ? 'Decides how today\'s targets are calculated: more reps first, then more weight.' : 'Bestimmt, wie die Ziele für heute berechnet werden: erst mehr Wiederholungen, dann mehr Gewicht.'}</div>
+    <div class="small muted" style="margin:-4px 0 8px">${LANG === 'en' ? 'Decides how today\'s targets and prepared sets are calculated: more reps first, then more weight – or with “Maintain” exactly like last time.' : 'Bestimmt, wie die Ziele und vorbereiteten Sätze für heute berechnet werden: erst mehr Wiederholungen, dann mehr Gewicht – oder bei „Halten“ genau wie letztes Mal.'}</div>
     <div class="goal-pick">${Object.entries(GOALS).map(([k, g]) => { const [n, d] = LANG === 'en' ? g.en : g.de; return `<div class="goal-opt ${(PREF.goal || 'hyp') === k ? 'on' : ''}"><button data-act="goal" data-v="${k}"><b>${n}</b><span>${d}</span></button><button class="gi-btn" data-act="goal-info" data-v="${k}" aria-label="${LANG === 'en' ? 'Explanation' : 'Erklärung'}">i</button></div>`; }).join('')}</div>
-    <div class="small t2" style="margin-top:8px">${(() => { const G = goalOf(); return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
+    <div class="small t2" style="margin-top:8px">${(() => { const G = goalOf(); if (G.keep) return LANG === 'en' ? 'Example: last time 60 kg × 10 → today again 60 kg × 10.' : 'Beispiel: letztes Mal 60 kg × 10 → heute wieder 60 kg × 10.'; return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
     <label class="lab" style="margin-top:12px">${LANG === 'en' ? 'Holds (plank): target increase' : 'Halte-Übungen (Plank): Steigerung pro Training'}</label>
     <div class="seg">${[3, 5, 10].map(v => `<button data-act="holdstep" data-v="${v}" class="${(+PREF.holdStep || 5) === v ? 'on' : ''}">+${v} s</button>`).join('')}</div>
     <h2>Farbe</h2>
@@ -2048,7 +2050,8 @@ function viewExercise() {
   }
   const rows = sets.length ? sets : [];
   if (BW_EX[x.id] != null) h += `<div class="bw-note">⚖️ ${bwNote(x.id)}${+PREF.bw ? '' : ` <button class="linkbtn small" data-act="badge-bw">${LANG === 'en' ? 'Enter body weight' : 'Körpergewicht eintragen'}</button>`}</div>`;
-  h += `<div class="small muted" style="margin:0 4px 6px">Tipp: Tippe auf die Satznummer, um einen Satz als <b>Aufwärmsatz (A)</b> zu markieren.</div><div class="card" style="padding:10px 12px 12px"><table class="sets"><thead><tr><th>Satz</th><th>${isTime(x.id) ? 'Zusatz (kg)' : 'Gewicht (kg)'}</th><th>${isTime(x.id) ? 'Sek.' : 'Wdh.'}</th><th></th></tr></thead><tbody id="set-rows">`;
+  h += sets.some(q => q.plan) ? `<div class="small t2 planhint">${tx(goalOf().keep ? 'Vorbereitet wie beim letzten Mal. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.' : 'Vorbereitet mit deinem Ziel für heute. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.', goalOf().keep ? 'Prepared like last time. Tap <b>✓</b> when you did the set as shown, or just change the numbers.' : 'Prepared with today\'s target. Tap <b>✓</b> when you did the set as shown, or just change the numbers.')}</div>` : `<div class="small muted" style="margin:0 4px 6px">Tipp: Tippe auf die Satznummer, um einen Satz als <b>Aufwärmsatz (A)</b> zu markieren.</div>`;
+  h += `<div class="card" style="padding:10px 12px 12px"><table class="sets"><thead><tr><th>Satz</th><th>${isTime(x.id) ? 'Zusatz (kg)' : 'Gewicht (kg)'}</th><th>${isTime(x.id) ? 'Sek.' : 'Wdh.'}</th><th></th></tr></thead><tbody id="set-rows">`;
   rows.forEach((s, i) => { h += setRow(x.id, s, i, prev, best, rows); });
   h += `</tbody></table>
     <button class="btn primary block" data-act="add-set" style="margin-top:6px">+ Satz hinzufügen</button></div>`;
@@ -2093,7 +2096,8 @@ function viewCardio(x, k, sets, prev) {
 const GOALS = {
   str: { lo: 3, hi: 6, de: ['Maximalkraft', '3–6 Wdh. · schwer, lange Pausen'], en: ['Max strength', '3–6 reps · heavy, long rests'] },
   hyp: { lo: 8, hi: 12, de: ['Muskelaufbau', '8–12 Wdh. · Standard, mittlere Pausen'], en: ['Muscle growth', '8–12 reps · default'] },
-  end: { lo: 15, hi: 20, de: ['Kraftausdauer', '15–20 Wdh. · leichter, kurze Pausen'], en: ['Muscular endurance', '15–20 reps · lighter, short rests'] }
+  end: { lo: 15, hi: 20, de: ['Kraftausdauer', '15–20 Wdh. · leichter, kurze Pausen'], en: ['Muscular endurance', '15–20 reps · lighter, short rests'] },
+  keep: { lo: 0, hi: 0, keep: true, de: ['Halten', 'Gleiches Gewicht & gleiche Wdh. wie letztes Mal'], en: ['Maintain', 'Same weight & reps as last time'] }
 };
 const GOAL_INFO = {
   str: {
@@ -2110,7 +2114,12 @@ const GOAL_INFO = {
     de: [['Gewicht', 'unter ca. 65 % deines Maximalgewichts'], ['Sätze', '2–3 Sätze, 15–20 Wiederholungen'], ['Pause', '30–90 Sekunden']],
     en: [['Load', 'below about 65 % of your one-rep max'], ['Sets', '2–3 sets of 15–20 reps'], ['Rest', '30–90 seconds']],
     whyDe: 'Viele Wiederholungen mit kurzen Pausen verbessern die Ausdauer des Muskels: Er bildet mehr feine Blutgefäße (Kapillaren) und Mitochondrien – die „Kraftwerke“ der Zellen – und lernt, Ermüdung (Übersäuerung) besser abzupuffern. So hältst du länger durch.',
-    whyEn: 'Many reps with short rests improve your muscle\'s endurance: it builds more small blood vessels (capillaries) and mitochondria – the cells\' power plants – and gets better at buffering fatigue. You can keep going longer.' }
+    whyEn: 'Many reps with short rests improve your muscle\'s endurance: it builds more small blood vessels (capillaries) and mitochondria – the cells\' power plants – and gets better at buffering fatigue. You can keep going longer.' },
+  keep: {
+    de: [['Gewicht', 'wie beim letzten Training'], ['Sätze', 'gleiche Anzahl und Wiederholungen wie zuletzt'], ['Pause', 'so wie es dir guttut']],
+    en: [['Load', 'same as your last workout'], ['Sets', 'same number of sets and reps as last time'], ['Rest', 'whatever feels right']],
+    whyDe: 'Nicht jeder will immer schwerer heben. Um Kraft und Muskeln zu erhalten, reicht es, regelmäßig mit gleicher Belastung weiterzutrainieren. Studien zeigen, dass Kraft über Monate erhalten bleibt, solange das Gewicht ähnlich schwer bleibt. Die App schlägt dir deshalb einfach die Werte vom letzten Mal vor. Nach mehr als 4 Wochen Pause startest du mit etwa 10 % weniger Gewicht.',
+    whyEn: 'Not everyone wants to lift heavier all the time. To keep your strength and muscle, it is enough to keep training regularly with the same load. Studies show strength is maintained for months as long as the weight stays similarly heavy. So the app simply suggests last time\'s numbers. After more than 4 weeks off you start with about 10% less weight.' }
 };
 function goalInfo(k) {
   const g = GOALS[k], I = GOAL_INFO[k], en = LANG === 'en';
@@ -2123,8 +2132,12 @@ const PAUSE_SAME = 14, PAUSE_LESS = 28;
 function setTarget(p, exId, gap) {
   if (!p || p.r == null) return null;
   const back = gap > PAUSE_SAME, less = gap > PAUSE_LESS;
-  if (isTime(exId)) return { w: p.w > 0 ? p.w : null, r: back ? Math.max(5, Math.round(p.r * (less ? .9 : 1))) : p.r + (+PREF.holdStep || 5), back };
+  if (isTime(exId)) return { w: p.w > 0 ? p.w : null, r: back || goalOf().keep ? Math.max(5, Math.round(p.r * (less ? .9 : 1))) : p.r + (+PREF.holdStep || 5), back: goalOf().keep ? less : back };
   const r = p.r, w = p.w, G = goalOf();
+  if (G.keep) {
+    if (w == null || w <= 0) return { w: null, r: less ? Math.max(1, Math.round(r * .9)) : r, back: less };
+    const st = w >= 20 ? 2.5 : 1; return { w: less ? Math.max(st, Math.floor(w * .9 / st) * st) : w, r, back: less };
+  }
   if (w == null || w <= 0) return { w: null, r: back ? Math.max(1, Math.round(r * (less ? .9 : 1))) : r + 1, back };
   const step = w >= 20 ? 2.5 : 1;
   if (less) return { w: Math.max(step, Math.floor(w * .9 / step) * step), r, back };
@@ -2156,15 +2169,24 @@ function setRow(exId, s, i, prev, best, all) {
   const U = isTime(exId) ? 'Sek.' : 'Wdh.';
   const cw = num(s.w), cr = num(s.r);
   const cur = scoreOf(exId, cw, cr), pv = p ? scoreOf(exId, p.w, p.r) : null, curRaw = isTime(exId) ? null : e1rm(cw, cr);
-  const up = !s.wu && cur != null && pv != null && cur > pv + 1e-9;
-  const isPR = !s.wu && cur != null && best != null && cur > best + 1e-9;
-  const hit = t && cr != null && ((cr >= t.r && (t.w == null || (cw != null && cw >= t.w - 1e-9))) || (t.w != null && curRaw != null && curRaw >= e1rm(t.w, t.r) - 1e-9));
+  const up = !s.plan && !s.wu && cur != null && pv != null && cur > pv + 1e-9;
+  const isPR = !s.plan && !s.wu && cur != null && best != null && cur > best + 1e-9;
+  const hit = !s.plan && t && cr != null && ((cr >= t.r && (t.w == null || (cw != null && cw >= t.w - 1e-9))) || (t.w != null && curRaw != null && curRaw >= e1rm(t.w, t.r) - 1e-9));
   const goal = t ? `<tr class="tgt"><td></td><td colspan="2"><div class="goal ${hit ? 'hit' : ''}" id="goal-${i}" data-tw="${t.w ?? ''}" data-tr="${t.r}" data-txt="${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${U}">${hit ? '✓ Ziel erreicht: ' : '🎯 Ziel: '}${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${U}</div></td><td></td></tr>`
     : s.wu ? `<tr class="tgt"><td></td><td colspan="2"><div class="goal wu">Aufwärmsatz · zählt nicht für Ziele und Rekorde</div></td><td></td></tr>` : '';
-  return goal + `<tr class="${up ? 'up' : ''} ${s.wu ? 'wu' : ''}"><td class="n"><button class="setno ${s.wu ? 'is-wu' : ''}" data-act="toggle-wu" data-i="${i}" aria-label="${s.wu ? 'Aufwärmsatz – tippen für Arbeitssatz' : 'Satz ' + (wi + 1) + ' – tippen für Aufwärmsatz'}">${s.wu ? 'A' : wi + 1}</button></td>
+  return goal + `<tr class="${up ? 'up' : ''} ${s.wu ? 'wu' : ''} ${s.plan ? 'plan' : ''}"><td class="n"><button class="setno ${s.wu ? 'is-wu' : ''}" data-act="toggle-wu" data-i="${i}" aria-label="${s.wu ? 'Aufwärmsatz – tippen für Arbeitssatz' : 'Satz ' + (wi + 1) + ' – tippen für Aufwärmsatz'}">${s.wu ? 'A' : wi + 1}</button></td>
     <td><input inputmode="decimal" data-in="w" data-i="${i}" value="${s.w != null ? String(s.w).replace('.', DEC) : ''}" placeholder="${t && t.w != null ? fmtNum(t.w) : (p && p.w != null ? fmtNum(p.w) : '0')}">${p ? `<div class="prev">zuletzt ${p.w != null ? fmtNum(p.w) : '–'}</div>` : ''}</td>
     <td><input inputmode="numeric" data-in="r" data-i="${i}" value="${s.r ?? ''}" placeholder="${t ? t.r : (p && p.r != null ? p.r : '0')}">${p ? `<div class="prev">zuletzt ${p.r ?? '–'}${isPR ? '<span class="pr">Rekord</span>' : ''}</div>` : (isPR ? '<div class="prev"><span class="pr">Rekord</span></div>' : '')}${isTime(exId) ? swBtn(exId, i) : ''}</td>
-    <td style="width:40px"><button class="icon-btn" data-act="del-set" data-i="${i}" aria-label="Satz löschen" style="width:34px">${SV.x}</button></td></tr>`;
+    <td style="width:40px">${s.plan ? `<button class="icon-btn okset" data-act="ok-set" data-i="${i}" aria-label="${tx('Satz so geschafft', 'Set done as shown')}" style="width:34px">✓</button>` : `<button class="icon-btn" data-act="del-set" data-i="${i}" aria-label="Satz löschen" style="width:34px">${SV.x}</button>`}</td></tr>`;
+}
+// Beim Öffnen einer schon bekannten Übung: Sätze wie beim letzten Mal vorbereiten, mit Ziel (oder gleichen Werten bei „Halten“)
+function prefillSets(k, exId) {
+  if (isCardio(exId)) return false;
+  const prev = previous(exId, k); if (!prev) return false;
+  const e = getEntry(k, exId, true); if (e.sets.length) return false;
+  wuSets(prev.sets).forEach(pw => e.sets.push({ w: pw.w, r: pw.r, wu: true, plan: true }));
+  workSets(prev.sets).forEach(ps => { const t = setTarget(ps, exId, prev.gap) || {}; e.sets.push({ w: t.w != null ? t.w : (ps.w ?? null), r: t.r != null ? t.r : (ps.r ?? null), plan: true }); });
+  Store.saveCache(); return true;
 }
 
 function viewHistory() {
@@ -3656,7 +3678,7 @@ document.addEventListener('click', async ev => {
     case 'r-remove': { const r = routineById(S.redit); if (!await modal({ title: 'Routine löschen?', body: esc(r.name || 'Ohne Namen') + ' – deine bisherigen Trainings bleiben erhalten.', ok: 'Löschen', danger: true })) return;
       S.routines = S.routines.filter(x => x.id !== r.id); Object.values(S.days).forEach(d => { if (d.routine === r.id && d.date === todayKey()) d.routine = null; }); S.redit = null; Store.saveSettings(); render(); break; }
     case 'open-ex': if (!S.ex) S.listY = window.scrollY; S.ex = el.dataset.id; render(); window.scrollTo(0, 0);
-      { const e = getEntry(S.day, S.ex); if (!e || !e.sets.length) { addSet(); } } break;
+      { const e = getEntry(S.day, S.ex); if (!e || !e.sets.length) { if (prefillSets(S.day, S.ex)) render(); else addSet(); } } break;
     case 'finish-day': {
       const k = S.day, d = S.days[k]; if (!d) return;
       const ents = d.entries.filter(e => validSets(e.sets).length);
@@ -3677,6 +3699,7 @@ document.addEventListener('click', async ev => {
       if (S.sw) swStop(true);
       const e = getEntry(S.day, S.ex, true); if (!e.sets[i]) return;
       S.sw = { day: S.day, ex: S.ex, i, t0: Date.now() }; lsSet('tt_sw', S.sw); touchDay(S.day); Store.saveDay(S.day); render(); break; }
+    case 'ok-set': { const e = getEntry(S.day, S.ex); const st = e && e.sets[+el.dataset.i]; if (!st) return; delete st.plan; touchDay(S.day); Store.saveDay(S.day); render(); break; }
     case 'del-set': { const e = getEntry(S.day, S.ex); if (!e) return; if (S.sw && S.sw.ex === S.ex && S.sw.day === S.day) { if (S.sw.i === +el.dataset.i) swStop(false); else if (S.sw.i > +el.dataset.i) { S.sw.i--; lsSet('tt_sw', S.sw); } } e.sets.splice(+el.dataset.i, 1); Store.saveDay(S.day); render(); break; }
     case 'new-ex': { const r = await exerciseDialog(S.q ? { name: S.q.trim(), icon: 'generic', _new: true } : undefined); if (!r) return; const x = { id: 'c_' + uid(), name: r.name, icon: r.icon, cat: 'Eigene' }; if (r.img) { x.img = r.img; x.icon = 'img:' + x.id; } S.custom.push(x); Store.saveSettings(); render(); toast('Übung hinzugefügt'); break; }
     case 'ex-menu': {
@@ -3783,6 +3806,7 @@ document.addEventListener('input', ev => {
   if (ev.target.dataset.rin === 'name') { const r = routineById(S.redit); if (r) { r.name = ev.target.value; saveRoutinesSoon(); } return; }
   const el = ev.target; if (!el.dataset.in || !S.ex) return;
   const e = getEntry(S.day, S.ex, true), s = e.sets[+el.dataset.i]; if (!s) return;
+  if (s.plan) { delete s.plan; const tr = el.closest('tr'); if (tr) { tr.classList.remove('plan'); const b = tr.querySelector('[data-act="ok-set"]'); if (b) { b.dataset.act = 'del-set'; b.classList.remove('okset'); b.setAttribute('aria-label', 'Satz löschen'); b.innerHTML = SV.x; } } }
   s[el.dataset.in] = cleanIn(el.dataset.in, el.value);
   if (s[el.dataset.in] != null) touchDay(S.day);
   Store.saveDay(S.day);
