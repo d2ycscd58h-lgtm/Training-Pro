@@ -274,7 +274,7 @@
   svg.ex{display:block;overflow:visible}
   .wtcard{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface));color:var(--text);cursor:pointer}
   .wtcard b{display:block;font-size:16px}.wtcard .small{display:block;margin-top:2px}.wt-ic,.wr-ic{font-size:26px}
-  .wt-bg .modal.wt{max-height:92vh;overflow:auto}.wt .lab{margin:12px 0 6px}.wt-seg{display:flex}.wt-seg button{flex:1;padding:8px 4px;font-size:13.5px}
+  .wt-bg .modal.wt{max-height:92vh;overflow:auto}.wt .lab{margin:12px 0 6px}.wt-seg{display:flex}.wt-seg button{flex:1;padding:8px 4px;font-size:13.5px;line-height:1.15;hyphens:manual}.wt-eqd{margin-top:6px}
   .wt-res{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.wt-head{margin-bottom:4px}.wt-why{margin:0 0 8px}.wt-warn{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.14);color:#f6c56b}.wt-row{margin-top:6px;cursor:default}.wt-row .small{display:block}
   .wrcard{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border:0;color:#fff;cursor:pointer;background:linear-gradient(120deg,#ff7a28,#e0457b 45%,#6d4aff)}
   .wrcard b{display:block;font-size:16px}.wrcard .small{display:block;opacity:.92;margin-top:2px}.wrcard.sm{margin-top:0}
@@ -1755,8 +1755,8 @@ async function programConfirm(id) {
 })();
 
 /* ================= Was trainiere ich heute? ================= */
-// Geräte je Übung: bw = ohne Geräte, db = Kurzhanteln (+ Bank), gym = Studio
-const EX_EQ = {"treadmill":"gym","rower":"gym","stepper":"gym","bike":"gym","bench":"gym","benchbb":"gym","incline":"gym","fly":"gym","cablefly":"gym","dips":"gym","latpull":"gym","latnarrow":"gym","cablerow":"gym","facepull":"gym","deadlift":"gym","backext":"gym","pullup":"gym","squat":"gym","legpress":"gym","legext":"gym","legcurl":"gym","lunge":"bw","calf":"gym","seatedcalf":"gym","ohp":"gym","ohpdb":"db","lateral":"db","frontraise":"db","reversefly":"gym","cablereversefly":"gym","curl":"db","ezcurl":"gym","triceps":"gym","tricepsone":"gym","crunch":"bw","legraise":"bw","abmachine":"gym","plank":"bw","benchdb":"db","inclinebb":"gym","inclinedb":"db","declinebench":"gym","smithbench":"gym","chestpress":"gym","inclinechestpress":"gym","dbfly":"db","inclinedbfly":"db","cablelowfly":"gym","pushup":"bw","pullover":"db","dbrow":"db","tbarrow":"gym","machinerow":"gym","chinup":"gym","assistpullup":"gym","latunder":"gym","frontpull":"gym","latone":"gym","straightarm":"gym","shrug":"db","shrugbb":"gym","rackpull":"gym","goodmorning":"gym","arnold":"db","shoulderpress":"gym","smithohp":"gym","cablelateral":"gym","machinelateral":"gym","reardelt":"db","uprightrow":"gym","cablefront":"gym","hammercurl":"db","bbcurl":"gym","cablecurl":"gym","preacher":"gym","conccurl":"db","inclinecurl":"db","machinecurl":"gym","ropepush":"gym","skull":"gym","overheadtri":"db","kickback":"db","closebench":"gym","benchdip":"gym","tricepsmachine":"gym","wristcurl":"db","frontsquat":"gym","smithsquat":"gym","gobletsquat":"db","hacksquat":"gym","bulgarian":"bw","walklunge":"bw","stepup":"bw","rdl":"db","sumodl":"gym","seatedlegcurl":"gym","hipthrust":"gym","glutebridge":"bw","abductor":"gym","adductor":"gym","glutekick":"gym","glutemachine":"gym","cableabduct":"gym","frogpump":"bw","presscalf":"gym","hanglegraise":"gym","cablecrunch":"gym","situp":"bw","russiantwist":"bw","bicyclecrunch":"bw","sideplank":"bw","abroller":"gym","mountain":"bw","crosstrainer":"gym","running":"bw","jumprope":"bw","stretching":"gym"};
+// Geräte je Übung: g = geführt (Maschine, Kabel, Multipresse), f = frei (Lang-/Kurzhantel), s = Körpergewicht an Stange/Barren, b = ganz ohne Geräte
+const EX_EQ = {"treadmill":"f","rower":"f","stepper":"f","bike":"f","bench":"f","benchbb":"f","incline":"f","fly":"g","cablefly":"g","dips":"s","latpull":"g","latnarrow":"g","cablerow":"g","facepull":"g","deadlift":"f","backext":"g","pullup":"s","squat":"f","legpress":"g","legext":"g","legcurl":"g","lunge":"b","calf":"g","seatedcalf":"g","ohp":"f","ohpdb":"f","lateral":"f","frontraise":"f","reversefly":"g","cablereversefly":"g","curl":"f","ezcurl":"f","triceps":"g","tricepsone":"g","crunch":"b","legraise":"b","abmachine":"g","plank":"b","benchdb":"f","inclinebb":"f","inclinedb":"f","declinebench":"f","smithbench":"g","chestpress":"g","inclinechestpress":"g","dbfly":"f","inclinedbfly":"f","cablelowfly":"g","pushup":"b","pullover":"f","dbrow":"f","tbarrow":"f","machinerow":"g","chinup":"s","assistpullup":"g","latunder":"g","frontpull":"g","latone":"g","straightarm":"g","shrug":"f","shrugbb":"f","rackpull":"f","goodmorning":"f","arnold":"f","shoulderpress":"g","smithohp":"g","cablelateral":"g","machinelateral":"g","reardelt":"f","uprightrow":"g","cablefront":"g","hammercurl":"f","bbcurl":"f","cablecurl":"g","preacher":"f","conccurl":"f","inclinecurl":"f","machinecurl":"g","ropepush":"g","skull":"f","overheadtri":"g","kickback":"f","closebench":"f","benchdip":"b","tricepsmachine":"g","wristcurl":"f","frontsquat":"f","smithsquat":"g","gobletsquat":"f","hacksquat":"g","bulgarian":"f","walklunge":"b","stepup":"b","rdl":"f","sumodl":"f","seatedlegcurl":"g","hipthrust":"f","glutebridge":"b","abductor":"g","adductor":"g","glutekick":"g","glutemachine":"g","cableabduct":"g","frogpump":"b","presscalf":"g","hanglegraise":"s","cablecrunch":"g","situp":"b","russiantwist":"b","bicyclecrunch":"b","sideplank":"b","abroller":"f","mountain":"b","crosstrainer":"f","running":"f","jumprope":"f","stretching":"b"};
 const WT_REGIONS = { push: ['chest', 'fdelt', 'sdelt', 'triceps'], pull: ['lats', 'midback', 'rdelt', 'biceps'], legs: ['quads', 'hams', 'glutes', 'calves'], core: ['abs', 'obliques'] };
 const WT_BIG = { chest: 1, lats: 1, midback: 1, quads: 1, hams: 1, glutes: 1, lowback: 1 };
 // Stunden seit ein Muskel zuletzt als Hauptmuskel trainiert wurde und Sätze in den letzten 7 Tagen
@@ -1769,7 +1769,10 @@ function wtMuscleState() {
     st[m] = { h, fresh: h >= need, sets: sets7[m] || 0, score: Math.min(h, 168) / 24 + Math.max(0, 10 - (sets7[m] || 0)) * .25 + (h >= need ? 3 : -6) }; });
   return st;
 }
-function wtAllowed(x, eqp) { if (!x || x.kind === 'cardio' || S.hidden.includes(x.id)) return false; const t = EX_EQ[x.id] || 'gym'; return eqp === 'gym' || t === 'bw' || (eqp === 'db' && t === 'db'); }
+const WT_EQ_OK = { mix: 'gfsb', guided: 'g', free: 'fsb', body: 'b' };
+const wtEq = e => ({ gym: 'mix', db: 'free', bw: 'body' })[e] || (WT_EQ_OK[e] ? e : 'mix');
+function wtAllowed(x, eqp, pat) { if (!x || x.kind === 'cardio' || S.hidden.includes(x.id)) return false; const t = EX_EQ[x.id] || 'g', e = wtEq(eqp);
+  return WT_EQ_OK[e].includes(t); }
 // Kleiner Zufallsgenerator, damit „Neu mischen“ wiederholbar andere Vorschläge liefert
 function wtRand(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 // Bewegungsmuster wie bei einem Trainer: pro Muster passende Übungen (in Reihenfolge der Bevorzugung)
@@ -1790,7 +1793,7 @@ const WT_PAT = {
   rear: ['facepull', 'reversefly', 'cablereversefly', 'reardelt'],
   biceps: ['curl', 'ezcurl', 'hammercurl', 'cablecurl', 'preacher', 'bbcurl', 'inclinecurl', 'machinecurl', 'conccurl'],
   triceps: ['ropepush', 'triceps', 'overheadtri', 'skull', 'tricepsmachine', 'kickback', 'closebench', 'benchdip', 'tricepsone'],
-  core: ['crunch', 'plank', 'legraise', 'cablecrunch', 'abroller', 'hanglegraise', 'situp', 'abmachine', 'sideplank', 'russiantwist', 'bicyclecrunch', 'mountain']
+  core: ['crunch', 'plank', 'legraise', 'cablecrunch', 'abmachine', 'abroller', 'hanglegraise', 'situp', 'sideplank', 'russiantwist', 'bicyclecrunch', 'mountain']
 };
 // Welche Muskeln ein Muster hauptsächlich belastet (für die Erholung)
 const WT_PAT_MUS = { squat: ['quads', 'glutes'], hinge: ['hams', 'glutes'], single: ['quads', 'glutes'], hamcurl: ['hams'], quad: ['quads'], glute: ['glutes'], calf: ['calves'],
@@ -1821,7 +1824,7 @@ function wtPlan(opt) {
   const n = { 30: 4, 45: 5, 60: 6, 75: 7 }[opt.min] || 5, auto = !opt.foc || opt.foc === 'auto';
   const avoid = opt.avoid || [], used = new Set(), list = [], patOf = {};
   const pick = pat => { const ids = WT_PAT[pat] || [];
-    const c = ids.map((id, i) => [exById(id), i]).filter(([x]) => x && wtAllowed(x, opt.eq) && !used.has(x.id) && !avoid.includes(x.id))
+    const c = ids.map((id, i) => [exById(id), i]).filter(([x]) => x && wtAllowed(x, opt.eq, pat) && !used.has(x.id) && !avoid.includes(x.id))
       .map(([x, i]) => [x, Math.min(uc[x.id] || 0, 8) * .6 + (ids.length - i) * .35 + rnd() * 1.6]).sort((a, b) => b[1] - a[1]);
     return c.length ? c[0][0] : null; };
   const withCore = n >= 5, main = withCore ? n - 1 : n;
@@ -1845,14 +1848,14 @@ function wtPlan(opt) {
   const noneFresh = auto && !wtFresh(st, ['quads', 'hams', 'glutes']) && !wtFresh(st, ['chest', 'fdelt', 'triceps']) && !wtFresh(st, ['lats', 'midback', 'biceps']);
   const warn = noneFresh ? tx('Du hast in den letzten zwei Tagen schon alles trainiert. Gönn dir heute ruhig eine Pause – oder trainiere locker mit weniger Gewicht.', 'You trained everything in the last two days. Take a rest day – or train lightly with less weight.')
     : !auto && tired.length ? tx(`Hinweis: ${tired.slice(0, 3).map(musName).join(', ')} ${tired.length > 1 ? 'sind' : 'ist'} noch in Erholung. Mit „Automatisch“ wählt die App passende Muskeln.`, `Note: ${tired.slice(0, 3).map(musName).join(', ')} still recovering. “Auto” picks muscles that are ready.`)
-    : ordered.length < 3 ? tx('Ohne Geräte gibt es dafür nur wenige Übungen – wähle einen anderen Fokus oder Kurzhanteln.', 'Few exercises fit without equipment – try another focus or dumbbells.') : '';
+    : ordered.length < 3 ? tx('Für diese Übungsart gibt es dafür nur wenige Übungen – wähle einen anderen Fokus oder eine andere Übungsart.', 'Few exercises fit this type – try another focus or exercise type.') : '';
   return { foc, list: ordered, fresh, tired: auto ? allTired.slice(0, 3) : [], warn, sets: opt.min >= 75 ? 4 : 3 };
 }
 const WT_FOC = { auto: ['Automatisch', 'Automatic'], full: ['Ganzkörper', 'Full body'], upper: ['Oberkörper', 'Upper body'], lower: ['Beine & Po', 'Legs & glutes'], push: ['Brust, Schultern, Trizeps', 'Chest, shoulders, triceps'], pull: ['Rücken & Bizeps', 'Back & biceps'], legs: ['Beine & Po', 'Legs & glutes'] };
 const wtFocName = f => (WT_FOC[f] || WT_FOC.auto)[LANG === 'en' ? 1 : 0];
 let WT = null;
 function wtOpen() {
-  const p = PREF.wt || {}; WT = { min: p.min || 45, eq: p.eq || 'gym', foc: p.foc || 'auto', seed: Date.now() % 1e6, keep: [], avoid: [] };
+  const p = PREF.wt || {}; WT = { min: p.min || 45, eq: wtEq(p.eq), foc: p.foc || 'auto', seed: Date.now() % 1e6, keep: [], avoid: [] };
   const bg = document.createElement('div'); bg.className = 'modal-bg wt-bg'; bg.innerHTML = '<div class="modal wt"></div>'; document.body.appendChild(bg);
   bg.addEventListener('click', e => {
     if (e.target === bg || e.target.closest('[data-wt=close]')) { bg.remove(); return; }
@@ -1871,7 +1874,8 @@ function wtRender(bg) {
   const why = P.list.length ? (P.fresh.length ? tx('Ausgeruht: ', 'Rested: ') + P.fresh.map(musName).join(', ') : '') + (P.tired.length ? (P.fresh.length ? ' · ' : '') + tx('Noch in Erholung: ', 'Still recovering: ') + P.tired.map(musName).join(', ') : '') : '';
   bg.querySelector('.wt').innerHTML = `<div class="row between"><h3 style="margin:0">✨ ${tx('Was trainiere ich heute?', 'What should I train today?')}</h3><button class="icon-btn" data-wt="close" aria-label="${tx('Schließen', 'Close')}">${SV.x}</button></div>
     <div class="lab">${tx('Zeit', 'Time')}</div>${seg('min', [[30, '30 min'], [45, '45 min'], [60, '60 min'], [75, '75 min']])}
-    <div class="lab">${tx('Geräte', 'Equipment')}</div>${seg('eq', [['gym', tx('Studio', 'Gym')], ['db', tx('Kurzhanteln', 'Dumbbells')], ['bw', tx('Ohne Geräte', 'No equipment')]])}
+    <div class="lab">${tx('Übungsart', 'Exercise type')}</div>${seg('eq', [['mix', tx('Gemischt', 'Mixed')], ['guided', tx('Geführt', 'Machines')], ['free', tx('Frei', 'Free')], ['body', tx('Körper&shy;gewicht', 'Body&shy;weight')]])}
+    <div class="small muted wt-eqd">${{ mix: tx('Alles, was ein Studio hat: Maschinen, Kabelzug, Lang- und Kurzhanteln.', 'Everything a gym has: machines, cables, barbells and dumbbells.'), guided: tx('Geführte Übungen: Maschinen, Kabelzug und Multipresse – die Bewegung ist vorgegeben.', 'Guided exercises: machines, cables and Smith machine – the path is fixed.'), free: tx('Freie Übungen: Langhantel, Kurzhanteln und eigenes Körpergewicht wie Klimmzüge oder Dips.', 'Free exercises: barbell, dumbbells and bodyweight like pull-ups or dips.'), body: tx('Ganz ohne Geräte, z. B. zu Hause oder unterwegs.', 'No equipment at all, e.g. at home or travelling.') }[WT.eq]}</div>
     <div class="lab">${tx('Fokus', 'Focus')}</div>${seg('foc', [['auto', tx('Automatisch', 'Auto')], ['full', tx('Ganzkörper', 'Full body')], ['upper', tx('Oberkörper', 'Upper')], ['lower', tx('Beine', 'Legs')]])}
     <div class="wt-res"><div class="wt-head"><b>${esc(tx('Heute: ', 'Today: ') + wtFocName(P.foc))}</b><span class="small muted"> · ${P.list.length} ${tx('Übungen', 'exercises')} · ${tx('je', 'each')} ${P.sets} ${tx('Sätze', 'sets')}</span></div>
     ${why ? `<div class="small t2 wt-why">${esc(why)}</div>` : ''}
