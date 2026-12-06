@@ -2072,7 +2072,24 @@ function wrTopMuscle(st) { const main = ['chest', 'lats', 'midback', 'fdelt', 's
 function wrDayTime(st) { if (!st.hr.length) return ''; const h = st.hr.slice().sort((a, b) => a - b)[Math.floor(st.hr.length / 2)];
   return h < 11 ? tx('morgens', 'in the morning') : h < 15 ? tx('mittags', 'around noon') : h < 18 ? tx('nachmittags', 'in the afternoon') : h < 22 ? tx('abends', 'in the evening') : tx('nachts', 'at night'); }
 const WR_DAYS = { de: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] };
-function wrCompare(ton) { const t = ton / 1000; return t >= 12 ? tx(`So schwer wie ${fmtNum(Math.round(t / 6 * 10) / 10)} Elefanten 🐘`, `As heavy as ${fmtNum(Math.round(t / 6 * 10) / 10)} elephants 🐘`) : tx(`So schwer wie ${fmtNum(Math.max(1, Math.round(t / 1.3 * 10) / 10))} Kleinwagen 🚗`, `As heavy as ${fmtNum(Math.max(1, Math.round(t / 1.3 * 10) / 10))} small cars 🚗`); }
+// Vergleich mit bekannten schweren Dingen: es wird das Ding gewählt, das eine griffige Zahl ergibt (meist 2 bis 10)
+const WR_CMP = [
+  { t: 0.25, from: 0, n: ['Klavier', 'Klaviere', 'piano', 'pianos'], e: '🎹' },
+  { t: 1.3, from: 2.6, n: ['Kleinwagen', 'Kleinwagen', 'small car', 'small cars'], e: '🚗' },
+  { t: 6, from: 12, n: ['Elefant', 'Elefanten', 'elephant', 'elephants'], e: '🐘' },
+  { t: 150, from: 300, n: ['Blauwal', 'Blauwale', 'blue whale', 'blue whales'], e: '🐋' },
+  { t: 225, from: 450, one: ['der Freiheitsstatue', 'the Statue of Liberty'], e: '🗽' },
+  { t: 400, from: 800, n: ['voll beladener Jumbojet', 'voll beladene Jumbojets', 'fully loaded jumbo jet', 'fully loaded jumbo jets'], e: '✈️' },
+  { t: 2000, from: 4000, n: ['Space Shuttle beim Start', 'Space Shuttles beim Start', 'Space Shuttle at launch', 'Space Shuttles at launch'], e: '🚀' },
+  { t: 10000, from: 20000, one: ['des Eiffelturms', 'the Eiffel Tower'], e: '🗼' },
+  { t: 52000, from: 104000, one: ['der Titanic', 'the Titanic'], e: '🚢' },
+];
+function wrCompare(ton) {
+  const t = ton / 1000, c = [...WR_CMP].reverse().find(x => t >= x.from) || WR_CMP[0];
+  const k = t / c.t, v = Math.max(1, k < 10 ? Math.round(k * 10) / 10 : Math.round(k)), n = fmtNum(v) + (c.one ? '' : '\u00a0');
+  if (c.one) return tx(`Das ist ${n}-mal das Gewicht ${c.one[0]}\u00a0${c.e}`, `That is ${n} times the weight of ${c.one[1]}\u00a0${c.e}`);
+  return tx(`So schwer wie ${n}${v === 1 ? c.n[0] : c.n[1]}\u00a0${c.e}`, `As heavy as ${n}${v === 1 ? c.n[2] : c.n[3]}\u00a0${c.e}`);
+}
 function wrCardHTML() {
   if (!wrSeason()) return '';
   const Y = wrYear(), n = wrCount(Y); if (n < 3) return '';
