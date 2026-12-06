@@ -2029,7 +2029,9 @@ function wtStart() {
 }
 
 /* ================= Jahresrückblick ================= */
-const wrYear = () => { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+// Der Jahresrückblick erscheint nur im Dezember
+const wrYear = () => new Date().getFullYear();
+const wrSeason = () => new Date().getMonth() === 11;
 const wrCount = Y => Object.keys(S.days).filter(k => k.startsWith(Y + '-') && (S.days[k].entries || []).some(e => validSets(e.sets).length)).length;
 function wrStats(Y) {
   const yk = String(Y) + '-', keys = Object.keys(S.days).filter(k => k.startsWith(yk) && (S.days[k].entries || []).some(e => validSets(e.sets).length)).sort();
@@ -2070,7 +2072,7 @@ function wrDayTime(st) { if (!st.hr.length) return ''; const h = st.hr.slice().s
 const WR_DAYS = { de: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] };
 function wrCompare(ton) { const t = ton / 1000; return t >= 12 ? tx(`So schwer wie ${fmtNum(Math.round(t / 6 * 10) / 10)} Elefanten 🐘`, `As heavy as ${fmtNum(Math.round(t / 6 * 10) / 10)} elephants 🐘`) : tx(`So schwer wie ${fmtNum(Math.max(1, Math.round(t / 1.3 * 10) / 10))} Kleinwagen 🚗`, `As heavy as ${fmtNum(Math.max(1, Math.round(t / 1.3 * 10) / 10))} small cars 🚗`); }
 function wrCardHTML() {
-  const m = new Date().getMonth(); if (m !== 11 && m !== 0) return '';
+  if (!wrSeason()) return '';
   const Y = wrYear(), n = wrCount(Y); if (n < 3) return '';
   return `<button class="card wrcard" data-act="wr-open"><span class="wr-ic">🎉</span><span class="grow" style="text-align:left"><b>${tx(`Dein Trainingsjahr ${Y}`, `Your ${Y} in training`)}</b><span class="small">${tx(`${n} Trainings – schau dir deinen Rückblick an`, `${n} workouts – see your year in review`)}</span></span><span>${SV.right}</span></button>`;
 }
@@ -2099,6 +2101,7 @@ function wrSlides(st) {
 }
 let WR = null;
 function wrOpen() {
+  if (!wrSeason()) return;
   const st = wrStats(wrYear()); if (st.n < 1) { toast(tx('Noch keine Trainings in diesem Jahr.', 'No workouts this year yet.')); return; }
   WR = { st, sl: wrSlides(st), i: 0 };
   const ov = document.createElement('div'); ov.className = 'wr-ov'; ov.innerHTML = `<div class="wr-bars">${WR.sl.map(() => '<i><b></b></i>').join('')}</div><button class="wr-x" data-wr="close" aria-label="${tx('Schließen', 'Close')}">${SV.x}</button><div class="wr-stage"></div>`;
@@ -3163,7 +3166,7 @@ document.addEventListener('click', e => {
   else { document.querySelectorAll('.bdg-full').forEach(x => x.remove()); S.settings = true; render(); setTimeout(() => { const i = document.querySelector('[data-pref="bw"]'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 100); }
 }, true);
 
-function viewProgress() { const Y = wrYear(), n = wrCount(Y); return (n >= 3 ? `<button class="card wrcard sm" data-act="wr-open"><span class="wr-ic">🎉</span><span class="grow" style="text-align:left"><b>${tx(`Jahresrückblick ${Y}`, `${Y} in review`)}</b><span class="small">${tx('Deine Zahlen des Jahres – zum Teilen', 'Your numbers of the year – ready to share')}</span></span><span>${SV.right}</span></button>` : '') + muscleMapHTML() + badgesSection() + viewProgress0(); }
+function viewProgress() { const Y = wrYear(), n = wrCount(Y); return (wrSeason() && n >= 3 ? `<button class="card wrcard sm" data-act="wr-open"><span class="wr-ic">🎉</span><span class="grow" style="text-align:left"><b>${tx(`Jahresrückblick ${Y}`, `${Y} in review`)}</b><span class="small">${tx('Deine Zahlen des Jahres – zum Teilen', 'Your numbers of the year – ready to share')}</span></span><span>${SV.right}</span></button>` : '') + muscleMapHTML() + badgesSection() + viewProgress0(); }
 function viewProgress0() {
   const used = new Map();
   Object.values(S.days).forEach(d => d.entries.forEach(e => { if (validSets(e.sets).length && !used.has(e.exId)) used.set(e.exId, exById(e.exId) || { id: e.exId, name: e.name, icon: e.icon }); }));
