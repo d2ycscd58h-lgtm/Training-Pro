@@ -385,7 +385,8 @@
   /* exercise screen */
   .ex-hero{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
   .ex-hero .ic{width:84px;height:84px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px;color:var(--accent)}
-  .ex-hero h2{all:unset;font-size:24px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15}
+  .ex-hero h2{all:unset;font-size:24px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .ex-hero .grow{min-width:0}
   .target{background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin-bottom:12px}
   .target b{color:var(--accent-strong)}
   .sets{width:100%;border-collapse:separate;border-spacing:0 8px}
@@ -2738,7 +2739,7 @@ function setMenu(i) {
   const n = e.sets.slice(0, i).filter(x => setKind(x) === 'w').length + 1;
   const opt = (v, l, d) => `<button type="button" class="sm-opt ${setKind(s) === v ? 'on' : ''}" data-st="${v}"><b>${l}</b><span>${d}</span></button>`;
   const rpeD = v => v == null ? tx('Noch nichts gewählt.', 'Nothing chosen yet.') : v >= 10 ? tx('RPE 10: Es ging keine Wiederholung mehr (Muskelversagen).', 'RPE 10: not a single rep left (failure).')
-    : tx(`RPE ${fmtNum(v)}: Es wären noch ${rpeRir(v)} Wiederholungen gegangen.`, `RPE ${fmtNum(v)}: you had ${rpeRir(v)} reps left.`);
+    : tx(`RPE ${fmtNum(v)}: Es ${rpeRir(v) === '1' ? 'wäre' : 'wären'} noch ${rpeRir(v)} ${rpeRir(v) === '1' ? 'Wiederholung' : 'Wiederholungen'} gegangen.`, `RPE ${fmtNum(v)}: you had ${rpeRir(v)} ${rpeRir(v) === '1' ? 'rep' : 'reps'} left.`);
   const body = `<div class="lab" style="margin-top:6px">${tx('Satzart', 'Set type')}</div><div class="sm-opts">
     ${opt('w', tx('Normaler Satz', 'Normal set'), tx('Zählt für Ziele, Rekorde und Volumen.', 'Counts for targets, records and volume.'))}
     ${opt('wu', tx('A · Aufwärmsatz', 'W · Warm-up set'), tx('Leichter Satz zum Aufwärmen. Zählt nicht für Ziele und Rekorde.', 'Light set to warm up. Does not count for targets and records.'))}
