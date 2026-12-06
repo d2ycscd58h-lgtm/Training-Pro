@@ -1774,14 +1774,14 @@ function wtAllowed(x, eqp) { if (!x || x.kind === 'cardio' || S.hidden.includes(
 function wtRand(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 // Bewegungsmuster wie bei einem Trainer: pro Muster passende Übungen (in Reihenfolge der Bevorzugung)
 const WT_PAT = {
-  squat: ['squat', 'legpress', 'hacksquat', 'gobletsquat', 'smithsquat', 'frontsquat', 'bulgarian'],
+  squat: ['squat', 'legpress', 'hacksquat', 'gobletsquat', 'smithsquat', 'frontsquat'],
   hinge: ['rdl', 'deadlift', 'hipthrust', 'sumodl', 'glutebridge', 'goodmorning'],
   single: ['bulgarian', 'walklunge', 'lunge', 'stepup'],
   hamcurl: ['legcurl', 'seatedlegcurl'], quad: ['legext'],
   glute: ['hipthrust', 'glutebridge', 'abductor', 'glutekick', 'glutemachine', 'cableabduct', 'frogpump'],
   calf: ['calf', 'seatedcalf', 'presscalf'],
-  hpush: ['benchbb', 'chestpress', 'benchdb', 'bench', 'smithbench', 'pushup', 'dips'],
-  incline: ['inclinedb', 'inclinebb', 'incline', 'inclinechestpress'],
+  hpush: ['benchbb', 'chestpress', 'benchdb', 'smithbench', 'pushup', 'dips'],
+  incline: ['inclinedb', 'inclinebb', 'inclinechestpress'],
   vpush: ['shoulderpress', 'ohpdb', 'ohp', 'arnold', 'smithohp'],
   fly: ['cablefly', 'fly', 'dbfly', 'inclinedbfly', 'cablelowfly'],
   lateral: ['lateral', 'cablelateral', 'machinelateral'],
@@ -1826,10 +1826,12 @@ function wtPlan(opt) {
     return c.length ? c[0][0] : null; };
   const withCore = n >= 5, main = withCore ? n - 1 : n;
   (opt.keep || []).map(exById).filter(Boolean).forEach(x => { used.add(x.id); list.push(x); });
+  { const left = list.map(x => x.id); (WT_TPL[foc] || WT_TPL.full).forEach(p => { const i = left.findIndex(id => (WT_PAT[p] || []).includes(id)); if (i >= 0) { patOf[left[i]] = p; left.splice(i, 1); } }); }
+  const seen = {};
   for (const pat of WT_TPL[foc] || WT_TPL.full) {
     if (list.filter(x => !(WT_PAT.core || []).includes(x.id)).length >= main) break;
+    seen[pat] = (seen[pat] || 0) + 1; if (seen[pat] <= Object.values(patOf).filter(q => q === pat).length) continue;
     if (auto && foc === 'full' && !wtFresh(st, WT_PAT_MUS[pat] || [])) continue;
-    if ((opt.keep || []).some(id => (WT_PAT[pat] || []).includes(id))) continue;
     const x = pick(pat); if (x) { used.add(x.id); list.push(x); patOf[x.id] = pat; }
   }
   if (withCore && !list.some(x => WT_PAT.core.includes(x.id))) { const x = pick('core'); if (x) { used.add(x.id); list.push(x); } }
