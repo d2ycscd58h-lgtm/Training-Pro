@@ -13,6 +13,8 @@ FEAT = {
   'import': ('⬇️', 'Umzug aus Strong & Hevy', 'Deine bisherigen Trainings per CSV-Datei übernehmen. Ziele und Rekorde rechnen dann gleich mit deiner ganzen Historie.'),
   'price': ('💶', 'Einmal zahlen, fertig', '7 Tage kostenlos testen, danach einmalig 4,99 €. Kein Abo, keine Verlängerung, keine versteckten Kosten.'),
   'lang': ('🌍', 'Deutsch & Englisch', 'Die ganze App gibt es auf Deutsch und Englisch.'),
+  'today': ('✨', 'Was trainiere ich heute?', 'Ein Tipp, und die App stellt dir ein Training aus deinen ausgeruhten Muskeln zusammen – passend zu Zeit und Geräten.'),
+  'review': ('🎉', 'Jahresrückblick', 'Dein Trainingsjahr als Story mit Trainings, Tonnen und Rekorden – und als Bild für Instagram.'),
  },
  'en': {
   'goal': ('🎯', 'A target for every set', 'Your sets are prepared for you: with more weight or more reps – or exactly like last time if you just want to maintain. After a break you ease back in.'),
@@ -27,6 +29,8 @@ FEAT = {
   'import': ('⬇️', 'Move from Strong & Hevy', 'Bring your past workouts over with a CSV file. Targets and records then use your full history right away.'),
   'price': ('💶', 'Pay once, done', '7-day free trial, then a one-time €4.99. No subscription, no renewal, no hidden costs.'),
   'lang': ('🌍', 'English & German', 'The whole app is available in English and German.'),
+  'today': ('✨', 'What should I train today?', 'One tap and the app builds a workout from your rested muscles – matching your time and equipment.'),
+  'review': ('🎉', 'Year in review', 'Your training year as a story with workouts, tonnes and PRs – plus an image for Instagram.'),
  }}
 def feats(l, keys): return '<div class="feat">' + ''.join(f'<div><i>{FEAT[l][k][0]}</i><b>{FEAT[l][k][1]}</b><span>{FEAT[l][k][2]}</span></div>' for k in keys) + '</div>'
 def cmp_table(l, rows, other_name):
@@ -85,7 +89,7 @@ APP = {
      t='Trainingsplan-App: Trainingsplan erstellen und starten | Trainingstagebuch',
      d='Die Trainingsplan-App fürs Fitnessstudio: fertige Pläne wie 5x5 oder Push Pull Beine mit einem Tipp starten oder eigene Routinen bauen. Ohne Abo.',
      h1='Trainingsplan-App: Plan wählen, starten, stärker werden', lead='Ein Trainingsplan bringt nur etwas, wenn du ihn durchziehst. Das Trainingstagebuch nimmt dir das Planen ab: Programm wählen, und die App sagt dir jedes Mal, welcher Tag dran ist und welches Gewicht du nehmen solltest.',
-     why=['prog', 'goal', 'last', 'ex', 'map', 'chart'],
+     why=['today', 'prog', 'goal', 'last', 'map', 'chart'],
      steps=['Unter „Routinen“ auf „Fertiges Programm wählen“ tippen oder einen <a href="/trainingsplaene/">Trainingsplan von dieser Website</a> öffnen und dort starten.', 'Die App legt alle Trainingstage als Routinen an und stellt dein Trainingsziel passend ein.', 'Im Gym startest du einfach das nächste Training. Die App schaltet danach automatisch zum folgenden Tag weiter.', 'Eigene Übungen tauschen oder ganz eigene Routinen bauen – jederzeit.'],
      faq=[('Welche Trainingspläne gibt es in der App?', 'Anfänger-Ganzkörper (3×/Woche), Ganzkörper Kraft (2×/Woche), 5×5, Push/Pull/Beine, Oberkörper/Unterkörper und Po & Beine.'),
           ('Kann ich meinen eigenen Trainingsplan erstellen?', 'Ja. Du kannst beliebig viele eigene Routinen anlegen und dafür aus über 100 Übungen wählen oder eigene ergänzen.')]),
@@ -93,7 +97,7 @@ APP = {
      t='Gym-Tracker-App: Sätze, Gewichte und Wiederholungen tracken | Trainingstagebuch',
      d='Der Gym-Tracker ohne Abo: Sätze, Gewichte und Wiederholungen in Sekunden eintragen, letztes Training sehen und ein Ziel für heute bekommen. 7 Tage gratis.',
      h1='Gym-Tracker: jeden Satz in Sekunden eintragen', lead='Zwischen zwei Sätzen willst du keine App bedienen, sondern trainieren. Das Trainingstagebuch zeigt dir sofort, was du letztes Mal gedrückt hast, schlägt das Ziel für heute vor und speichert den Satz mit wenigen Tipps.',
-     why=['last', 'goal', 'chart', 'map', 'friends', 'offline'],
+     why=['last', 'goal', 'today', 'chart', 'map', 'review'],
      steps=['Training starten und Übung auswählen.', 'Die App zeigt dein letztes Training und dein Ziel für heute.', 'Gewicht und Wiederholungen eintragen, fertig. Neue Bestwerte siehst du sofort im Verlauf.'],
      faq=[('Was ist ein Gym-Tracker?', 'Eine App, mit der du im Fitnessstudio Übungen, Gewichte und Wiederholungen protokollierst. So siehst du, ob du stärker wirst, und weißt immer, womit du anfangen sollst.'),
           ('Muss ich mich anmelden?', 'Nein. Das Trainingstagebuch funktioniert ohne Konto, deine Daten bleiben auf deinem Gerät.')]),
@@ -172,7 +176,7 @@ APP = {
      t='Workout Planner App: Create and Follow a Gym Plan | Trainingstagebuch',
      d='The workout planner app for the gym: start ready-made plans like 5x5 or push pull legs with one tap, or build your own routines. No subscription.',
      h1='Workout planner app: pick a plan, start, get stronger', lead='A workout plan only works if you stick to it. Trainingstagebuch does the planning for you: choose a program and the app tells you which day is next and what weight to use.',
-     why=['prog', 'goal', 'last', 'ex', 'map', 'chart'],
+     why=['today', 'prog', 'goal', 'last', 'map', 'chart'],
      steps=['Under “Routines”, tap “Choose a ready-made program” or open a <a href="/en/workout-plans/">workout plan on this site</a> and start it there.', 'The app creates every training day as a routine and sets your training goal to match.', 'At the gym, just start the next workout. The app then moves on to the following day automatically.', 'Swap exercises or build entirely custom routines any time.'],
      faq=[('Which workout plans are in the app?', 'Beginner full body (3×/week), full-body strength (2×/week), 5×5, push/pull/legs, upper/lower and glutes & legs.'),
           ('Can I create my own workout plan?', 'Yes. Create as many routines as you like from 100+ exercises or add your own.')]),
@@ -180,7 +184,7 @@ APP = {
      t='Gym Tracker App: Track Sets, Weights and Reps | Trainingstagebuch',
      d='The gym tracker without a subscription: log sets, weights and reps in seconds, see your last workout and get a target for today. 7-day free trial.',
      h1='Gym tracker: log every set in seconds', lead='Between sets you want to train, not fiddle with an app. Trainingstagebuch instantly shows what you lifted last time, suggests today\'s target and saves the set in a few taps.',
-     why=['last', 'goal', 'chart', 'map', 'friends', 'offline'],
+     why=['last', 'goal', 'today', 'chart', 'map', 'review'],
      steps=['Start a workout and pick an exercise.', 'The app shows your last workout and your target for today.', 'Enter weight and reps, done. New personal records show up right away in your history.'],
      faq=[('What is a gym tracker?', 'An app to log exercises, weights and reps at the gym, so you can see whether you are getting stronger and always know where to start.'),
           ('Do I need to sign up?', 'No. Trainingstagebuch works without an account and your data stays on your device.')]),
@@ -229,7 +233,7 @@ for l in ('de', 'en'):
         page(l, url[1:], P['t'], P['d'], body, ld, [home, (T['nav_app'], hub), (P['name'], url)], alt=f'/{L[other(l)]["app"]}/{oth[P["k"]]["slug"]}.html', credit=[P['img']])
     vs = [p for p in A['pages'] if p.get('rows')]; use = [p for p in A['pages'] if not p.get('rows')]
     grid = lambda xs: '<div class="icards">' + ''.join(icard(p['img'], f'{hub}{p["slug"]}.html', E(p['name']), E(p['card'])) for p in xs) + '</div>'
-    body = banner('a_hub', A['hub_h1'], A['hub_lead']) + feats(l, ['price', 'goal', 'prog', 'map', 'private', 'offline']) + \
+    body = banner('a_hub', A['hub_h1'], A['hub_lead']) + feats(l, ['today', 'review', 'price', 'goal', 'prog', 'map', 'private', 'offline', 'friends']) + \
         f'<h2>{A["g_vs"]}</h2>' + grid(vs) + f'<h2>{A["g_use"]}</h2>' + grid(use) + cta(l)
     page(l, f'{T["app"]}/index.html', A['hub_t'], A['hub_d'], body, None, [home, (T['nav_app'], hub)], alt=f'/{L[other(l)]["app"]}/index.html',
          credit=['a_hub'] + [p['img'] for p in A['pages']])
