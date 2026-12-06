@@ -403,6 +403,11 @@
   .sets tr.wu input{opacity:.7;border-style:dashed}
   .setno{width:30px;height:30px;border-radius:9px;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
   .setno.is-wu{background:#c98500;border-color:#c98500;color:#fff}
+  .swapchip{display:block;width:100%;margin:0 0 12px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--text-2);font-size:13.5px;font-weight:600;text-align:left}
+  .sw-nos{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--text-2);line-height:1.35}
+  .sw-nos input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--accent)}
+  .sw-pick .grow{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .wt-swapped{margin-top:8px;color:var(--text-2)}
   .gymchip{display:inline-flex;align-items:center;gap:6px;margin:2px 0 12px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:14px}
   .gymrow{gap:8px;padding:10px 12px;margin-bottom:8px}
   .ss-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
@@ -1317,7 +1322,8 @@ const S = { settings: false,
   custom: [],          // [{id,name,icon,cat}]
   hidden: [],          // ids of built-ins the user removed
   lr: {},              // exId -> true/false: Links/Rechts getrennt (abweichend vom Standard)
-  gyms: [],            // [{id,name,eq}] Studios
+  gyms: [],            // [{id,name,eq,no:[]}] Studios (no = dort nicht vorschlagen)
+  nosug: [],           // Übungen, die nicht mehr vorgeschlagen werden (ohne Studios)
   days: {},            // key -> {date, entries:[{exId,name,icon,sets:[{w,r}]}]}
   tab: 'today', day: todayKey(), ex: null, cal: null, routines: [], plan: {}, q: '', pq: '', open: lsGet('tt_open') || {}, redit: null, pick: false,
   prog: { ex: null, metric: 'max' }, openDay: null,
@@ -1331,8 +1337,8 @@ const isCardio = id => { const x = exById(id); return !!(x && x.kind === 'cardio
 const Store = {
   mode: 'local', db: null, uid: null, chain: Promise.resolve(), timers: {},
   setSync(state, text) { $('#sync').innerHTML = `<span class="dot ${state}"></span><span>${esc(text)}</span>`; },
-  loadCache() { const c = lsGet('tt_cache'); if (c) { S.custom = c.custom || []; S.hidden = c.hidden || []; S.days = c.days || {}; S.routines = c.routines || []; S.plan = c.plan || {}; S.lr = c.lr || {}; S.gyms = c.gyms || []; } },
-  saveCache() { lsSet('tt_cache', { custom: S.custom, hidden: S.hidden, days: S.days, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms }); },
+  loadCache() { const c = lsGet('tt_cache'); if (c) { S.custom = c.custom || []; S.hidden = c.hidden || []; S.days = c.days || {}; S.routines = c.routines || []; S.plan = c.plan || {}; S.lr = c.lr || {}; S.gyms = c.gyms || []; S.nosug = c.nosug || []; } },
+  saveCache() { lsSet('tt_cache', { custom: S.custom, hidden: S.hidden, days: S.days, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms, nosug: S.nosug }); },
   col() { return this.db.collection('data/users/' + this.uid); },
   async init() {
     this.loadCache(); render();
@@ -1355,7 +1361,7 @@ const Store = {
       if (!setSnap.exists && !daySnap.docs.length && (S.custom.length || Object.keys(S.days).length)) {
         this.saveSettings(); Object.keys(S.days).forEach(k => this.saveDay(k, true));
       } else {
-        if (setSnap.exists) { const s = setSnap.data(); S.custom = JSON.parse(JSON.stringify(s.custom || [])); S.hidden = [...(s.hidden || [])]; S.routines = JSON.parse(JSON.stringify(s.routines || [])); S.plan = JSON.parse(JSON.stringify(s.plan || {})); S.lr = JSON.parse(JSON.stringify(s.lr || {})); S.gyms = JSON.parse(JSON.stringify(s.gyms || [])); }
+        if (setSnap.exists) { const s = setSnap.data(); S.custom = JSON.parse(JSON.stringify(s.custom || [])); S.hidden = [...(s.hidden || [])]; S.routines = JSON.parse(JSON.stringify(s.routines || [])); S.plan = JSON.parse(JSON.stringify(s.plan || {})); S.lr = JSON.parse(JSON.stringify(s.lr || {})); S.gyms = JSON.parse(JSON.stringify(s.gyms || [])); S.nosug = [...(s.nosug || [])]; }
         // keep a local unsynced edit of today if cloud has nothing for it
         const keepLocal = S.days[todayKey()];
         S.days = cloudDays;
@@ -1378,7 +1384,7 @@ const Store = {
       this.setSync('', 'Nicht gespeichert');
     });
   },
-  saveSettings() { this.saveCache(); const d = { custom: JSON.parse(JSON.stringify(S.custom)), hidden: [...S.hidden], routines: JSON.parse(JSON.stringify(S.routines)), plan: JSON.parse(JSON.stringify(S.plan)), lr: JSON.parse(JSON.stringify(S.lr || {})), gyms: JSON.parse(JSON.stringify(S.gyms || [])) }; this.queue(() => this.col().doc('settings').set(d)); },
+  saveSettings() { this.saveCache(); const d = { custom: JSON.parse(JSON.stringify(S.custom)), hidden: [...S.hidden], routines: JSON.parse(JSON.stringify(S.routines)), plan: JSON.parse(JSON.stringify(S.plan)), lr: JSON.parse(JSON.stringify(S.lr || {})), gyms: JSON.parse(JSON.stringify(S.gyms || [])), nosug: [...(S.nosug || [])] }; this.queue(() => this.col().doc('settings').set(d)); },
   saveDay(k, now) {
     this.saveCache();
     clearTimeout(this.timers[k]);
@@ -1414,22 +1420,43 @@ const gymById = id => (S.gyms || []).find(g => g.id === id);
 function dayGymId(k) {
   const G = S.gyms || []; if (!G.length) return null;
   const d = S.days[k]; let id = d && d.gym;
-  if (!id && (!d || !(d.entries || []).some(e => validSets(e.sets).length))) id = PREF.gym; // neue oder leere Tage: aktuelles Studio
+  if (!id && (k === todayKey() || !d || !(d.entries || []).some(e => validSets(e.sets).length))) id = PREF.gym; // heute, neue oder leere Tage: aktuelles Studio
   return gymById(id) ? id : G[0].id; // ältere Trainings ohne Studio zählen zum ersten Studio
 }
 const gymSpecific = id => { const x = exById(id); if (!x || x.kind === 'cardio') return false; return !BUILTIN.some(b => b.id === id) || (typeof EX_EQ !== 'undefined' && EX_EQ[id] === 'g'); };
 const gymFilter = (exId, k) => (S.gyms || []).length > 1 && gymSpecific(exId) ? dayGymId(k) : null;
+/* ---- Nicht mehr vorschlagen ---- */
+// Mit Studios gilt es nur für das aktuelle Studio (Gerät gibt es dort nicht), sonst überall
+const noSugList = () => { const g = gymById(dayGymId(todayKey())); return g ? (g.no = g.no || []) : (S.nosug = S.nosug || []); };
+const isNoSug = id => noSugList().includes(id);
+function setNoSug(id, on) { const L = noSugList(), i = L.indexOf(id); if (on && i < 0) L.push(id); if (!on && i >= 0) L.splice(i, 1); Store.saveSettings(); }
+const EQ_LABEL = t => ({ g: tx('Maschine / Kabel', 'Machine / cable'), f: tx('Freie Gewichte', 'Free weights'), s: tx('Körpergewicht an Stange oder Barren', 'Bodyweight on bar or dip station'), b: tx('Körpergewicht', 'Bodyweight') })[t] || '';
+// Ähnliche Übungen: gleiches Bewegungsmuster zuerst, dann gleicher Hauptmuskel
+function similarExercises(id, n = 10) {
+  const x = exById(id), mm = exMuscles(x); if (!x || !mm) return [];
+  const pats = Object.keys(WT_PAT).filter(p => WT_PAT[p].includes(id)), main = mm[0], uc = useCounts();
+  const sc = y => { if (!y || y.id === id || y.kind === 'cardio' || S.hidden.includes(y.id)) return -1;
+    const ym = exMuscles(y); if (!ym) return -1;
+    const pat = pats.some(p => WT_PAT[p].includes(y.id)), share = main.filter(m => ym[0].includes(m)).length;
+    if (!pat && !share) return -1;
+    let v = (pat ? 10 : 0) + share * 3 + (ym[0][0] === main[0] ? 2 : 0) - (share ? Math.abs(ym[0].length - main.length) * .5 : 0);
+    v += isTime(y.id) === isTime(id) ? (isTime(id) ? 6 : 0) : -4; if (isNoSug(y.id)) v -= 20;
+    return v + Math.min(uc[y.id] || 0, 10) * .15; };
+  return allExercises().map(y => [y, sc(y)]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(a => a[0]);
+}
 /* ---- Supersätze ---- */
 // Routine: r.ssl = Übungen, die mit der nächsten Übung verbunden sind. Tag: d.ss = [[a, b], …] spontan verbunden.
-function routineSSGroups(r) {
+const daySwap = (k, id) => { const d = S.days[k]; return (d && d.swap && d.swap[id]) || id; };
+const dayRoutineIds = (k, r) => r.exIds.map(id => daySwap(k, id));
+function routineSSGroups(r, k) {
   const g = [], L = r.ssl || []; let cur = null;
   (r.exIds || []).forEach((id, i) => { if (i > 0 && cur && L.includes(r.exIds[i - 1])) cur.push(id); else { cur = [id]; g.push(cur); } });
-  return g.filter(x => x.length > 1);
+  return g.filter(x => x.length > 1).map(x => k ? x.map(id => daySwap(k, id)) : x);
 }
 function ssGroup(k, exId) {
   const d = S.days[k]; if (!d) return null;
   const dg = (d.ss || []).find(g => g.includes(exId)); if (dg) return { ids: dg, src: 'day' };
-  const r = d.routine && routineById(d.routine); const rg = r && routineSSGroups(r).find(g => g.includes(exId));
+  const r = d.routine && routineById(d.routine); const rg = r && routineSSGroups(r, k).find(g => g.includes(exId));
   return rg ? { ids: rg, src: 'routine' } : null;
 }
 // most recent earlier day where this exercise was logged
@@ -1874,7 +1901,7 @@ function wtMuscleState() {
 }
 const WT_EQ_OK = { mix: 'gfsb', guided: 'g', free: 'fsb', body: 'b' };
 const wtEq = e => ({ gym: 'mix', db: 'free', bw: 'body' })[e] || (WT_EQ_OK[e] ? e : 'mix');
-function wtAllowed(x, eqp, pat) { if (!x || x.kind === 'cardio' || S.hidden.includes(x.id)) return false; const t = EX_EQ[x.id] || 'g', e = wtEq(eqp);
+function wtAllowed(x, eqp, pat) { if (!x || x.kind === 'cardio' || S.hidden.includes(x.id) || isNoSug(x.id)) return false; const t = EX_EQ[x.id] || 'g', e = wtEq(eqp);
   return WT_EQ_OK[e].includes(t); }
 // Kleiner Zufallsgenerator, damit „Neu mischen“ wiederholbar andere Vorschläge liefert
 function wtRand(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
@@ -1963,9 +1990,11 @@ function wtOpen() {
   bg.addEventListener('click', e => {
     if (e.target === bg || e.target.closest('[data-wt=close]')) { bg.remove(); return; }
     const b = e.target.closest('[data-wt]'); if (!b) return; const a = b.dataset.wt;
+    if (a !== 'swap') WT.swapped = null;
     if (a === 'min' || a === 'eq' || a === 'foc') { WT[a] = a === 'min' ? +b.dataset.v : b.dataset.v; WT.keep = []; WT.avoid = []; }
     else if (a === 'shuffle') { WT.seed = (WT.seed * 7 + 13) % 1e6; WT.keep = []; WT.avoid = []; }
-    else if (a === 'swap') { const i = +b.dataset.i, cur = WT.plan.list.map(x => x.id); WT.avoid = WT.avoid.concat(cur[i]); WT.keep = cur.filter((_, j) => j !== i); WT.seed = (WT.seed * 31 + 7 + i) % 1e6; }
+    else if (a === 'nosug') { setNoSug(b.dataset.id, true); WT.swapped = null; toast(tx('Wird nicht mehr vorgeschlagen', 'Will not be suggested again')); }
+    else if (a === 'swap') { const i = +b.dataset.i, cur = WT.plan.list.map(x => x.id); WT.swapped = cur[i]; WT.avoid = WT.avoid.concat(cur[i]); WT.keep = cur.filter((_, j) => j !== i); WT.seed = (WT.seed * 31 + 7 + i) % 1e6; }
     else if (a === 'go') { wtStart(); bg.remove(); return; }
     PREF.wt = { min: WT.min, eq: WT.eq, foc: WT.foc }; savePrefs();
     if (a === 'eq' && gy && gy.eq !== WT.eq) { gy.eq = WT.eq; Store.saveSettings(); }
@@ -1986,6 +2015,7 @@ function wtRender(bg) {
     ${why ? `<div class="small t2 wt-why">${esc(why)}</div>` : ''}
     ${P.warn ? `<div class="small wt-warn">${esc(P.warn)}</div>` : ''}
     ${P.list.length ? P.list.map((x, i) => `<div class="rrow wt-row">${icon(x.icon, 'ic')}<span class="grow"><span class="nm">${esc(x.name)}</span><span class="small muted">${exMuscles(x)[0].slice(0, 2).map(musName).join(', ')}</span></span><button class="icon-btn" data-wt="swap" data-i="${i}" aria-label="${tx('Andere Übung', 'Other exercise')}">↻</button></div>`).join('') : `<div class="small t2">${tx('Für diese Auswahl gibt es keine passenden Übungen.', 'No exercises fit this selection.')}</div>`}</div>
+    ${WT.swapped && exById(WT.swapped) ? `<div class="small wt-swapped">↻ ${esc(exById(WT.swapped).name)} ${tx('getauscht.', 'swapped.')} <button class="linkbtn small" data-wt="nosug" data-id="${WT.swapped}">${(S.gyms || []).length ? tx('Gibt es hier nicht – nicht mehr vorschlagen', 'Not at this gym – don\'t suggest again') : tx('Nicht mehr vorschlagen', 'Don\'t suggest again')}</button></div>` : ''}
     <div class="row" style="margin-top:12px;gap:8px"><button class="btn grow" data-wt="shuffle">🎲 ${tx('Mischen', 'Shuffle')}</button><button class="btn primary grow" data-wt="go" ${P.list.length ? '' : 'disabled'}>▶ ${tx('Training starten', 'Start workout')}</button></div>
     <div class="small muted" style="margin-top:8px;text-align:center">${tx('Ausgewählt nach deinen ausgeruhten Muskeln und Übungen, die du kennst.', 'Picked from your rested muscles and exercises you know.')}</div>`;
 }
@@ -2273,6 +2303,9 @@ function viewSettings() {
     ${(S.gyms || []).map((g, i) => `<div class="card row gymrow"><div class="grow"><b>📍 ${esc(g.name)}</b><div class="small muted">${tx('Übungsart: ', 'Exercise type: ')}${(GYM_EQ().find(o => o[0] === (g.eq || 'mix')) || [, ''])[1]}${i === 0 ? ' · ' + tx('ältere Trainings zählen hierzu', 'earlier workouts count here') : ''}</div></div>
       <button class="btn sm" data-act="gym-edit" data-id="${g.id}">${tx('Ändern', 'Edit')}</button><button class="icon-btn" data-act="gym-del" data-id="${g.id}" aria-label="${tx('Löschen', 'Delete')}">${SV.x}</button></div>`).join('')}
     <button class="btn block" data-act="gym-add">+ ${tx('Studio hinzufügen', 'Add gym')}</button>
+    ${(() => { const L = [...(S.nosug || []).map(id => ['', id]), ...(S.gyms || []).flatMap(g => (g.no || []).map(id => [g.id, id]))].filter(([, id]) => exById(id)); if (!L.length) return '';
+      return `<h2>${tx('Nicht mehr vorschlagen', 'Not suggested')}</h2><div class="small muted" style="margin:-4px 0 8px">${tx('Diese Übungen schlägt „Was trainiere ich heute?“ nicht mehr vor. Eintragen kannst du sie trotzdem.', '“What should I train today?” no longer suggests these. You can still log them.')}</div>
+        ${L.map(([gid, id]) => `<div class="card row gymrow"><div class="grow"><b>${esc(exById(id).name)}</b>${gid && gymById(gid) ? `<div class="small muted">📍 ${esc(gymById(gid).name)}</div>` : ''}</div><button class="btn sm" data-act="nosug-off" data-g="${gid}" data-id="${id}">${tx('Wieder vorschlagen', 'Suggest again')}</button></div>`).join('')}`; })()}
     <h2>Farbe</h2>
     <div class="swatches">${ACCENTS.map(([c, l]) => `<button class="swatch ${PREF.accent === c ? 'on' : ''}" data-act="accent" data-c="${c}" style="background:${c}" aria-label="${l}">${PREF.accent === c ? '✓' : ''}</button>`).join('')}</div>
     <div class="small muted" style="margin-top:6px">Ändert Knöpfe, Bilder, Ziele und Diagramme.</div>
@@ -2307,7 +2340,7 @@ function routineLastDone(r) { const k = sortedDayKeys().find(k => S.days[k].rout
 function routinesHTML(k) {
   const day = S.days[k], active = day && day.routine && routineById(day.routine);
   if (active) {
-    const exs = active.exIds.map(exById).filter(Boolean);
+    const exs = dayRoutineIds(k, active).map(exById).filter(Boolean);
     const done = exs.filter(x => { const e = getEntry(k, x.id); return e && validSets(e.sets).length; }).length;
     const G = active.auto ? null : GROUPS[routineGroup(active)];
     return `<div class="card rbox"><div class="row between"><div class="grow"><div class="small muted">Heutige Routine</div>
@@ -2395,7 +2428,7 @@ function nextExButton(k, exId) {
   const nxs = ssNext(k, exId);
   if (nxs && doneSets(k, nxs.id) < doneSets(k, exId)) return `<div class="row" style="margin-top:16px"><button class="btn grow" data-act="close-ex">Übersicht</button><button class="btn primary grow nextbtn" data-act="open-ex" data-id="${nxs.id}">🔗 ${tx('Weiter', 'Next')}: ${esc(nxs.name)} →</button></div>`;
   const d = S.days[k], r = d && d.routine && routineById(d.routine);
-  if (r) { const i = r.exIds.indexOf(exId), rest = r.exIds.slice(i + 1).concat(r.exIds.slice(0, Math.max(i, 0)));
+  if (r) { const ids = dayRoutineIds(k, r), i = ids.indexOf(exId), rest = ids.slice(i + 1).concat(ids.slice(0, Math.max(i, 0)));
     const nx = rest.map(exById).find(x => x && !(getEntry(k, x.id) && validSets(getEntry(k, x.id).sets).length));
     if (nx) return `<div class="row" style="margin-top:16px"><button class="btn grow" data-act="close-ex">Übersicht</button><button class="btn primary grow nextbtn" data-act="open-ex" data-id="${nx.id}">Weiter: ${esc(nx.name)} →</button></div>`; }
   return `<button class="btn block" data-act="close-ex" style="margin-top:16px">Fertig</button>`;
@@ -2453,6 +2486,7 @@ function viewExercise() {
     <button class="info-btn" data-act="ex-info" aria-label="Ausführung anzeigen">i</button><button class="icon-btn" data-act="ex-menu" aria-label="Optionen">${SV.dots}</button></div>
     ${timerHTML(k) ? `<div class="timerbar">${timerHTML(k)}</div>` : ''}`;
   h += ssBanner(k, x.id);
+  if (!validSets(sets).length && similarExercises(x.id, 1).length) h += `<button class="swapchip" data-act="ex-swap">↻ ${tx('Gerät besetzt oder nicht da? Ähnliche Übung wählen', 'Machine taken or missing? Pick a similar exercise')}</button>`;
   if (prev) {
     h += `<div class="target"><div class="small t2">Letztes Mal (${esc(fmtKey(prev.date, { day: '2-digit', month: '2-digit' }))}${prev.gym && gymById(prev.gym) ? ', 📍 ' + esc(gymById(prev.gym).name) : ''}): ${esc(setsText(prev.sets, x.id))}</div>
       ${prev.gym ? `<div class="small muted" style="margin-top:2px">${tx('In diesem Studio noch nicht gemacht. Die Werte stammen aus einem anderen Studio, Maschinen können anders eingestellt sein.', 'Not done in this gym yet. These numbers are from another gym, machines may differ.')}</div>` : ''}
@@ -2627,6 +2661,41 @@ async function ssPick(x) {
   d.ss = d.ss || []; const other = d.ss.find(q => q.includes(pick));
   if (other) other.push(x.id); else d.ss.push([x.id, pick]);
   getEntry(k, pick, true); Store.saveDay(k); render(); toast('🔗 ' + tx('Supersatz mit ', 'Superset with ') + exById(pick).name);
+}
+function setNoSugIn(gid, id, on) { const L = gid ? ((gymById(gid) || {}).no || []) : S.nosug; const i = L.indexOf(id); if (!on && i >= 0) L.splice(i, 1); Store.saveSettings(); }
+// Übung tauschen: ähnliche Übung wählen, optional nicht mehr vorschlagen, bei Routinen nur heute oder dauerhaft
+async function exSwap(o) {
+  const k = S.day, x = exById(o); if (!x) return;
+  const alts = similarExercises(o, 10); if (!alts.length) return;
+  const d = S.days[k], r = d && d.routine && routineById(d.routine), inR = r && dayRoutineIds(k, r).includes(o);
+  const base = r ? (Object.entries(d.swap || {}).find(([a, b]) => b === o) || [o])[0] : o;
+  let perm = r && r.auto ? true : false, nos = false;
+  const g = gymById(dayGymId(todayKey())), eqT = id => EX_EQ[id] ? EQ_LABEL(EX_EQ[id]) : '';
+  const row = y => `<button type="button" class="rerow ss-pick sw-pick" data-id="${y.id}">${icon(y.icon, 'ic')}<span class="grow"><span class="nm">${esc(y.name)}</span><span class="small muted">${exMuscles(y)[0].slice(0, 2).map(musName).join(', ')}${eqT(y.id) ? ' · ' + eqT(y.id) : ''}</span></span>${isNoSug(y.id) ? '<span class="small muted">🚫</span>' : ''}</button>`;
+  const body = `<div class="small t2">${tx('Diese Übungen trainieren die gleichen oder ähnliche Muskeln wie', 'These train the same or similar muscles as')} <b>${esc(x.name)}</b>${tx('.', '.')}</div>
+    ${inR && !r.auto ? `<div class="seg sw-mode" style="margin-top:10px"><button type="button" data-m="0" class="on">${tx('Nur heute', 'Today only')}</button><button type="button" data-m="1">${tx('Auch in der Routine', 'In the routine too')}</button></div>` : ''}
+    <label class="sw-nos"><input type="checkbox" id="sw-nos"> ${g ? tx(`${esc(x.name)} gibt es in „${esc(g.name)}“ nicht – nicht mehr vorschlagen`, `${esc(x.name)} isn't at “${esc(g.name)}” – don't suggest again`) : tx(`${esc(x.name)} nicht mehr vorschlagen (Gerät fehlt oder mag ich nicht)`, `Don't suggest ${esc(x.name)} again (missing or disliked)`)}</label>
+    <div class="ss-list" style="margin-top:8px">${alts.map(row).join('')}</div>`;
+  const pick = await new Promise(res => modal({ title: tx('Ähnliche Übung wählen', 'Pick a similar exercise'), body, ok: '', cancel: tx('Abbrechen', 'Cancel'), onOpen: bg => {
+    bg.querySelector('.modal').classList.add('setmenu');
+    bg.addEventListener('click', e => {
+      const m = e.target.closest('.sw-mode [data-m]'); if (m) { perm = m.dataset.m === '1'; bg.querySelectorAll('.sw-mode [data-m]').forEach(b => b.classList.toggle('on', b === m)); return; }
+      const b = e.target.closest('.sw-pick'); if (b) { nos = bg.querySelector('#sw-nos').checked; bg.remove(); res(b.dataset.id); } }); } }).then(() => res(null)));
+  if (!pick) return;
+  const n = pick, day = S.days[k] || (S.days[k] = { date: k, entries: [], ...(dayGymId(k) ? { gym: dayGymId(k) } : {}) });
+  // alte Übung: nur vorbereitete Sätze -> entfernen
+  const e = day.entries.find(q => q.exId === o); if (e && !validSets(e.sets).length) day.entries = day.entries.filter(q => q !== e);
+  if (inR) {
+    if (perm) { const i = r.exIds.indexOf(base); if (i >= 0) { if (r.exIds.includes(n)) r.exIds.splice(i, 1); else r.exIds[i] = n; }
+      if (r.ssl) r.ssl = r.ssl.map(q => q === base ? n : q); if (day.swap) { delete day.swap[base]; } saveRoutinesSoon(); }
+    else { day.swap = day.swap || {}; if (base === n) delete day.swap[base]; else day.swap[base] = n; }
+  }
+  (day.ss || []).forEach(q => { const i = q.indexOf(o); if (i >= 0) q[i] = n; });
+  if (nos) setNoSug(o, true);
+  Store.saveDay(k);
+  S.ex = n; render(); window.scrollTo(0, 0);
+  { const en = getEntry(k, n); if (!en || !en.sets.length) { if (prefillSets(k, n)) render(); else addSet(false); } }
+  toast('↻ ' + exById(n).name + (nos ? ' · ' + tx(`${x.name} wird nicht mehr vorgeschlagen`, `${x.name} won't be suggested again`) : ''));
 }
 function ssUnlink(r, ids) { if (r && r.ssl) r.ssl = r.ssl.filter(x => !ids.includes(x)); }
 const GYM_EQ = () => [['mix', tx('Gemischt', 'Mixed')], ['guided', tx('Geführt', 'Machines')], ['free', tx('Frei', 'Free')], ['body', tx('Körpergewicht', 'Bodyweight')]];
@@ -4123,6 +4192,8 @@ document.addEventListener('click', async ev => {
   switch (a) {
     case 'tab': S.settings = false; S.tab = el.dataset.tab; S.cal = null; S.redit = null; S.pick = false; if (S.tab === 'today') S.ex = null; render(); window.scrollTo(0, 0); break;
     case 'set-menu': setMenu(+el.dataset.i); break;
+    case 'ex-swap': exSwap(S.ex); break;
+    case 'nosug-off': setNoSugIn(el.dataset.g, el.dataset.id, false); render(); break;
     case 'plan-new': { if (await editPlan(el.dataset.k)) render(); break; }
     case 'plan-tap': {
       const k = el.dataset.k, P = S.plan[k]; if (!P) return;
@@ -4277,7 +4348,7 @@ document.addEventListener('click', async ev => {
     }
   }
 });
-function backupText() { return JSON.stringify({ app: 'trainingstagebuch', v: 1, prefs: { name: PREF.name, accent: PREF.accent, theme: PREF.theme, lang: PREF.lang, bw: PREF.bw, goal: PREF.goal, holdStep: PREF.holdStep }, custom: S.custom, hidden: S.hidden, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms, days: S.days }); }
+function backupText() { return JSON.stringify({ app: 'trainingstagebuch', v: 1, prefs: { name: PREF.name, accent: PREF.accent, theme: PREF.theme, lang: PREF.lang, bw: PREF.bw, goal: PREF.goal, holdStep: PREF.holdStep }, custom: S.custom, hidden: S.hidden, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms, nosug: S.nosug, days: S.days }); }
 function lastBackupText() { const t = lsGet('tt_lastBackup'); if (!t) return 'Noch kein Backup gesichert.'; const d = Math.floor((Date.now() - t) / 864e5); return 'Letztes Backup: ' + (d === 0 ? 'heute' : d === 1 ? 'gestern' : 'vor ' + d + ' Tagen'); }
 function importBackup(v) {
   try {
@@ -4289,7 +4360,8 @@ function importBackup(v) {
     Object.entries(d.days).forEach(([k, day]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && day && Array.isArray(day.entries) && !S.days[k]) { S.days[k] = { date: k, entries: day.entries, start: day.start || null, end: day.end || null, ...(day.gym ? { gym: day.gym } : {}), ...(Array.isArray(day.ss) ? { ss: day.ss } : {}) }; Store.saveDay(k, true); n++; } });
     (d.hidden || []).forEach(h => { if (typeof h === 'string' && !S.hidden.includes(h)) S.hidden.push(h); });
     Object.entries(d.lr || {}).forEach(([id, v]) => { if (typeof v === 'boolean' && S.lr[id] == null) S.lr[id] = v; });
-    (d.gyms || []).forEach(g => { if (g && g.id && g.name && !S.gyms.some(x => x.id === g.id)) S.gyms.push({ id: g.id, name: String(g.name).slice(0, 30), eq: g.eq || 'mix' }); });
+    (d.gyms || []).forEach(g => { if (g && g.id && g.name && !S.gyms.some(x => x.id === g.id)) S.gyms.push({ id: g.id, name: String(g.name).slice(0, 30), eq: g.eq || 'mix', ...(Array.isArray(g.no) ? { no: g.no.filter(x => typeof x === 'string') } : {}) }); });
+    (d.nosug || []).forEach(id => { if (typeof id === 'string' && !S.nosug.includes(id)) S.nosug.push(id); });
     const pf = d.prefs || {}, langBefore = PREF.lang || 'auto';
     if (/^#[0-9a-f]{6}$/i.test(pf.accent || '')) PREF.accent = pf.accent;
     if (['auto', 'light', 'dark'].includes(pf.theme)) PREF.theme = pf.theme;
