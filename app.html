@@ -4896,9 +4896,17 @@ const Lic = {
   unlocked() { return !!(this.st.key && this.st.ok); },
   left() { return this.st.trialStart + LIC_CFG.trialHours * 3600e3 - Date.now(); },
   inTrial() { return !this.unlocked() && this.left() > 0; },
+  // Polar-API-Version fest einstellen (Polar wechselt die Standardversion am 11.01.2027).
+  // Sicherheitsnetz: Lehnt der Browser (CORS) oder Polar die Versionsangabe ab, wird ohne sie wiederholt,
+  // damit niemand wegen der Versionsangabe ausgesperrt wird.
+  apiVersion: '2026-10',
   async call(path, data) {
-    const r = await fetch(LIC_API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(Object.assign({ organization_id: LIC_CFG.orgId }, data)) });
+    const body = JSON.stringify(Object.assign({ organization_id: LIC_CFG.orgId }, data));
+    const send = ver => fetch(LIC_API + path, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', Accept: 'application/json' }, ver ? { 'Polar-Version': ver } : {}), body });
+    let r;
+    try { r = await send(this.noVer ? '' : this.apiVersion); }
+    catch (e) { if (this.noVer) throw e; this.noVer = true; r = await send(''); }
+    if (r.status === 404 && !this.noVer) { const r2 = await send(''); if (r2.status !== 404) { this.noVer = true; r = r2; } }
     let j = null; try { j = await r.json(); } catch (e) {}
     return { http: r.status, j: j || {} };
   },
