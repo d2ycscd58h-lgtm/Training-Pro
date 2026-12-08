@@ -550,3 +550,7 @@ for u in URLS:
     sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 print(len(URLS), 'Seiten erzeugt')
+
+# Rezepte für den App-Reiter „Ernährung“ aktualisieren
+import app_food
+print(app_food.inject(), 'Rezepte in app.html')
