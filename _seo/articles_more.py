@@ -183,7 +183,7 @@ MORE = [
 <h3>1. Etwa auf Erhaltungsniveau essen</h3>
 <p>Weder viel mehr noch viel weniger als du verbrauchst. Einen Startwert liefert der <a href="/rechner/kalorienbedarf-rechner.html">Kalorienbedarf-Rechner</a>. Wichtiger als die exakte Zahl: Dein Gewicht bleibt über Wochen ungefähr gleich.</p>
 <h3>2. Genug Eiweiß</h3>
-<p>Etwa 1,6–2,2 g Eiweiß pro kg Körpergewicht und Tag sind ein guter Bereich. Ein „Eiweißüberschuss“ allein baut aber keine Muskeln auf. Es braucht auch genug Energie insgesamt und einen Trainingsreiz. Deinen Wert berechnet der <a href="/rechner/protein-rechner.html">Protein-Rechner</a>.</p>
+<p>Etwa 1,6–2,2 g Eiweiß pro kg Körpergewicht und Tag sind ein guter Bereich. Ein „Eiweißüberschuss“ allein baut aber keine Muskeln auf. Es braucht auch genug Energie insgesamt und einen Trainingsreiz. Deinen Wert berechnet der <a href="/rechner/protein-rechner.html">Protein-Rechner</a>. Passende Rezepte und einen fertigen Wochenplan findest du unter <a href="/ernaehrung/">Meal Prep &amp; Ernährung</a>.</p>
 <h3>3. Progressiv trainieren</h3>
 <p>Ohne steigenden Reiz kein Grund für den Körper, Muskeln aufzubauen. <a href="progressive-ueberlastung.html">Progressive Überlastung</a> ist bei Recomp noch wichtiger als in einer Aufbauphase.</p>
 <h2>Woran du merkst, dass es klappt</h2>
@@ -446,7 +446,7 @@ MORE_EN = [
 <h3>1. Eat around maintenance</h3>
 <p>Not much more or less than you burn. The <a href="/en/calculators/calorie-calculator.html">calorie calculator</a> gives you a starting point. More important than the exact number: your weight stays roughly the same over weeks.</p>
 <h3>2. Enough protein</h3>
-<p>About 1.6–2.2 g of protein per kg of bodyweight per day is a good range. A "protein surplus" alone doesn't build muscle, though. You also need enough total energy and a training stimulus. The <a href="/en/calculators/protein-calculator.html">protein calculator</a> works out your number.</p>
+<p>About 1.6–2.2 g of protein per kg of bodyweight per day is a good range. A "protein surplus" alone doesn't build muscle, though. You also need enough total energy and a training stimulus. The <a href="/en/calculators/protein-calculator.html">protein calculator</a> works out your number. For recipes and a ready-made weekly plan, see <a href="/en/nutrition/">meal prep &amp; nutrition</a>.</p>
 <h3>3. Train progressively</h3>
 <p>Without an increasing stimulus, your body has no reason to build muscle. <a href="progressive-overload.html">Progressive overload</a> matters even more in a recomp than in a bulk.</p>
 <h2>How to tell it's working</h2>

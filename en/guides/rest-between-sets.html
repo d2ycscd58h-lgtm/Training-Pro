@@ -74,6 +74,11 @@ html,body{overflow-x:clip}
 .icard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(160deg,#1d2733,#101114);border:1px solid #23262b}
 .icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.icard:hover img{transform:scale(1.06)}
 .icard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,0) 15%,rgba(15,16,18,.93) 85%)}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(57,135,229,.15);color:#bcd6f5;font-size:13.5px;font-weight:600}
+ul.ing{columns:2;column-gap:28px}ul.ing li{break-inside:avoid;margin:0 0 6px}@media(max-width:600px){ul.ing{columns:1}}
+ol.stepsl li{margin:0 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0}.day{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:14px 16px}.day.prep{border-color:rgba(57,135,229,.45)}
+.day h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.day h3 small{color:#9fb8d8;font-size:13px;font-weight:600;white-space:nowrap}.day p{margin:0 0 6px;font-size:14.5px;line-height:1.4}.day p span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#7d838c;font-weight:700}.day .pd{color:#9cc4f5;font-weight:600;font-size:13.5px}table.wk td,table.wk th{font-size:14px}table.wk small{color:#9aa0a8}
 .icard.ar{padding-top:150px}.icard.ar::after{background:linear-gradient(180deg,rgba(15,16,18,0) 0,rgba(15,16,18,.15) 100px,rgba(15,16,18,.97) 185px)}
 .icard div{padding:18px}.icard b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}.icard span{color:#c9cdd3;font-size:14.5px;line-height:1.45}.icard .meta{color:#9fb8d8}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
@@ -94,8 +99,8 @@ td.y{color:#4ade80;font-weight:700}td.n{color:#a3a8b0}
 <body>
 <header><div class="w">
   <div class="hbar"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="">Trainingstagebuch</a>
-  <nav class="tabs tabs-d"><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/" class=on>Guides</a><a href="/en/calculators/">Calculators</a><a href="/ratgeber/satzpause-wie-lange.html" hreflang="de">Deutsch</a></nav><a class="btn sm" href="/app.html">Try free</a></div>
-  <nav class="tabs tabs-m"><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/" class=on>Guides</a><a href="/en/calculators/">Calculators</a><a href="/ratgeber/satzpause-wie-lange.html" hreflang="de">Deutsch</a></nav>
+  <nav class="tabs tabs-d"><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/" class=on>Guides</a><a href="/en/nutrition/">Nutrition</a><a href="/en/calculators/">Calculators</a><a href="/ratgeber/satzpause-wie-lange.html" hreflang="de">Deutsch</a></nav><a class="btn sm" href="/app.html">Try free</a></div>
+  <nav class="tabs tabs-m"><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/" class=on>Guides</a><a href="/en/nutrition/">Nutrition</a><a href="/en/calculators/">Calculators</a><a href="/ratgeber/satzpause-wie-lange.html" hreflang="de">Deutsch</a></nav>
 </div></header>
 <main class="w">
 <div class="crumbs"><a href="/">Home</a> › <a href="/en/guides/">Guides</a> › Rest Between Sets: How Long Should You Rest?</div><div class="ban"><img src="/img/ratgeber/g_rest-1400.jpg" alt="" fetchpriority="high" onerror="this.remove()"><div class="bt"><p class="meta" style="color:#c9cdd3;margin:0 0 6px">Basics · 4 min read</p><h1>Rest Between Sets: How Long Should You Rest?</h1><p class="lead">How long to rest between sets for muscle growth, strength and when you&#x27;re short on time, and why rest that&#x27;s too short can cost you progress.</p></div></div>
@@ -126,7 +131,7 @@ td.y{color:#4ade80;font-weight:700}td.n{color:#a3a8b0}
 </main>
 <footer><div class="w">
 <p style="margin:0 0 10px;font-size:13px;color:#8b9098">Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.</p>
-<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/">Guides</a><a href="/en/calculators/">Calculators</a><a href="/en/app/">App &amp; comparison</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a></div><p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">Photos: William Warby, JESHOOTS.COM, Sven Mieke, Anastase Maragos via Unsplash</p>
+<div class="flinks"><a href="/">Trainingstagebuch</a><a href="/en/exercises/">Exercises</a><a href="/en/workout-plans/">Workout plans</a><a href="/en/guides/">Guides</a><a href="/en/nutrition/">Nutrition &amp; meal prep</a><a href="/en/calculators/">Calculators</a><a href="/en/app/">App &amp; comparison</a><a href="/impressum.html">Imprint</a><a href="/datenschutz.html">Privacy</a></div><p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">Photos: William Warby, JESHOOTS.COM, Sven Mieke, Anastase Maragos via Unsplash</p>
 </div></footer>
 <script>document.documentElement.classList.add('js');(function(){var els=document.querySelectorAll('main .card,main .tile,main .cta,main .calc,main details,main table,main .icard,main .feat>div,main .step,main h2');
 if(!('IntersectionObserver' in window))return;els.forEach(function(e){e.classList.add('rv');var p=e.parentNode,i=[].indexOf.call(p.children,e);if(p.children.length>1&&!/H2|TABLE|DETAILS/.test(e.tagName))e.style.transitionDelay=(i%4)*70+'ms'});var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();</script>

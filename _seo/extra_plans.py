@@ -182,7 +182,7 @@ for l in ('de', 'en'):
         body = banner(X['img'], E(X['h1']), E(X['lead'])) + facts + f'''<h2>{U["week"]}</h2><div class="week">{wk}</div><p>{E(X["weeknote"])}</p>
 {tables}<p class="meta">{U["wu"]}</p>{start}
 <h2>{U["why"]}</h2><p>{E(X["why"])}</p><h2>{U["prog"]}</h2><p>{E(X["prog"])}</p>{faqhtml(l, X["faq"])}''' + \
-            (f'<h2>{U["more"]}</h2><div class="cards">' + ''.join(card(a, l) for a in arts) + '</div>' if arts else '') + \
+            (f'<h2>{U["more"]}</h2><div class="icards">' + ''.join(card(a, l) for a in arts) + '</div>' if arts else '') + \
             f'<h2>{U["tools"]}</h2><div class="chips">{calc_links}</div><h2>{U["other"]}</h2><div class="chips">{others}</div>'
         ld = [faqld(X['faq']), {"@context": "https://schema.org", "@type": "HowTo", "name": X['h1'], "description": X['d'], "inLanguage": l,
                "step": [{"@type": "HowToStep", "name": nm[0 if l == 'de' else 1], "text": ', '.join(exname(BYID[e], l) for e in ids)} for nm, ids in P['days']]}]

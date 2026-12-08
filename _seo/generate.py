@@ -25,7 +25,7 @@ def slugify(s):
 # ---------------- Sprachen ----------------
 CATS = ['Brust', 'Rücken', 'Beine', 'Po', 'Schultern', 'Arme', 'Bauch', 'Cardio']
 L = {
- 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', pl='trainingsplaene', app='fitness-app', nav_pl='Trainingspläne', nav_app='App & Vergleich', photo='Fotos', via='via Unsplash', home='/', lang='de', locale='de_DE', og='og-image.png',
+ 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', pl='trainingsplaene', app='fitness-app', nut='ernaehrung', nav_nut='Ernährung', nav_pl='Trainingspläne', nav_app='App & Vergleich', photo='Fotos', via='via Unsplash', home='/', lang='de', locale='de_DE', og='og-image.png',
    catslug={'Brust': 'brust', 'Rücken': 'ruecken', 'Beine': 'beine', 'Po': 'po', 'Schultern': 'schultern', 'Arme': 'arme', 'Bauch': 'bauch', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Brustübungen', 'Rücken': 'Rückenübungen', 'Beine': 'Beinübungen', 'Po': 'Po-Übungen', 'Schultern': 'Schulterübungen', 'Arme': 'Armübungen (Bizeps & Trizeps)', 'Bauch': 'Bauchübungen', 'Cardio': 'Cardio-Übungen'},
    catintro={
@@ -39,7 +39,7 @@ L = {
      'Cardio': 'Ausdauertraining für Herz und Kreislauf, zum Aufwärmen, als Ergänzung zum Krafttraining oder zum Kalorienverbrauch.'},
    nav_ex='Übungen', nav_gd='Ratgeber', nav_calc='Rechner', nav_try='Gratis testen', home_name='Startseite', other='English',
    disclaimer='Hinweis: Keine medizinische Beratung. Training auf eigene Verantwortung – bei Schmerzen abbrechen und ärztlichen Rat einholen.',
-   foot=[('/', 'Trainingstagebuch'), ('/uebungen/', 'Übungen'), ('/trainingsplaene/', 'Trainingspläne'), ('/ratgeber/', 'Ratgeber'), ('/rechner/', 'Rechner'), ('/fitness-app/', 'App & Vergleich'), ('/impressum.html', 'Impressum'), ('/datenschutz.html', 'Datenschutz')],
+   foot=[('/', 'Trainingstagebuch'), ('/uebungen/', 'Übungen'), ('/trainingsplaene/', 'Trainingspläne'), ('/ratgeber/', 'Ratgeber'), ('/ernaehrung/', 'Ernährung & Meal Prep'), ('/rechner/', 'Rechner'), ('/fitness-app/', 'App & Vergleich'), ('/impressum.html', 'Impressum'), ('/datenschutz.html', 'Datenschutz')],
    cta_t='Jedes Training ein bisschen stärker', cta_x='Deinen Fortschritt bei {n} verfolgen',
    cta_p='Das Trainingstagebuch zeigt dir bei jeder Übung sofort, was du letztes Mal geschafft hast, und schlägt dir das Ziel für heute vor. Über 100 Übungen mit Animation, Abzeichen und Rangliste mit Freunden.',
    cta_b='7 Tage gratis testen', cta_s='Kein Abo · kein Konto · danach einmalig 4,99 €',
@@ -65,7 +65,7 @@ L = {
    by_group='Übungen nach Muskelgruppe', t_gd='Ratgeber Krafttraining: Trainingspläne & Tipps | Trainingstagebuch', d_gd='Krafttraining verständlich erklärt: Trainingspläne, RPE, Supersätze, Dropsätze, Satzpausen, Trainingsvolumen, Deload, Aufwärmen und Muskelaufbau ohne Zunehmen.',
    calc_links='Kostenlose Rechner',
  ),
- 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
+ 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nut='en/nutrition', nav_nut='Nutrition', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
    catslug={'Brust': 'chest', 'Rücken': 'back', 'Beine': 'legs', 'Po': 'glutes', 'Schultern': 'shoulders', 'Arme': 'arms', 'Bauch': 'abs', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Chest exercises', 'Rücken': 'Back exercises', 'Beine': 'Leg exercises', 'Po': 'Glute exercises', 'Schultern': 'Shoulder exercises', 'Arme': 'Arm exercises (biceps & triceps)', 'Bauch': 'Ab exercises', 'Cardio': 'Cardio exercises'},
    catintro={
@@ -79,7 +79,7 @@ L = {
      'Cardio': 'Cardio for heart and lungs, for warming up, alongside strength training or to burn calories.'},
    nav_ex='Exercises', nav_gd='Guides', nav_calc='Calculators', nav_try='Try free', home_name='Home', other='Deutsch',
    disclaimer='Note: Not medical advice. Train at your own risk – stop if you feel pain and seek medical advice.',
-   foot=[('/', 'Trainingstagebuch'), ('/en/exercises/', 'Exercises'), ('/en/workout-plans/', 'Workout plans'), ('/en/guides/', 'Guides'), ('/en/calculators/', 'Calculators'), ('/en/app/', 'App & comparison'), ('/impressum.html', 'Imprint'), ('/datenschutz.html', 'Privacy')],
+   foot=[('/', 'Trainingstagebuch'), ('/en/exercises/', 'Exercises'), ('/en/workout-plans/', 'Workout plans'), ('/en/guides/', 'Guides'), ('/en/nutrition/', 'Nutrition & meal prep'), ('/en/calculators/', 'Calculators'), ('/en/app/', 'App & comparison'), ('/impressum.html', 'Imprint'), ('/datenschutz.html', 'Privacy')],
    cta_t='Get a little stronger every workout', cta_x='Track your progress on the {n}',
    cta_p='The Trainingstagebuch app shows your last set the moment you open an exercise and suggests your target for today. 100+ exercises with animations, badges and a leaderboard with friends. Works in English.',
    cta_b='Start 7-day free trial', cta_s='No subscription · no account · then a one-time €4.99',
@@ -188,6 +188,11 @@ html,body{overflow-x:clip}
 .icard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(160deg,#1d2733,#101114);border:1px solid #23262b}
 .icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.icard:hover img{transform:scale(1.06)}
 .icard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,0) 15%,rgba(15,16,18,.93) 85%)}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(57,135,229,.15);color:#bcd6f5;font-size:13.5px;font-weight:600}
+ul.ing{columns:2;column-gap:28px}ul.ing li{break-inside:avoid;margin:0 0 6px}@media(max-width:600px){ul.ing{columns:1}}
+ol.stepsl li{margin:0 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0}.day{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:14px 16px}.day.prep{border-color:rgba(57,135,229,.45)}
+.day h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.day h3 small{color:#9fb8d8;font-size:13px;font-weight:600;white-space:nowrap}.day p{margin:0 0 6px;font-size:14.5px;line-height:1.4}.day p span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#7d838c;font-weight:700}.day .pd{color:#9cc4f5;font-weight:600;font-size:13.5px}table.wk td,table.wk th{font-size:14px}table.wk small{color:#9aa0a8}
 .icard.ar{padding-top:150px}.icard.ar::after{background:linear-gradient(180deg,rgba(15,16,18,0) 0,rgba(15,16,18,.15) 100px,rgba(15,16,18,.97) 185px)}
 .icard div{padding:18px}.icard b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}.icard span{color:#c9cdd3;font-size:14.5px;line-height:1.45}.icard .meta{color:#9fb8d8}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
@@ -244,6 +249,20 @@ IMG = {
  'g_recomp': ('/img/ratgeber/g_recomp', 'Ella Olsson'),
  'g_deload': ('/img/ratgeber/g_deload', 'Joachim Schnürle'),
  'g_rest': ('/img/ratgeber/g_rest', 'William Warby'),
+ 'f_bowl': ('/img/ernaehrung/f_bowl', 'Yosuke Ota'),
+ 'f_chili': ('/img/ernaehrung/f_chili', 'Svitlana'),
+ 'f_oats': ('/img/ernaehrung/f_oats', 'Alisha Hieb'),
+ 'f_curry': ('/img/ernaehrung/f_curry', 'Abdelrahman Muhammed'),
+ 'f_bolo': ('/img/ernaehrung/f_bolo', 'Sofia Ciravegna'),
+ 'f_lachs': ('/img/ernaehrung/f_lachs', 'Jonathan Majam'),
+ 'f_pancake': ('/img/ernaehrung/f_pancake', 'nikldn'),
+ 'f_salat': ('/img/ernaehrung/f_salat', 'Anastasiia Chepinska'),
+ 'f_eggs': ('/img/ernaehrung/f_eggs', 'Kaitlyn Chow'),
+ 'f_burrito': ('/img/ernaehrung/f_burrito', 'AnaCristina Smith'),
+ 'f_hub': ('/img/ernaehrung/f_hub', 'Karsten Winegeart'),
+ 'f_guide': ('/img/ernaehrung/f_guide', 'Kevin Wang'),
+ 'f_muscle': ('/img/ernaehrung/f_muscle', 'amirali mirhashemian'),
+ 'f_diet': ('/img/ernaehrung/f_diet', 'Anna Pelzer'),
 }
 # Titelbild je Ratgeber (Schlüssel = deutscher Slug)
 ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x5', 'wiederholungen-kraft-muskelaufbau-ausdauer': 'c_ff',
@@ -275,7 +294,7 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
         sw = f'<a href="{alt.replace("index.html", "")}" hreflang="{other}">{T["other"]}</a>'
     exhub, gdhub, calchub = f'/{T["ex"]}/', f'/{T["gd"]}/', f'/{T["calc"]}/'
     cur = '/' + path
-    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (calchub, T['nav_calc'])])
+    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (f'/{T["nut"]}/', T['nav_nut']), (calchub, T['nav_calc'])])
     cr = list(dict.fromkeys(IMG[k][1] for k in credit))
     crh = f'<p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">{T["photo"]}: {E(", ".join(cr))} {T["via"]}</p>' if cr else ''
     doc = f'''<!DOCTYPE html>
@@ -510,7 +529,7 @@ for l in ('de', 'en'):
 <h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
          [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['c_pl'])
-for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py'):
+for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py'):
     exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
 # ---------------- Sitemap ----------------
@@ -518,7 +537,7 @@ base = [(SITE + '/', '1.0'), (SITE + '/app.html', '0.6'), (SITE + '/impressum.ht
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u, p in base: sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n'
 for u in URLS:
-    p = '0.8' if u.endswith('/') or 'rechner' in u or 'calculator' in u else ('0.7' if '/ratgeber/' in u or '/guides/' in u else '0.6')
+    p = '0.8' if u.endswith('/') or 'rechner' in u or 'calculator' in u else ('0.7' if '/ratgeber/' in u or '/guides/' in u or '/ernaehrung/' in u or '/nutrition/' in u else '0.6')
     sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 print(len(URLS), 'Seiten erzeugt')
