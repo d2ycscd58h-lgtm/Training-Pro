@@ -10,6 +10,8 @@ from muscles import M
 from articles import ARTICLES
 from articles_en import ARTICLES_EN
 from en_terms import en as tr_en
+from articles_more import MORE, MORE_EN
+ARTICLES = ARTICLES + MORE; ARTICLES_EN = ARTICLES_EN + MORE_EN
 D = json.load(open(os.path.join(HERE, 'data.json')))
 SITE = 'https://meintrainingstagebuch.com'
 TODAY = datetime.date.today().isoformat()
@@ -60,7 +62,7 @@ L = {
    t_hub='Übungslexikon: {k} Gym-Übungen mit Anleitung | Trainingstagebuch', d_hub='{k} Übungen fürs Fitnessstudio mit Anleitung, Muskeln und Ausrüstung: Brust, Rücken, Beine, Po, Schultern, Arme, Bauch und Cardio.',
    ex_in_art='Übungen aus diesem Artikel', more_read='Weiterlesen', author='Oliver Quadt',
    h1_gd='Ratgeber: Krafttraining verstehen und besser trainieren', lead_gd='Trainingspläne, Grundlagen und Übungen: verständlich erklärt, damit du jedes Training ein bisschen stärker wirst.',
-   by_group='Übungen nach Muskelgruppe', t_gd='Ratgeber Krafttraining: Trainingspläne & Tipps | Trainingstagebuch', d_gd='Trainingspläne für Anfänger, Ganzkörper und Push/Pull/Beine, progressive Überlastung, Wiederholungsbereiche und die besten Po-Übungen.',
+   by_group='Übungen nach Muskelgruppe', t_gd='Ratgeber Krafttraining: Trainingspläne & Tipps | Trainingstagebuch', d_gd='Krafttraining verständlich erklärt: Trainingspläne, RPE, Supersätze, Dropsätze, Satzpausen, Trainingsvolumen, Deload, Aufwärmen und Muskelaufbau ohne Zunehmen.',
    calc_links='Kostenlose Rechner',
  ),
  'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
@@ -186,6 +188,7 @@ html,body{overflow-x:clip}
 .icard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;overflow:hidden;isolation:isolate;text-decoration:none;background:linear-gradient(160deg,#1d2733,#101114);border:1px solid #23262b}
 .icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.icard:hover img{transform:scale(1.06)}
 .icard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,16,18,0) 15%,rgba(15,16,18,.93) 85%)}
+.icard.ar{padding-top:150px}.icard.ar::after{background:linear-gradient(180deg,rgba(15,16,18,0) 0,rgba(15,16,18,.15) 100px,rgba(15,16,18,.97) 185px)}
 .icard div{padding:18px}.icard b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}.icard span{color:#c9cdd3;font-size:14.5px;line-height:1.45}.icard .meta{color:#9fb8d8}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
 .feat>div{background:#16181b;border:1px solid #23262b;border-radius:16px;padding:16px}.feat b{display:block;color:#f2f3f5;margin:6px 0 4px}.feat span{color:#a3a8b0;font-size:15px;line-height:1.5}.feat i{font-style:normal;font-size:22px}
@@ -233,13 +236,31 @@ IMG = {
  'a_work': ('https://images.unsplash.com/photo-1652363722833-509b3aac287b', 'Michael DeMoya'),
  'a_women': ('https://images.unsplash.com/photo-1567598317136-3cd762432241', 'Benjamin Klaver'),
  'a_off': ('https://images.unsplash.com/photo-1558611848-73f7eb4001a1', 'Jelmer Assink'),
+ 'g_rpe': ('/img/ratgeber/g_rpe', 'Victor Freitas'),
+ 'g_ss': ('/img/ratgeber/g_ss', 'Vitaly Gariev'),
+ 'g_drop': ('/img/ratgeber/g_drop', 'Şule Makaroğlu'),
+ 'g_wu': ('/img/ratgeber/g_wu', 'Vitaly Gariev'),
+ 'g_vol': ('/img/ratgeber/g_vol', 'Rick Barrett'),
+ 'g_recomp': ('/img/ratgeber/g_recomp', 'Ella Olsson'),
+ 'g_deload': ('/img/ratgeber/g_deload', 'Joachim Schnürle'),
+ 'g_rest': ('/img/ratgeber/g_rest', 'William Warby'),
 }
-def iu(k, w=1400): return IMG[k][0] + f'?auto=format&fit=crop&w={w}&q=70'
+# Titelbild je Ratgeber (Schlüssel = deutscher Slug)
+ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x5', 'wiederholungen-kraft-muskelaufbau-ausdauer': 'c_ff',
+ 'ganzkoerpertraining-2x-pro-woche': 'pl_fb2', 'trainingsplan-anfaenger-fitnessstudio': 'pl_beg', 'po-training-beste-uebungen': 'women',
+ 'plateau-ueberwinden': 'pl_hub', 'push-pull-beine-split': 'pl_ppl', 'muskelkater-was-hilft': 'c_wu',
+ 'rpe-rir-erklaert': 'g_rpe', 'supersaetze': 'g_ss', 'dropsaetze': 'g_drop', 'aufwaermen-krafttraining': 'g_wu',
+ 'saetze-pro-muskel-pro-woche': 'g_vol', 'muskelaufbau-ohne-zunehmen': 'g_recomp', 'deload-entlastungswoche': 'g_deload', 'satzpause-wie-lange': 'g_rest'}
+def aimg(a): return ART_IMG.get(a.get('de', a['slug']))
+def iu(k, w=1400):
+    if IMG[k][0].startswith('/'): return f'{IMG[k][0]}-{800 if w <= 800 else 1400}.jpg'  # selbst gehostet, Markenzeichen weichgezeichnet
+    return IMG[k][0] + f'?auto=format&fit=crop&w={w}&q=70'
+def ogu(k): return (SITE + IMG[k][0] + '-og.jpg') if IMG[k][0].startswith('/') else IMG[k][0] + '?auto=format&fit=crop&w=1200&h=630&q=75'
 def banner(k, h1, lead, meta=''):
     return f'''<div class="ban"><img src="{iu(k)}" alt="" fetchpriority="high" onerror="this.remove()"><div class="bt">{f'<p class="meta" style="color:#c9cdd3;margin:0 0 6px">{meta}</p>' if meta else ''}<h1>{h1}</h1><p class="lead">{lead}</p></div></div>'''
-def icard(k, href, title, text, meta=''):
-    return f'<a class="icard" href="{href}"><img src="{iu(k, 800)}" alt="" loading="lazy" onerror="this.remove()"><div><span class="meta">{meta}</span><b>{title}</b><span>{text}</span></div></a>'
-def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', alt=None, script='', credit=()):
+def icard(k, href, title, text, meta='', cls=''):
+    return f'<a class="icard{cls}" href="{href}"><img src="{iu(k, 800)}" alt="" loading="lazy" onerror="this.remove()"><div><span class="meta">{meta}</span><b>{title}</b><span>{text}</span></div></a>'
+def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', alt=None, script='', credit=(), ogimg=None):
     T = L[l]; url = SITE + '/' + path.replace('index.html', '')
     lds = [ld] if isinstance(ld, dict) else list(ld or [])
     if crumbs:
@@ -268,7 +289,7 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="{og_type}"><meta property="og:locale" content="{T["locale"]}"><meta property="og:site_name" content="Trainingstagebuch">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/{T["og"]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{ogimg or (SITE + '/' + T["og"])}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f1012">
 <style>{CSS}</style>
@@ -300,7 +321,9 @@ def cta(l, name=None):
     T = L[l]; t = T['cta_x'].format(n=E(name)) if name else T['cta_t']
     return f'<div class="cta"><h2>{t}</h2><p>{T["cta_p"]}</p><a class="btn" href="/app.html">{T["cta_b"]}</a><small>{T["cta_s"]}</small></div>'
 def card(a, l):
-    T = L[l]; return f'<a class="card" href="{arturl(a, l)}"><span class="meta">{E(a["cat"])} · {a["min"]} {T["min"]}</span><b>{E(a["title"])}</b><span>{E(a["desc"])}</span></a>'
+    T = L[l]
+    if aimg(a): return icard(aimg(a), arturl(a, l), E(a['title']), E(a['desc']), f'{E(a["cat"])} · {a["min"]} {T["min"]}', ' ar')
+    return f'<a class="card" href="{arturl(a, l)}"><span class="meta">{E(a["cat"])} · {a["min"]} {T["min"]}</span><b>{E(a["title"])}</b><span>{E(a["desc"])}</span></a>'
 def tile(x, l): return f'<a class="tile" href="{exurl(x, l)}">{svg(x, 48)}{E(exname(x, l))}</a>'
 def linkify(body, l):
     def r(m):
@@ -432,9 +455,9 @@ for l in ('de', 'en'):
 <h2>{T["howto"].format(n=E(nm))}</h2><p>{E(desc_txt)}</p><ul>{"".join(f"<li>{E(t)}</li>" for t in T["tips"])}</ul>
 {reps}{cta(l, nm)}{faqhtml(l, faq)}
 <h2>{T["similar"].format(c=E(ct[0].lower() + ct[1:] if T.get('lc') else ct))}</h2><div class="tiles">{"".join(tile(y, l) for y in rel)}</div>
-<p><a href="{caturl(c, l)}">{T["all_c"].format(c=E(ct[0].lower() + ct[1:] if T.get('lc') else ct))}</a></p>''' + (f'<h2>{T["guides_h"]}</h2><div class="cards">' + ''.join(card(a, l) for a in arts) + '</div>' if arts else '')
+<p><a href="{caturl(c, l)}">{T["all_c"].format(c=E(ct[0].lower() + ct[1:] if T.get('lc') else ct))}</a></p>''' + (f'<h2>{T["guides_h"]}</h2><div class="icards">' + ''.join(card(a, l) for a in arts) + '</div>' if arts else '')
         page(l, exurl(x, l)[1:], T['t_ex'].format(n=nm), T['d_ex'].format(n=nm, pm=pm)[:158], body, faqld(faq),
-             [home, (T['nav_ex'], f'/{T["ex"]}/'), (ct, caturl(c, l)), (nm, exurl(x, l))], alt=exurl(x, other(l)))
+             [home, (T['nav_ex'], f'/{T["ex"]}/'), (ct, caturl(c, l)), (nm, exurl(x, l))], alt=exurl(x, other(l)), credit=[aimg(a) for a in arts])
     # ----- Kategorien -----
     for c in CATS:
         xs = [x for x in EX if x['cat'] == c]; t = T['cattitle'][c]
@@ -453,21 +476,22 @@ for l in ('de', 'en'):
     page(l, f'{T["ex"]}/index.html', T['t_hub'].format(k=len(EX)), T['d_hub'].format(k=len(EX)), body, None, [home, (T['nav_ex'], f'/{T["ex"]}/')], alt=f'/{L[other(l)]["ex"]}/index.html', credit=['lex'])
     # ----- Ratgeber -----
     for a in ART[l]:
-        others = [b for b in ART[l] if b is not a][:3]
+        _i = ART[l].index(a); _n = len(ART[l]); others = [ART[l][(_i + k) % _n] for k in (1, 2, 3)]
         ids = re.findall(r'\[\[([a-z]+)', a['body']); exs = list(dict.fromkeys(ids))[:8]
-        body = f'''<p class="meta">{E(a["cat"])} · {a["min"]} {T["read"]}</p><h1>{E(a["title"])}</h1><p class="lead">{E(a["desc"])}</p>
+        head = banner(aimg(a), E(a["title"]), E(a["desc"]), f'{E(a["cat"])} · {a["min"]} {T["read"]}') if aimg(a) else f'''<p class="meta">{E(a["cat"])} · {a["min"]} {T["read"]}</p><h1>{E(a["title"])}</h1><p class="lead">{E(a["desc"])}</p>'''
+        body = f'''{head}
 {linkify(a["body"], l)}{cta(l)}''' + (f'<h2>{T["ex_in_art"]}</h2><div class="tiles">' + ''.join(tile(BYID[i], l) for i in exs) + '</div>' if exs else '') + \
-            f'<h2>{T["more_read"]}</h2><div class="cards">' + ''.join(card(b, l) for b in others) + '</div>'
+            f'<h2>{T["more_read"]}</h2><div class="icards">' + ''.join(card(b, l) for b in others) + '</div>'
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['desc'], "inLanguage": l,
               "author": {"@type": "Person", "name": T['author']}, "publisher": {"@type": "Organization", "name": "Trainingstagebuch", "logo": {"@type": "ImageObject", "url": SITE + '/icon-512.png'}},
-              "image": f'{SITE}/{T["og"]}', "datePublished": a.get('date', '2026-12-01'), "dateModified": TODAY, "mainEntityOfPage": SITE + arturl(a, l)}
+              "image": ogu(aimg(a)), "datePublished": a.get('date', '2026-12-01'), "dateModified": TODAY, "mainEntityOfPage": SITE + arturl(a, l)}
         if l == 'de': alt = arturl(next((b for b in ARTICLES_EN if b['de'] == a['slug'])), 'en') if a['slug'] in DE2EN else None
         else: alt = f'/ratgeber/{a["de"]}.html'
-        page(l, arturl(a, l)[1:], a['title'] + ' | Trainingstagebuch', a['desc'], body, ld, [home, (T['nav_gd'], f'/{T["gd"]}/'), (a['title'], arturl(a, l))], 'article', alt=alt)
-    body = banner('gd', T["h1_gd"], T["lead_gd"]) + '<div class="cards">' + ''.join(card(a, l) for a in ART[l]) + '</div>' + \
+        page(l, arturl(a, l)[1:], a['title'] + ' | Trainingstagebuch', a['desc'], body, ld, [home, (T['nav_gd'], f'/{T["gd"]}/'), (a['title'], arturl(a, l))], 'article', alt=alt, credit=[aimg(a)] + [aimg(b) for b in others], ogimg=ogu(aimg(a)))
+    body = banner('gd', T["h1_gd"], T["lead_gd"]) + '<div class="icards">' + ''.join(card(a, l) for a in sorted(ART[l], key=lambda a: a.get('date', '2026-12-01'), reverse=True)) + '</div>' + \
         f'<h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{C["pl_path"]}">{C["pl_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a></div><h2>{T["nav_pl"]}</h2><div class="chips"><a href="/{T["pl"]}/">{T["nav_pl"]} →</a></div>' + \
         f'<h2>{T["by_group"]}</h2><div class="chips">' + ''.join(f'<a href="{caturl(c, l)}">{E(T["cattitle"][c])}</a>' for c in CATS) + '</div>' + cta(l)
-    page(l, f'{T["gd"]}/index.html', T['t_gd'], T['d_gd'], body, None, [home, (T['nav_gd'], f'/{T["gd"]}/')], alt=f'/{L[other(l)]["gd"]}/index.html', credit=['gd'])
+    page(l, f'{T["gd"]}/index.html', T['t_gd'], T['d_gd'], body, None, [home, (T['nav_gd'], f'/{T["gd"]}/')], alt=f'/{L[other(l)]["gd"]}/index.html', credit=['gd'] + [aimg(a) for a in ART[l]])
     # ----- Rechner -----
     body = banner('calc', C["orm_h1"], C["orm_lead"]) + f'''
 <div class="calc" id="orm"><div class="row"><div><label for="w">{C["w"]}</label><input id="w" type="number" inputmode="decimal" min="1" step="0.5" value="80"></div><div><label for="r">{C["r"]}</label><input id="r" type="number" inputmode="numeric" min="1" max="30" value="8"></div></div>
