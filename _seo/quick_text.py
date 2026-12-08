@@ -11,7 +11,7 @@ QX = {
    jump='Springe zu:', th=('Rezept', 'Zeit', 'kcal', 'Eiweiß', 'Passt zu'), overview='Alle schnellen Rezepte im Überblick',
    ing1='Zutaten für 1 Portion', when='Wann passt das Rezept?', tips='Tipps und Varianten', more='Weitere schnelle Rezepte', ready='Fertig in {t} Min.',
    back='Alle schnellen Fitness-Rezepte', mp_link='Lieber vorkochen? Meal-Prep-Rezepte für die ganze Woche →', link_short='Schnelle Rezepte',
-   cat={'shake': 'Getränk', 'skyrbowl': 'Frühstück', 'porridge': 'Frühstück', 'toast': 'Snack', 'quark': 'Snack', 'wrap': 'Hauptgericht', 'ruehrei': 'Hauptgericht', 'tunapasta': 'Hauptgericht', 'kakao': 'Getränk', 'smoothie': 'Frühstück', 'lachsbrot': 'Snack'},
+   cat={'shake': 'Getränk', 'skyrbowl': 'Frühstück', 'porridge': 'Frühstück', 'toast': 'Snack', 'quark': 'Snack', 'wrap': 'Hauptgericht', 'ruehrei': 'Hauptgericht', 'tunapasta': 'Hauptgericht', 'kakao': 'Getränk', 'smoothie': 'Frühstück', 'lachsbrot': 'Snack', 'energyballs': 'Snack', 'apfel': 'Snack', 'griess': 'Frühstück'},
    ph={
     'pre': ('Energie ohne Völlegefühl', 'Eine Mahlzeit 1 bis 3 Stunden vor dem Training füllt deine Energiespeicher. Setze auf leicht verdauliche Kohlenhydrate wie Haferflocken, Brot oder Banane und etwas Eiweiß. Viel Fett und Ballaststoffe direkt vorher verdaut der Körper langsam, das kann beim Training schwer im Magen liegen.',
             ['2 bis 3 Stunden vorher: eine normale Mahlzeit', '60 bis 90 Minuten vorher: ein kleiner Snack mit Kohlenhydraten', 'Weniger als 30 Minuten vorher: höchstens eine Banane']),
@@ -35,7 +35,7 @@ QX = {
    jump='Jump to:', th=('Recipe', 'Time', 'kcal', 'Protein', 'Fits'), overview='All quick recipes at a glance',
    ing1='Ingredients for 1 serving', when='When does this recipe fit?', tips='Tips and variations', more='More quick recipes', ready='Ready in {t} min',
    back='All quick fitness recipes', mp_link='Prefer to cook ahead? Meal prep recipes for the whole week →', link_short='Quick recipes',
-   cat={'shake': 'Drink', 'skyrbowl': 'Breakfast', 'porridge': 'Breakfast', 'toast': 'Snack', 'quark': 'Snack', 'wrap': 'Main course', 'ruehrei': 'Main course', 'tunapasta': 'Main course', 'kakao': 'Drink', 'smoothie': 'Breakfast', 'lachsbrot': 'Snack'},
+   cat={'shake': 'Drink', 'skyrbowl': 'Breakfast', 'porridge': 'Breakfast', 'toast': 'Snack', 'quark': 'Snack', 'wrap': 'Main course', 'ruehrei': 'Main course', 'tunapasta': 'Main course', 'kakao': 'Drink', 'smoothie': 'Breakfast', 'lachsbrot': 'Snack', 'energyballs': 'Snack', 'apfel': 'Snack', 'griess': 'Breakfast'},
    ph={
     'pre': ('Energy without feeling full', 'A meal 1 to 3 hours before training tops up your energy stores. Go for easy-to-digest carbs like oats, bread or bananas plus some protein. Lots of fat and fiber right before training digests slowly and can sit heavy in your stomach.',
             ['2 to 3 hours before: a normal meal', '60 to 90 minutes before: a small carb-based snack', 'Less than 30 minutes before: a banana at most']),

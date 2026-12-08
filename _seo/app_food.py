@@ -8,7 +8,8 @@ from food_data import NUT, R, Q, PHASES
 PCS = {'banana': ('Banane', 'Bananen', 'banana', 'bananas'), 'egg': ('Ei', 'Eier', 'egg', 'eggs'), 'avocado': ('Avocado', 'Avocados', 'avocado', 'avocados'),
        'pepper': ('Paprika', 'Paprika', 'bell pepper', 'bell peppers'), 'onion': ('Zwiebel', 'Zwiebeln', 'onion', 'onions'), 'apple': ('Apfel', 'Äpfel', 'apple', 'apples'),
        'zucchini': ('Zucchini', 'Zucchini', 'zucchini', 'zucchini'), 'cucumber': ('Gurke', 'Gurken', 'cucumber', 'cucumbers'), 'carrot': ('Möhre', 'Möhren', 'carrot', 'carrots'),
-       'tortilla': ('Vollkorn-Wrap', 'Vollkorn-Wraps', 'whole wheat tortilla', 'whole wheat tortillas')}
+       'tortilla': ('Vollkorn-Wrap', 'Vollkorn-Wraps', 'whole wheat tortilla', 'whole wheat tortillas'),
+       'dates': ('Dattel', 'Datteln', 'date', 'dates')}
 # Mengeneinheiten: Einzahl/Mehrzahl (de, en); 'sp' = Löffel (keine Grammangabe)
 UNITS = {'Dose': ('Dose', 'Dosen', 'can', 'cans'), 'Dosen': ('Dose', 'Dosen', 'can', 'cans'), 'kleine Dose': ('kleine Dose', 'kleine Dosen', 'small can', 'small cans'),
          'Filets': ('Filet', 'Filets', 'fillet', 'fillets'), 'Bund': ('Bund', 'Bund', 'bunch', 'bunches'), 'Messlöffel': ('Messlöffel', 'Messlöffel', 'scoop', 'scoops'),

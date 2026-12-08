@@ -280,6 +280,9 @@ IMG = {
  'r_greek': ('/img/ernaehrung/r_greek', 'Teo Zac'),
  'r_smoothie': ('/img/ernaehrung/r_smoothie', 'Eiliv Aceron'),
  'r_lachs': ('/img/ernaehrung/r_lachs', 'Konstantinos Papadopoulos'),
+ 's_balls': ('/img/ernaehrung/s_balls', 'AnaCristina Smith'),
+ 's_apple': ('/img/ernaehrung/s_apple', 'Aasiya Khan'),
+ 's_griess': ('/img/ernaehrung/s_griess', 'Ellie Ellien'),
 }
 # Titelbild je Ratgeber (Schlüssel = deutscher Slug)
 ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x5', 'wiederholungen-kraft-muskelaufbau-ausdauer': 'c_ff',
