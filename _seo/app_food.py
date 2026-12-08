@@ -27,13 +27,14 @@ def ing(i, g, disp):
     m = re.fullmatch(r'([\d½]+) (.+?)(?: \((\d+) g\))?', de)
     unit = m.group(2)
     o['n'] = num(m.group(1)); o['u'] = list(UNITS[unit]); o['k'] = 'sp' if unit in ('EL', 'TL') else 'cnt'
+    if unit in ('Dose', 'Dosen', 'kleine Dose'): o['nm'] = [nm[0].replace(' (Dose)', ''), nm[1].replace('canned ', '')]  # kein doppeltes „Dose“
     return o
 
 def pack(r, kind):
     d = {'id': r['id'], 'kind': kind, 'img': f'/img/ernaehrung/{r["img"]}-800.jpg', 'serv': r['serv'], 'n': r['n'],
          'time': r['time'] if kind == 'quick' else r['prep'] + r['cook'], 'ing': [ing(i, g, dp) for i, g, dp in r['ing']]}
     if kind == 'quick': d['ph'] = list(r['phases'])
-    else: d['fridge'] = '2–3' if r['id'] == 'lachs' else r['fridge']; d['freeze'] = r['freeze']; d['tags'] = list(r['tags'])
+    else: d['fridge'] = '2–3' if r['id'] == 'lachs' else r['fridge']; d['freeze'] = r['freeze']; d['tags'] = list(r['tags']); d['maxd'] = r['fridge']  # Tage-Regler höchstens bis zur Haltbarkeit im Kühlschrank
     for l in ('de', 'en'):
         X = r[l]; base = 'ernaehrung' if l == 'de' else 'en/nutrition'
         d[l] = {'name': X['name'], 'short': X['short'], 'extra': X['extra'], 'steps': X['steps'], 'tips': X['tips'], 'url': f'/{base}/{X["slug"]}.html'}
