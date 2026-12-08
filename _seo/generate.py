@@ -263,6 +263,15 @@ IMG = {
  'f_guide': ('/img/ernaehrung/f_guide', 'Kevin Wang'),
  'f_muscle': ('/img/ernaehrung/f_muscle', 'amirali mirhashemian'),
  'f_diet': ('/img/ernaehrung/f_diet', 'Anna Pelzer'),
+ 'q_hub': ('/img/ernaehrung/q_hub', 'Or Hakim'),
+ 'q_shake': ('/img/ernaehrung/q_shake', 'Elena Leya'),
+ 'q_skyr': ('/img/ernaehrung/q_skyr', 'Shayna Douglas'),
+ 'q_toast': ('/img/ernaehrung/q_toast', 'Monaz Hastam'),
+ 'q_wrap': ('/img/ernaehrung/q_wrap', 'Cymo Tome'),
+ 'q_egg': ('/img/ernaehrung/q_egg', 'David Marquez'),
+ 'q_pasta': ('/img/ernaehrung/q_pasta', 'Snappr'),
+ 'q_quark': ('/img/ernaehrung/q_quark', 'Elena Leya'),
+ 'q_porr': ('/img/ernaehrung/q_porr', 'Dimitris Asproloupos'),
 }
 # Titelbild je Ratgeber (Schlüssel = deutscher Slug)
 ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x5', 'wiederholungen-kraft-muskelaufbau-ausdauer': 'c_ff',
@@ -529,7 +538,7 @@ for l in ('de', 'en'):
 <h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
          [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['c_pl'])
-for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py'):
+for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py', 'extra_quick.py'):
     exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
 # ---------------- Sitemap ----------------

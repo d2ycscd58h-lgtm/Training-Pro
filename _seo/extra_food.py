@@ -1,11 +1,11 @@
 # Ernährung & Meal Prep (per exec() aus generate.py): Rezepte, Wochenpläne, Meal-Prep-Ratgeber, Übersicht
 import math
-from food_data import NUT, R, RBY, SN, PLANS, day_totals, nut
+from food_data import NUT, R, RBY, SN, PLANS, day_totals, nut, Q, QBY, PHASES
 
 FU = {
  'de': dict(dir='ernaehrung', nav='Ernährung', ln='de',
    hub_t='Meal Prep & Ernährungspläne für Muskelaufbau und Abnehmen | Trainingstagebuch',
-   hub_d='Meal-Prep-Rezepte mit Nährwerten, 7-Tage-Ernährungspläne für Muskelaufbau und Abnehmen und eine Anleitung für Einsteiger. Passend zu deinem Krafttraining.',
+   hub_d='Meal-Prep-Rezepte, schnelle Fitness-Rezepte für vor und nach dem Training und 7-Tage-Ernährungspläne für Muskelaufbau und Abnehmen. Mit Nährwerten.',
    hub_h1='Meal Prep & Ernährung fürs Krafttraining', hub_lead='Zweimal pro Woche kochen, jeden Tag gut essen: Rezepte mit Nährwerten, fertige Wochenpläne und alles, was du für den Start brauchst.',
    plans='Ernährungspläne', recipes='Meal-Prep-Rezepte', start='Einstieg', overview='Alle Rezepte im Überblick',
    th=('Rezept', 'kcal', 'Eiweiß', 'Hält im Kühlschrank'), days='Tage', tools='Passende Rechner',
@@ -29,7 +29,7 @@ FU = {
  ),
  'en': dict(dir='en/nutrition', nav='Nutrition', ln='en',
    hub_t='Meal Prep & Meal Plans for Building Muscle and Losing Fat | Trainingstagebuch',
-   hub_d='Meal prep recipes with nutrition facts, 7-day meal plans for building muscle and losing weight, and a beginner\'s guide. Made to go with your strength training.',
+   hub_d='Meal prep recipes, quick pre- and post-workout recipes and 7-day meal plans for building muscle and losing weight. With nutrition facts.',
    hub_h1='Meal Prep & Nutrition for Strength Training', hub_lead='Cook twice a week, eat well every day: recipes with nutrition facts, ready-made weekly plans and everything you need to get started.',
    plans='Meal plans', recipes='Meal prep recipes', start='Getting started', overview='All recipes at a glance',
    th=('Recipe', 'kcal', 'Protein', 'Keeps in the fridge'), days='days', tools='Useful calculators',
@@ -125,8 +125,10 @@ GUIDE = {
           ('What freezes well?', 'Chili, curry, bolognese, soups, pancakes and egg muffins freeze well. Salads, raw vegetables and avocado don\'t.')]),
 }
 
+SING = {'banana': ('Banane', 'banana'), 'tortilla': ('Vollkorn-Wrap', 'whole wheat tortilla'), 'egg': ('Ei', 'egg')}
 def famt(l, i, g, disp):
     nm = NUT[i][4 if l == 'de' else 5]
+    if disp in ('1', '½') and i in SING: nm = SING[i][0 if l == 'de' else 1]
     if disp:
         d = disp.split('|')[0 if l == 'de' else 1] if '|' in disp else disp
         if d.endswith('ml') or d.endswith(')'): return f'{d} {nm}'
@@ -140,6 +142,7 @@ def pl_url(k, l): return furl(l, PLANS[k][l]['slug'])
 def plan_avg(k):
     ts = [day_totals(k, d) for d in PLANS[k]['days']]; return {x: round(sum(t[x] for t in ts) / len(ts)) for x in ('kcal', 'p', 'c', 'f')}
 def fmtx(l, x): s = ('%g' % x); return s.replace('.', ',') if l == 'de' else s
+exec(open(os.path.join(HERE, 'quick_text.py'), encoding='utf-8').read())
 
 for l in ('de', 'en'):
     T = L[l]; U = FU[l]; home = (T['home_name'], '/'); hub = f'/{U["dir"]}/'; ol = other(l)
@@ -162,7 +165,7 @@ for l in ('de', 'en'):
             (f'<h2>{U["in_plan"]}</h2><div class="chips">' + ''.join(f'<a href="{pl_url(k, l)}">{E(PLANS[k][l]["name"])}</a>' for k in inplans) + '</div>' if inplans else '') + \
             f'<div class="cta"><h2>{U["train"]}</h2><p>{U["train_p"]}</p><a class="btn" href="/app.html">{T["cta_b"]}</a><small>{T["cta_s"]}</small></div>' + \
             f'<h2>{U["more_r"]}</h2><div class="icards">' + ''.join(icard(q['img'], rurl(q, l), E(q[l]['name']), E(q[l]['short']), rmeta(q, l), ' ar') for q in others) + '</div>' + \
-            f'<p><a href="{hub}">{U["hub_h1"]} →</a></p>'
+            f'<p><a href="{hub}">{U["hub_h1"]} →</a><br><a href="{qhub(l)}">{QX[l]["all"]}</a></p>'
         img = ogu(r['img'])
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": X['name'], "description": X['short'], "image": [img], "inLanguage": l,
               "author": {"@type": "Person", "name": T['author']}, "datePublished": "2026-12-08", "recipeYield": f'{r["serv"]} {U["portions"]}',
@@ -217,7 +220,7 @@ for l in ('de', 'en'):
             f'<h2>{U["prep_h"]}</h2><p>{E(pp)}</p>{prep_html}<h2>{U["snacks_h"]}</h2>{sn_html}' + \
             f'<div class="cta"><h2>{U["train"]}</h2><p>{U["train_p"]}</p><a class="btn" href="/app.html">{T["cta_b"]}</a><small>{T["cta_s"]}</small></div>' + \
             faqhtml(l, X['faq']) + f'<h2>{U["recipes_in"]}</h2><div class="icards">' + ''.join(icard(RBY[i]['img'], rurl(RBY[i], l), E(RBY[i][l]['name']), E(RBY[i][l]['short']), rmeta(RBY[i], l), ' ar') for i in rids) + '</div>' + \
-            f'<h2>{U["tools"]}</h2><div class="chips">' + ''.join(f'<a href="{u}">{E(t)}</a>' for u, t in U['tool_links']) + f'<a href="{furl(l, G["slug"])}">{E(U["g_h1"].split(":")[0])}</a></div>'
+            f'<h2>{U["tools"]}</h2><div class="chips">' + ''.join(f'<a href="{u}">{E(t)}</a>' for u, t in U['tool_links']) + f'<a href="{furl(l, G["slug"])}">{E(U["g_h1"].split(":")[0])}</a><a href="{qhub(l)}">{QX[l]["link_short"]}</a></div>'
         ld = [faqld(X['faq'])]
         page(l, pl_url(k, l)[1:], X['t'], X['d'], body, ld, [home, (U['nav'], hub), (X['name'], pl_url(k, l))], 'article', alt=pl_url(k, ol),
              credit=[P['img']] + [RBY[i]['img'] for i in rids], ogimg=ogu(P['img']))
@@ -233,10 +236,11 @@ for l in ('de', 'en'):
     body = banner('f_hub', U['hub_h1'], U['hub_lead']) + \
         f'<h2>{U["plans"]}</h2><div class="icards">' + ''.join(icard(PLANS[k]['img'], pl_url(k, l), E(PLANS[k][l]['name']), E(PLANS[k][l]['lead'][:110].rsplit(' ', 1)[0] + ' …'), f'{num(l, plan_avg(k)["kcal"])} kcal · {plan_avg(k)["p"]} g {U["p"]}', ' ar') for k in PLANS) + \
         icard('f_guide', furl(l, G['slug']), E(U['g_h1'].split(':')[0]), E(U['g_card']), U['start'], ' ar') + '</div>' + \
+        f'<h2>{QX[l]["sec"]}</h2><p>{QX[l]["sec_p"]}</p><div class="chips">' + ''.join(phchip(l, p) for p in PHASES) + '</div><div class="icards">' + ''.join(qcard(q, l) for q in Q) + f'</div><p><a href="{qhub(l)}">{QX[l]["all"]}</a></p>' + \
         f'<h2>{U["recipes"]}</h2><div class="icards">' + ''.join(icard(r['img'], rurl(r, l), E(r[l]['name']), E(r[l]['short']), rmeta(r, l), ' ar') for r in R) + '</div>' + \
         f'<h2>{U["overview"]}</h2><div class="tw"><table><tr>' + ''.join(f'<th>{h}</th>' for h in U['th']) + f'</tr>{rows}</table></div>' + \
         f'<h2>{U["tools"]}</h2><div class="chips">' + ''.join(f'<a href="{u}">{E(t)}</a>' for u, t in U['tool_links']) + '</div>' + \
         f'<div class="cta"><h2>{U["train"]}</h2><p>{U["train_p"]}</p><a class="btn" href="/app.html">{T["cta_b"]}</a><small>{T["cta_s"]}</small></div>'
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": U['recipes'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + rurl(r, l), "name": r[l]['name']} for i, r in enumerate(R)]}
     page(l, f'{U["dir"]}/index.html', U['hub_t'], U['hub_d'], body, ld, [home, (U['nav'], hub)], alt=f'/{FU[ol]["dir"]}/index.html',
-         credit=['f_hub', 'f_guide'] + [PLANS[k]['img'] for k in PLANS] + [r['img'] for r in R])
+         credit=['f_hub', 'f_guide'] + [PLANS[k]['img'] for k in PLANS] + [q['img'] for q in Q] + [r['img'] for r in R])
