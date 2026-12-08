@@ -272,6 +272,14 @@ IMG = {
  'q_pasta': ('/img/ernaehrung/q_pasta', 'Snappr'),
  'q_quark': ('/img/ernaehrung/q_quark', 'Elena Leya'),
  'q_porr': ('/img/ernaehrung/q_porr', 'Dimitris Asproloupos'),
+ 'r_rice': ('/img/ernaehrung/r_rice', 'Christopher Alvarenga'),
+ 'r_pot': ('/img/ernaehrung/r_pot', 'Egidijus Bielskis'),
+ 'r_curry': ('/img/ernaehrung/r_curry', 'Tricia Timney'),
+ 'r_kakao': ('/img/ernaehrung/r_kakao', 'Yi Mun Loo'),
+ 'r_omel': ('/img/ernaehrung/r_omel', 'Amin Zabardast'),
+ 'r_greek': ('/img/ernaehrung/r_greek', 'Teo Zac'),
+ 'r_smoothie': ('/img/ernaehrung/r_smoothie', 'Eiliv Aceron'),
+ 'r_lachs': ('/img/ernaehrung/r_lachs', 'Konstantinos Papadopoulos'),
 }
 # Titelbild je Ratgeber (Schlüssel = deutscher Slug)
 ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x5', 'wiederholungen-kraft-muskelaufbau-ausdauer': 'c_ff',

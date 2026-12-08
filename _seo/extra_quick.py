@@ -23,7 +23,7 @@ for l in ('de', 'en'):
         img = ogu(q['img'])
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": X['name'], "description": X['short'], "image": [img], "inLanguage": l,
               "author": {"@type": "Person", "name": T['author']}, "datePublished": "2026-12-08", "recipeYield": f'1 {U["portions"][:-2] if l == "de" else "serving"}',
-              "prepTime": f'PT{q["time"]}M', "totalTime": f'PT{q["time"]}M', "recipeCategory": X0['cat'][q['id']],
+              "prepTime": f'PT{q["time"]}M', "totalTime": f'PT{q["time"]}M', "recipeCategory": X0['cat'].get(q['id'], 'Hauptgericht' if l == 'de' else 'Main course'),
               "keywords": ', '.join([X0['link_short'], 'Fitness'] + [PHASES[p][l] for p in q['phases']]),
               "recipeIngredient": ings, "recipeInstructions": [{"@type": "HowToStep", "text": s} for s in X['steps']],
               "nutrition": {"@type": "NutritionInformation", "servingSize": f'1 {U["portions"][:-2] if l == "de" else "serving"}', "calories": f'{n["kcal"]} kcal', "proteinContent": f'{n["p"]} g', "carbohydrateContent": f'{n["c"]} g', "fatContent": f'{n["f"]} g'}}
