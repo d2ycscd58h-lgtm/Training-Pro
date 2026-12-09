@@ -240,6 +240,8 @@ IMG = {
  'a_gym': ('https://images.unsplash.com/photo-1580983693000-5654250f64d1', 'ThisisEngineering'),
  'a_work': ('https://images.unsplash.com/photo-1652363722833-509b3aac287b', 'Michael DeMoya'),
  'a_women': ('https://images.unsplash.com/photo-1567598317136-3cd762432241', 'Benjamin Klaver'),
+ 'a_cycle': ('/img/app/a_cycle', 'Logan Weaver'),
+ 'a_food': ('/img/app/a_food', 'Abdul Raheem Kannath'),
  'a_off': ('https://images.unsplash.com/photo-1558611848-73f7eb4001a1', 'Jelmer Assink'),
  'g_rpe': ('/img/ratgeber/g_rpe', 'Victor Freitas'),
  'g_ss': ('/img/ratgeber/g_ss', 'Vitaly Gariev'),
