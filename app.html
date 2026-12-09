@@ -3146,18 +3146,18 @@ function cyModel() {
   const last = a => a.slice(-6), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
   const len = ints.length ? Math.round(avg(ints.slice(-12))) : (+CY.len || 28);
   // eine gerade laufende Periode zählt noch nicht zur durchschnittlichen Dauer
-  const pl = runs.filter(r => r.end < shiftKey(todayKey(), -2)).map(r => cyDD(r.start, r.end) + 1).filter(n => n >= 2 && n <= 10);
+  const pl = runs.filter(r => r.end < shiftKey(todayKey(), -2)).map(r => cyDD(r.start, r.end) + 1).filter(n => n >= 2 && n <= 12);
   const plen = pl.length ? Math.round(avg(last(pl))) : (+CY.plen || 5);
   // Persönliches Muster: durchschnittliche Stärke je Zyklustag (vorne) und je Tag vor der nächsten Periode (hinten)
   const fw = {}, bk = {};
   const put = (o, i, v) => { (o[i] = o[i] || []).push(v); };
   starts.forEach((s, i) => {
     const nx = starts[i + 1];
-    for (let j = 0; j < 10; j++) { const d = CY.days[shiftKey(s, j)]; if (d) put(fw, j + 1, Math.max(d.p || 0, d.s || 0)); }
+    for (let j = 0; j < 12; j++) { const d = CY.days[shiftKey(s, j)]; if (d) put(fw, j + 1, Math.max(d.p || 0, d.s || 0)); }
     if (nx) for (let j = 1; j <= 6; j++) { const d = CY.days[shiftKey(nx, -j)]; if (d) put(bk, j, Math.max(d.p || 0, d.s || 0)); }
   });
   const red = o => { const r = {}; Object.keys(o).forEach(k => r[k] = avg(o[k])); return r; };
-  return cyCache = { runs, starts, len: Math.max(21, Math.min(40, len)), plen: Math.max(2, Math.min(10, plen)), fw: red(fw), bk: red(bk), ints };
+  return cyCache = { runs, starts, len: Math.max(21, Math.min(40, len)), plen: Math.max(2, Math.min(12, plen)), fw: red(fw), bk: red(bk), ints };
 }
 // Zyklusinfo für einen Tag: Zyklustag, Länge, Phase, ob Prognose
 function cyInfo(k) {
@@ -3292,7 +3292,7 @@ function cyImport() {
         <label class="btn block cy-up" style="margin-top:10px">🖼️ ${img ? tx('Anderen Screenshot wählen', 'Choose another screenshot') : tx('Screenshot hochladen', 'Upload screenshot')}<input type="file" accept="image/*" id="cy-file" hidden></label>
         ${img ? `<div class="cy-shot"><img src="${img}" alt="${tx('Dein Screenshot', 'Your screenshot')}"></div><div class="small muted" style="margin-top:4px">${tx('Tippe auf das Bild, um es zu vergrößern. Es wird nicht gespeichert.', 'Tap the image to enlarge it. It is not saved.')}</div>` : ''}
         <label class="lab">${tx('Wie viele Tage dauert deine Periode meist?', 'How many days does your period usually last?')}</label>
-        <div class="seg cy-plen">${[3, 4, 5, 6, 7].map(v => `<button type="button" data-pl="${v}" class="${plen === v ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <div class="row cy-plen" style="gap:8px;margin-top:4px"><button type="button" class="icon-btn fd-b" data-pl="${plen - 1}" aria-label="−" ${plen <= 2 ? 'disabled' : ''}>−</button><b class="fd-v">${plen}</b><button type="button" class="icon-btn fd-b" data-pl="${plen + 1}" aria-label="+" ${plen >= 12 ? 'disabled' : ''}>+</button><span class="small muted">${tx('Tage (2 bis 12)', 'days (2 to 12)')}</span></div>
         <div class="small muted" style="margin:8px 0 4px">${sel.size ? tx(`${sel.size} Periode(n) markiert`, `${sel.size} period(s) marked`) : tx('Noch keine Periode markiert.', 'No period marked yet.')}${exist.size ? ' · ' + tx(`${exist.size} schon eingetragen`, `${exist.size} already logged`) : ''}</div>
         <div class="cy-mms">${months()}</div>
       </div>
@@ -3302,7 +3302,7 @@ function cyImport() {
   bg.addEventListener('click', e => {
     if (e.target === bg || e.target.closest('[data-close]')) { bg.remove(); return; }
     const sh = e.target.closest('.cy-shot'); if (sh) { sh.classList.toggle('big'); return; }
-    const pl = e.target.closest('[data-pl]'); if (pl) { const st = keep(); plen = +pl.dataset.pl; draw(); bg.querySelector('.bdg-scroll').scrollTop = st; return; }
+    const pl = e.target.closest('[data-pl]'); if (pl) { const st = keep(); plen = Math.max(2, Math.min(12, +pl.dataset.pl)); draw(); bg.querySelector('.bdg-scroll').scrollTop = st; return; }
     const c = e.target.closest('[data-ik]');
     if (c) { const k = c.dataset.ik; if (exist.has(k)) { toast(tx('Schon eingetragen – ändern kannst du es im Kalender', 'Already logged – change it in the calendar')); return; }
       const st = keep(); if (sel.has(k)) sel.delete(k); else sel.add(k); draw(); bg.querySelector('.bdg-scroll').scrollTop = st; return; }
@@ -3401,7 +3401,7 @@ async function cySetup() {
   const body = `<div class="small t2" style="line-height:1.45">${tx('Trag ein, wann deine letzte Periode begonnen hat. Die App berechnet daraus deine Zyklusphasen und schlägt dir vor, wann du am besten schwer trainierst. Mit jedem eingetragenen Zyklus wird die Prognose genauer.', 'Enter when your last period started. The app works out your cycle phases and suggests when it is best to train heavy. Every cycle you log makes the forecast more accurate.')}</div>
     <label class="lab">${tx('Erster Tag der letzten Periode', 'First day of your last period')}</label><input class="f" type="date" id="cy-start" max="${t}" value="${shiftKey(t, -7)}">
     <div class="row" style="gap:10px"><div class="grow"><label class="lab">${tx('Zykluslänge (Tage)', 'Cycle length (days)')}</label><input class="f" type="number" inputmode="numeric" id="cy-len" min="21" max="40" value="${CY.len || 28}"></div>
-    <div class="grow"><label class="lab">${tx('Periodendauer (Tage)', 'Period length (days)')}</label><input class="f" type="number" inputmode="numeric" id="cy-plen" min="2" max="10" value="${CY.plen || 5}"></div></div>
+    <div class="grow"><label class="lab">${tx('Periodendauer (Tage)', 'Period length (days)')}</label><input class="f" type="number" inputmode="numeric" id="cy-plen" min="2" max="12" value="${CY.plen || 5}"></div></div>
     <label class="lab">${tx('Farbe im Kalender', 'Colour in the calendar')}</label><div class="swatches" id="cy-cols">${CY_COLORS.map(([c, d, e]) => `<button type="button" class="swatch ${col === c ? 'on' : ''}" data-c="${c}" style="background:${c}" aria-label="${en ? e : d}">${col === c ? '✓' : ''}</button>`).join('')}</div>
     <div class="small muted" style="margin-top:10px">🔒 ${tx('Bleibt nur auf diesem Handy.', 'Stays on this phone only.')}</div>`;
   const ok = await modal({ title: '🌸 ' + tx('Zykluskalender einrichten', 'Set up cycle calendar'), body, ok: tx('Starten', 'Start'), cancel: tx('Abbrechen', 'Cancel'),
@@ -3411,7 +3411,7 @@ async function cySetup() {
     }, true) });
   if (!ok || !out) return;
   CY.on = true; CY.col = col;
-  CY.len = Math.max(21, Math.min(40, Math.round(out.len) || 28)); CY.plen = Math.max(2, Math.min(10, Math.round(out.plen) || 5));
+  CY.len = Math.max(21, Math.min(40, Math.round(out.len) || 28)); CY.plen = Math.max(2, Math.min(12, Math.round(out.plen) || 5));
   if (/^\d{4}-\d\d-\d\d$/.test(out.start) && out.start <= t) for (let i = 0; i < CY.plen; i++) { const k = shiftKey(out.start, i); if (k > t) break; if (!CY.days[k]) CY.days[k] = { p: i < 2 ? 2 : 1, s: 0 }; }
   saveCy(); S.calMode = 'cycle'; lsSet('tt_calmode', 'cycle');
   const d = keyDate(t); S.tab = 'today'; S.settings = false; S.cal = { y: d.getFullYear(), m: d.getMonth() };
@@ -3432,7 +3432,7 @@ function cySettingsHTML() {
 document.addEventListener('change', e => {
   const i = e.target.closest('[data-cyset]'); if (!i) return;
   const f = i.dataset.cyset, v = Math.round(parseFloat(String(i.value).replace(',', '.')));
-  const [lo, hi] = f === 'len' ? [21, 40] : [2, 10];
+  const [lo, hi] = f === 'len' ? [21, 40] : [2, 12];
   if (v >= lo && v <= hi) { CY[f] = v; saveCy(); toast(tx('Gespeichert', 'Saved')); } else { i.value = CY[f]; toast(tx(`Bitte ${lo}–${hi} Tage`, `Please ${lo}–${hi} days`)); }
 });
 document.addEventListener('click', async e => {
@@ -4972,7 +4972,7 @@ function importBackup(v) {
     if (['auto', 'de', 'en'].includes(pf.lang)) PREF.lang = pf.lang;
     if (+pf.bw >= 30 && +pf.bw <= 300) PREF.bw = +pf.bw;
     if (GOALS[pf.goal]) PREF.goal = pf.goal; if ([3, 5, 10].includes(+pf.holdStep)) PREF.holdStep = +pf.holdStep;
-    if (d.cycle && typeof d.cycle.days === 'object') { Object.entries(d.cycle.days).forEach(([k, v]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && v && typeof v === 'object' && !CY.days[k]) CY.days[k] = { p: Math.max(0, Math.min(3, +v.p || 0)), s: Math.max(0, Math.min(3, +v.s || 0)), ...(v.e ? { e: Math.max(1, Math.min(3, +v.e)) } : {}), ...(Array.isArray(v.sy) ? { sy: v.sy.filter(x => typeof x === 'string').slice(0, 10) } : {}) }; }); if (d.cycle.on) CY.on = true; if (/^#[0-9a-f]{6}$/i.test(d.cycle.col || '')) CY.col = d.cycle.col; if (+d.cycle.len >= 21 && +d.cycle.len <= 40) CY.len = +d.cycle.len; if (+d.cycle.plen >= 2 && +d.cycle.plen <= 10) CY.plen = +d.cycle.plen; saveCy(); }
+    if (d.cycle && typeof d.cycle.days === 'object') { Object.entries(d.cycle.days).forEach(([k, v]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && v && typeof v === 'object' && !CY.days[k]) CY.days[k] = { p: Math.max(0, Math.min(3, +v.p || 0)), s: Math.max(0, Math.min(3, +v.s || 0)), ...(v.e ? { e: Math.max(1, Math.min(3, +v.e)) } : {}), ...(Array.isArray(v.sy) ? { sy: v.sy.filter(x => typeof x === 'string').slice(0, 10) } : {}) }; }); if (d.cycle.on) CY.on = true; if (/^#[0-9a-f]{6}$/i.test(d.cycle.col || '')) CY.col = d.cycle.col; if (+d.cycle.len >= 21 && +d.cycle.len <= 40) CY.len = +d.cycle.len; if (+d.cycle.plen >= 2 && +d.cycle.plen <= 12) CY.plen = +d.cycle.plen; saveCy(); }
     try { localStorage.removeItem('tt_badges'); } catch (e) {}
     savePrefs();
     Store.saveSettings(); render(); toast(`${n} Trainingstage importiert`);
