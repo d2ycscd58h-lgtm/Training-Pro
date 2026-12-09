@@ -166,6 +166,22 @@
   .cal-tags .cal-tag{font-size:9.5px;padding:1px 3px;border-radius:5px;line-height:1.25}
   .cal-more{font-size:9px;color:var(--muted);font-weight:700;line-height:1.5}
   .cal-legend .off{opacity:.45}
+  .cal-cell{position:relative}.cal-cell.cy-fc{outline:1.5px dashed var(--cy-fc,rgba(224,86,127,.7));outline-offset:-3px}
+  .cal-cell.cy-strong .cal-d{color:#fff;font-weight:700}
+  .cal-tr{display:contents}.cal-tr.dim .cal-tags,.cal-tr.dim .cal-tag,.cal-tr.dim .cal-time{opacity:.38;filter:saturate(.6)}
+  .cy-ov{font-size:9px;margin-left:1px;vertical-align:top}.cy-e{font-size:10px;line-height:1}
+  .cal-modeseg button{height:38px;font-size:13.5px}
+  .cy-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}.cy-grad{display:inline-block;width:90px;height:12px;border-radius:6px;border:1px solid var(--line)}
+  .cy-fcbox{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px dashed var(--muted);margin-right:5px;vertical-align:-2px}
+  .cy-promo{position:relative}.cy-promo .cy-x{position:absolute;top:6px;right:6px;width:32px;height:32px}
+  .cy-today{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:10px}.cy-today .grow{display:flex;flex-direction:column;gap:2px}
+  .cy-dot{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}.cy-dot.big{width:44px;height:44px;font-size:17px}
+  .cy-comp{margin-top:14px}.cy-now{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+  .cy-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.cy-facts>div{background:var(--surface-2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}
+  .cy-power{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,#30a46c 14%,var(--surface-2))}
+  .cy-tab td,.cy-tab th{padding:5px 4px;font-size:13px}.cy-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .cy-head{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--surface-2);margin-bottom:4px}
+  .cy-seg button{font-size:12.5px;padding:0 2px}
   .day-groups{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}
   .day-groups .dg{display:inline-flex;align-items:center;gap:6px}
   .cal-tag.plan{background:transparent !important;border:2px dashed;padding:0 3px}
@@ -1352,7 +1368,7 @@ const S = { settings: false,
   nosug: [],           // Übungen, die nicht mehr vorgeschlagen werden (ohne Studios)
   days: {},            // key -> {date, entries:[{exId,name,icon,sets:[{w,r}]}]}
   tab: 'today', day: todayKey(), ex: null, cal: null, routines: [], plan: {}, q: '', pq: '', open: lsGet('tt_open') || {}, redit: null, pick: false,
-  prog: { ex: null, metric: 'max' }, openDay: null,
+  prog: { ex: null, metric: 'max' }, openDay: null, calMode: lsGet('tt_calmode') || 'train',
 };
 const allExercises = () => [...BUILTIN.filter(b => !S.hidden.includes(b.id)), ...S.custom];
 const exById = id => BUILTIN.find(b => b.id === id) || S.custom.find(c => c.id === id);
@@ -2086,7 +2102,7 @@ function wrStats(Y) {
   const ws = [...new Set(keys.map(wk))].sort((a, b) => a - b); let run = 0, prev = null; ws.forEach(w => { run = prev != null && w === prev + 1 ? run + 1 : 1; prev = w; r.streak = Math.max(r.streak, run); });
   const endT = Y === new Date().getFullYear() ? Date.now() : new Date(Y + '-12-31T12:00').getTime();
   r.weeks = Math.max(1, (endT - new Date(keys[0] + 'T12:00').getTime()) / 6048e5);
-  try { r.badges = computeBadges().filter(b => b.at && String(b.at).startsWith(yk)); } catch (e) {}
+  try { r.badges = computeBadges().filter(b => b.at && b.cat !== 'cycle' && String(b.at).startsWith(yk)); } catch (e) {}
   return r;
 }
 function wrBestBadges(bs) { const rk = { diamond: 4, gold: 3, silver: 2, bronze: 1 }, seen = new Set();
@@ -2421,6 +2437,7 @@ function viewSettings() {
     <div class="small t2" style="margin-top:8px">${(() => { const G = goalOf(); if (G.keep) return LANG === 'en' ? 'Example: last time 60 kg × 10 → today again 60 kg × 10.' : 'Beispiel: letztes Mal 60 kg × 10 → heute wieder 60 kg × 10.'; return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
     <label class="lab" style="margin-top:12px">${LANG === 'en' ? 'Holds (plank): target increase' : 'Halte-Übungen (Plank): Steigerung pro Training'}</label>
     <div class="seg">${[3, 5, 10].map(v => `<button data-act="holdstep" data-v="${v}" class="${(+PREF.holdStep || 5) === v ? 'on' : ''}">+${v} s</button>`).join('')}</div>
+    ${cySettingsHTML()}
     <h2 id="gyms">${tx('Meine Studios', 'My gyms')}</h2>
     <div class="small muted" style="margin:-4px 0 8px">${tx('Trainierst du in mehreren Studios? Maschinen und Kabelzüge sind überall anders eingestellt. Die App merkt sich ihre Gewichte deshalb je Studio. Hanteln und Körpergewicht gelten überall.', 'Training at more than one gym? Machines and cables differ from gym to gym, so the app keeps their weights per gym. Free weights and bodyweight count everywhere.')}</div>
     ${(S.gyms || []).map((g, i) => `<div class="card row gymrow"><div class="grow"><b>📍 ${esc(g.name)}</b><div class="small muted">${tx('Übungsart: ', 'Exercise type: ')}${(GYM_EQ().find(o => o[0] === (g.eq || 'mix')) || [, ''])[1]}${i === 0 ? ' · ' + tx('ältere Trainings zählen hierzu', 'earlier workouts count here') : ''}</div></div>
@@ -2532,6 +2549,7 @@ function viewToday() {
     if (nk) h += `<button class="card planbanner next" data-act="cal-open"><div class="grow" style="text-align:left"><div class="small muted">${calIcon(nk, 15)} Nächstes Training</div><div style="font-weight:700">${esc(planLabel(S.plan[nk]))} · ${fmtKey(nk, { weekday: 'short', day: '2-digit', month: '2-digit' })}${S.plan[nk].t ? ', ' + esc(S.plan[nk].t) : ''}</div></div><span class="muted">${SV.right}</span></button>`; }
   if (k === todayKey() && !dayHas) h += `<button class="card wtcard" data-act="wt-open"><span class="wt-ic">✨</span><span class="grow" style="text-align:left"><b>${tx('Was trainiere ich heute?', 'What should I train today?')}</b><span class="small t2">${tx('Die App stellt dir ein Training aus deinen ausgeruhten Muskeln zusammen.', 'The app builds a workout from your rested muscles.')}</span></span><span class="muted">${SV.right}</span></button>`;
   if (k === todayKey()) h += wrCardHTML();
+  h += cyTodayCard(k);
   h += programCardHTML(k);
   h += routinesHTML(k);
   h += `<div class="searchbox"><input id="exq" class="f" type="search" placeholder="🔍 Übung suchen (${allExercises().length} Übungen)" value="${esc(S.q)}" autocomplete="off" autocorrect="off"></div><div id="exlist">${exListHTML(k)}</div>`;
@@ -2970,6 +2988,7 @@ function viewCalendar() {
   const lead = (first.getDay() + 6) % 7, today = todayKey();
   const title = first.toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
   const stats = {}; let total = 0, planned = 0;
+  const cyMode = calModeNow() === 'cycle';
   let cells = '';
   for (let i = 0; i < lead; i++) cells += '<div class="cal-cell empty"></div>';
   for (let d = 1; d <= days; d++) {
@@ -2977,21 +2996,31 @@ function viewCalendar() {
     if (g) { total++; gl.forEach(x => { stats[x] = (stats[x] || 0) + 1; }); }
     const G = g && GROUPS[g], P = !g && S.plan[k], PG = P && GROUPS[planGroup(P)];
     if (P && k >= today) planned++;
-    cells += `<button class="cal-cell ${k === today ? 'today' : ''} ${g ? 'has' : ''} ${P ? 'planned' : ''} ${P && k < today ? 'missed' : ''}" data-act="${g ? 'cal-day' : P ? 'plan-tap' : k < today ? 'cal-goto' : 'plan-new'}" data-k="${k}">
-      <span class="cal-d">${d}</span>${G ? `<span class="cal-tags">${groupTags(gl, 4)}</span>` : P ? `<span class="cal-tag plan" style="border-color:${PG ? PG.col : 'var(--muted)'};color:${PG ? PG.col : 'var(--muted)'}">${PG ? PG.ab : '•'}</span><span class="cal-time">${esc(P.t || '')}</span>` : ''}</button>`;
+    // Zyklus: Färbung je nach Stärke; im Trainingsmodus nur dezent im Hintergrund
+    const CI = CY.on ? cyInfo(k) : null, cd = CY.on && CY.days[k];
+    let al = CY.on ? cyAlpha(k, CI) : 0; if (!cyMode) al *= .45;
+    const cst = al > .01 ? ` style="background-image:linear-gradient(${cyHexA(CY.col, al)},${cyHexA(CY.col, al)})"` : '';
+    const fc = CI && CI.ph === 'mens' && !(cd && cd.p) && (k > today || CI.fc);
+    const ov = CY.on && CI && CI.ph === 'ovu' && CI.cd === CI.ov ? `<span class="cy-ov" style="color:${CY_PH.ovu.col}">✦</span>` : '';
+    const tr = G ? `<span class="cal-tags">${groupTags(gl, 4)}</span>` : P ? `<span class="cal-tag plan" style="border-color:${PG ? PG.col : 'var(--muted)'};color:${PG ? PG.col : 'var(--muted)'}">${PG ? PG.ab : '•'}</span><span class="cal-time">${esc(P.t || '')}</span>` : '';
+    cells += `<button class="cal-cell ${k === today ? 'today' : ''} ${g ? 'has' : ''} ${P ? 'planned' : ''} ${P && k < today && !cyMode ? 'missed' : ''} ${fc && cyMode ? 'cy-fc' : ''} ${cyMode && al > .55 ? 'cy-strong' : ''}"${cst} data-act="${cyMode ? 'cy-day' : g ? 'cal-day' : P ? 'plan-tap' : k < today ? 'cal-goto' : 'plan-new'}" data-k="${k}">
+      <span class="cal-d">${d}${ov}</span>${tr ? `<span class="cal-tr${cyMode ? ' dim' : ''}">${tr}</span>` : ''}${cyMode && cd && cd.e ? `<span class="cy-e">${['', '😴', '🙂', '⚡'][cd.e]}</span>` : ''}</button>`;
   }
   const next = new Date(y, m + 1, 1) > new Date(new Date().getFullYear() + 1, new Date().getMonth(), 1);
   const upcoming = Object.keys(S.plan).filter(k => k >= today && !mainGroup(k)).sort();
   return `<div class="day"><button class="icon-btn" data-act="cal-month" data-d="-1" aria-label="Vormonat">${SV.left}</button>
       <div class="lbl" style="cursor:default">${esc(title)}<span class="sub">${total} ${total === 1 ? 'Trainingstag' : 'Trainingstage'}${planned ? ' · ' + planned + ' geplant' : ''}</span></div>
       <button class="icon-btn" data-act="cal-month" data-d="1" aria-label="Nächster Monat" ${next ? 'disabled style="opacity:.3"' : ''}>${SV.right}</button></div>
-    <div class="card cal" style="margin-top:12px">
+    ${CY.on ? `<div class="seg cal-modeseg" style="margin-top:12px"><button data-act="cal-mode" data-v="train" class="${cyMode ? '' : 'on'}">🏋️ ${tx('Training eintragen', 'Log training')}</button><button data-act="cal-mode" data-v="cycle" class="${cyMode ? 'on' : ''}" style="${cyMode ? `color:${CY.col}` : ''}">🌸 ${tx('Zyklus eintragen', 'Log cycle')}</button></div>`
+      : PREF.body === 'f' && !lsGet('tt_cy_promo_x') ? `<div class="card cy-promo" style="margin-top:12px"><button class="icon-btn cy-x" data-act="cy-promo-x" aria-label="${tx('Ausblenden', 'Hide')}">${SV.x}</button><b>🌸 ${tx('Neu: Zykluskalender', 'New: cycle calendar')}</b><div class="small t2" style="margin:4px 0 10px;line-height:1.45">${tx('Trag deine Periode direkt hier im Kalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir deine Power-Tage für schwere Trainings vor.', 'Log your period right here in the calendar. The app shows your cycle phases and suggests your power days for heavy training.')}</div><button class="btn primary sm" data-act="cy-setup">${tx('Einrichten', 'Set up')}</button></div>` : ''}
+    <div class="card cal" style="margin-top:12px${CY.on ? `;--cy-fc:${CY.col}` : ''}">
       <div class="cal-grid cal-head">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => `<div>${w}</div>`).join('')}</div>
       <div class="cal-grid">${cells}</div></div>
+    ${cyMode ? `${cyLegendHTML()}<div class="small muted" style="margin-top:10px">${tx('Tippe auf einen Tag, um Periode, Beschwerden und Energie einzutragen. Tippe auf einen zukünftigen Tag, um die Prognose zu sehen und ein Training zu planen.', 'Tap a day to log period, symptoms and energy. Tap a future day to see the forecast and plan a workout.')} <b>${tx('Deine Trainings bleiben blass sichtbar.', 'Your workouts stay visible in the background.')}</b></div>${cyCompassHTML()}` : `
     <div class="cal-legend">${Object.keys(GROUPS).map(g => `<span${stats[g] ? '' : ' class="off"'}><i style="background:${GROUPS[g].col}">${GROUPS[g].ab}</i><span>${esc(g)}</span>${stats[g] ? ` <b>${stats[g]}×</b>` : ''}</span>`).join('')}</div>
     ${total ? '' : '<div class="empty small">In diesem Monat noch kein Training eingetragen.</div>'}
-    <div class="small muted" style="margin-top:10px">Tippe auf einen vergangenen Tag, um zu sehen, was du trainiert hast. <b>Tippe auf einen zukünftigen Tag, um ein Training zu planen.</b> Umrandete Kürzel sind geplant.</div>
-    ${upcoming.length ? `<div class="card" style="margin-top:14px"><div class="title" style="font-size:15px">Geplante Trainings (${upcoming.length})</div>
+    <div class="small muted" style="margin-top:10px">Tippe auf einen vergangenen Tag, um zu sehen, was du trainiert hast. <b>Tippe auf einen zukünftigen Tag, um ein Training zu planen.</b> Umrandete Kürzel sind geplant.${CY.on ? ' ' + tx('Die Zyklusfarbe liegt dezent im Hintergrund.', 'Your cycle colour sits softly in the background.') : ''}</div>`}
+    ${upcoming.length && !cyMode ? `<div class="card" style="margin-top:14px"><div class="title" style="font-size:15px">Geplante Trainings (${upcoming.length})</div>
       ${upcoming.slice(0, 6).map(k => { const P = S.plan[k], PG = GROUPS[planGroup(P)]; return `<button class="planrow" data-act="plan-tap" data-k="${k}"><span class="cal-tag plan" style="border-color:${PG ? PG.col : 'var(--muted)'};color:${PG ? PG.col : 'var(--muted)'}">${PG ? PG.ab : '•'}</span><span class="grow">${esc(planLabel(P))}</span><span class="small muted">${fmtKey(k, { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${esc(P.t || '')}</span></button>`; }).join('')}
       ${calExportButtons(upcoming.length)}</div>` : ''}`;
 }
@@ -3071,6 +3100,231 @@ function daySummaryHTML(k) {
     ents.map(e => `<div class="sess-ex">${icon(e.icon, 'ic')}<div class="grow"><div style="font-weight:600;color:var(--text)">${esc(dispName(e))}</div><div class="small t2">${esc(setsText(e.sets, e.exId))}</div></div></div>`).join('');
 }
 
+/* ================= Zykluskalender ================= */
+// Die Zyklusdaten bleiben nur auf diesem Gerät (localStorage): kein Sync, nie an Freunde.
+// Gespeichert je Tag: p = Periode (0–3), s = Beschwerden (0–3), e = Energie (1–3), sy = Beschwerden-Liste.
+const CY_COLORS = [['#e0567f', 'Rosé', 'Rose'], ['#c2185b', 'Beere', 'Berry'], ['#e8664a', 'Koralle', 'Coral'], ['#9c5de0', 'Lila', 'Purple'], ['#d93f3f', 'Rot', 'Red'], ['#1b9fb0', 'Türkis', 'Teal']];
+const CY = Object.assign({ on: false, col: '#e0567f', len: 28, plen: 5, days: {} }, lsGet('tt_cycle') || {});
+if (!CY.days || typeof CY.days !== 'object') CY.days = {};
+function saveCy() { lsSet('tt_cycle', CY); cyCache = null; }
+const cyDD = (a, b) => Math.round((keyDate(b) - keyDate(a)) / 864e5);
+const cyHexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
+const CY_SYM = () => [['cramp', tx('Krämpfe', 'Cramps')], ['head', tx('Kopfschmerzen', 'Headache')], ['back', tx('Rückenschmerzen', 'Back pain')], ['tired', tx('Müdigkeit', 'Fatigue')], ['bloat', tx('Blähbauch', 'Bloating')], ['mood', tx('Stimmungstief', 'Low mood')], ['crave', tx('Heißhunger', 'Cravings')]];
+const CY_PH = {
+  mens: { col: null, de: ['Periode', 'Hör auf deinen Körper', 'Fühlst du dich schlapp, sind leichtere Gewichte, Technik oder lockeres Cardio eine gute Wahl. Fühlst du dich fit, trainiere ganz normal – Training ist auch während der Periode völlig in Ordnung.'],
+    en: ['Period', 'Listen to your body', 'If you feel drained, lighter weights, technique work or easy cardio are a good choice. If you feel fine, train as usual – training during your period is perfectly okay.'] },
+  foll: { col: '#30a46c', de: ['Follikelphase', 'Gute Zeit für schwere Sätze', 'Viele Frauen haben in diesen Tagen besonders viel Energie. Ein guter Zeitraum, um schwer zu trainieren und dich zu steigern.'],
+    en: ['Follicular phase', 'Good time for heavy sets', 'Many women feel especially energetic in these days. A good window to train heavy and push your numbers.'] },
+  ovu: { col: '#d99a00', de: ['Eisprung (geschätzt)', 'Gute Zeit für Bestwerte', 'Die Energie ist oft noch hoch – neue Bestwerte sind gut möglich. Wärm dich gründlich auf und achte auf saubere Technik.'],
+    en: ['Ovulation (estimated)', 'Good time for personal bests', 'Energy is often still high – new bests are well within reach. Warm up thoroughly and keep your form clean.'] },
+  lut: { col: '#3987e5', de: ['Lutealphase', 'Gleichmäßig trainieren', 'Gut geeignet für gleichmäßiges Training mit gewohnten Gewichten. Etwas mehr Wiederholungen statt mehr Gewicht passen gut.'],
+    en: ['Luteal phase', 'Train steadily', 'Well suited to steady training with your usual weights. A few more reps rather than more weight works well.'] },
+  late: { col: '#9085e9', de: ['Vor der Periode', 'Halten statt steigern', 'Manche Frauen fühlen sich jetzt müder. Gewichte halten statt steigern ist völlig in Ordnung – längere Pausen und genug Schlaf helfen.'],
+    en: ['Before your period', 'Maintain rather than push', 'Some women feel more tired now. Keeping your weights instead of increasing them is perfectly fine – longer rests and enough sleep help.'] }
+};
+const cyPh = ph => { const P = CY_PH[ph]; return { col: P.col || CY.col, name: (LANG === 'en' ? P.en : P.de)[0], short: (LANG === 'en' ? P.en : P.de)[1], tip: (LANG === 'en' ? P.en : P.de)[2] }; };
+let cyCache = null;
+// Perioden aus den Einträgen: aufeinanderfolgende Periodentage (1 Tag Lücke erlaubt) bilden eine Periode
+function cyModel() {
+  if (cyCache) return cyCache;
+  const pk = Object.keys(CY.days).filter(k => (CY.days[k].p || 0) > 0).sort(), runs = [];
+  pk.forEach(k => { const r = runs[runs.length - 1]; if (r && cyDD(r.end, k) <= 2) r.end = k; else runs.push({ start: k, end: k }); });
+  const starts = runs.map(r => r.start), ints = [];
+  for (let i = 1; i < starts.length; i++) { const d = cyDD(starts[i - 1], starts[i]); if (d >= 18 && d <= 45) ints.push(d); }
+  const last = a => a.slice(-6), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const len = ints.length ? Math.round(avg(last(ints))) : (+CY.len || 28);
+  // eine gerade laufende Periode zählt noch nicht zur durchschnittlichen Dauer
+  const pl = runs.filter(r => r.end < shiftKey(todayKey(), -2)).map(r => cyDD(r.start, r.end) + 1).filter(n => n >= 2 && n <= 10);
+  const plen = pl.length ? Math.round(avg(last(pl))) : (+CY.plen || 5);
+  // Persönliches Muster: durchschnittliche Stärke je Zyklustag (vorne) und je Tag vor der nächsten Periode (hinten)
+  const fw = {}, bk = {};
+  const put = (o, i, v) => { (o[i] = o[i] || []).push(v); };
+  starts.forEach((s, i) => {
+    const nx = starts[i + 1];
+    for (let j = 0; j < 10; j++) { const d = CY.days[shiftKey(s, j)]; if (d) put(fw, j + 1, Math.max(d.p || 0, d.s || 0)); }
+    if (nx) for (let j = 1; j <= 6; j++) { const d = CY.days[shiftKey(nx, -j)]; if (d) put(bk, j, Math.max(d.p || 0, d.s || 0)); }
+  });
+  const red = o => { const r = {}; Object.keys(o).forEach(k => r[k] = avg(o[k])); return r; };
+  return cyCache = { runs, starts, len: Math.max(21, Math.min(40, len)), plen: Math.max(2, Math.min(10, plen)), fw: red(fw), bk: red(bk), ints };
+}
+// Zyklusinfo für einen Tag: Zyklustag, Länge, Phase, ob Prognose
+function cyInfo(k) {
+  if (!CY.on) return null;
+  const M = cyModel(); if (!M.starts.length) return null;
+  let s = null, nx = null;
+  for (const x of M.starts) { if (x <= k) s = x; else { nx = x; break; } }
+  if (!s) return null;
+  let L, cd, fc = false, start = s;
+  const diff = cyDD(s, k);
+  if (nx) { L = cyDD(s, nx); cd = diff + 1; }
+  else { L = M.len; const n = Math.floor(diff / L); cd = diff - n * L + 1; start = shiftKey(s, n * L); fc = n > 0; }
+  const P = M.plen, ov = L - 14;
+  const run = M.runs.find(r => r.start === start);
+  const inRun = run && k <= run.end;
+  let ph;
+  // laufende Periode: die letzten Einträge sind von gestern/heute -> restliche Tage als Prognose
+  const ongoing = run && k > run.end && run.end >= shiftKey(todayKey(), -2);
+  if (inRun || (cd <= P && (!run || ongoing))) ph = 'mens';
+  else if (cd >= ov - 1 && cd <= ov + 1) ph = 'ovu';
+  else if (cd < ov - 1) ph = 'foll';
+  else if (cd > L - 5) ph = 'late';
+  else ph = 'lut';
+  return { cd, L, ph, fc, start, ov, toNext: L - cd + 1, next: shiftKey(start, L) };
+}
+// Farbstärke 0–1: am stärksten an Periodentagen und an Tagen mit starken Beschwerden
+function cyAlpha(k, I) {
+  const d = CY.days[k], M = cyModel();
+  if (d && (d.p || d.s)) return [0, .38, .62, .9][Math.max(d.p || 0, d.s || 0)];
+  if (!I) return 0;
+  const fut = k > todayKey();
+  if (I.ph === 'mens') { if (!fut && !I.fc && d) return .06; const v = M.fw[I.cd] != null ? M.fw[I.cd] : (I.cd <= 2 ? 2 : 1); return Math.max(.18, [0, .38, .62, .9][Math.round(v)] * .7); }
+  if (I.ph === 'late') { const b = I.toNext, v = M.bk[b]; return v != null ? Math.max(.1, [0, .38, .62, .9][Math.round(v)] * .6) : .08 + (6 - Math.min(5, b)) * .035; }
+  if (I.ph === 'ovu') return .1;
+  return .035;
+}
+const calModeNow = () => CY.on && S.calMode === 'cycle' ? 'cycle' : 'train';
+// Trainingstage mit neuem Bestwert (Gewicht) – für das persönliche Muster
+function cyPRDays() {
+  const best = {}, out = new Set();
+  Object.keys(S.days).sort().forEach(k => (S.days[k].entries || []).forEach(e => {
+    const w = validSets(e.sets).filter(s => !s.wu && (s.r || 0) >= 1).map(s => effW(e.exId, s.w)).filter(v => v > 0); if (!w.length) return;
+    const top = Math.max(...w); if (best[e.exId] != null && top > best[e.exId] + 1e-9) out.add(k); best[e.exId] = Math.max(best[e.exId] || 0, top);
+  }));
+  return out;
+}
+function cyPattern() {
+  const prs = cyPRDays(), ph = {}, keys = sortedDayKeys();
+  ['mens', 'foll', 'ovu', 'lut', 'late'].forEach(p => ph[p] = { n: 0, pr: 0, e: [] });
+  keys.forEach(k => { const I = cyInfo(k); if (!I || I.fc) return; ph[I.ph].n++; if (prs.has(k)) ph[I.ph].pr++; });
+  Object.keys(CY.days).forEach(k => { const d = CY.days[k], I = cyInfo(k); if (I && d.e) ph[I.ph].e.push(d.e); });
+  return ph;
+}
+function cyPowerWindow() {
+  const t = todayKey();
+  for (let i = 0; i < 45; i++) { const k = shiftKey(t, i), I = cyInfo(k); if (I && (I.ph === 'foll' || I.ph === 'ovu')) {
+    let e = k; for (let j = 1; j < 20; j++) { const k2 = shiftKey(k, j), I2 = cyInfo(k2); if (I2 && (I2.ph === 'foll' || I2.ph === 'ovu')) e = k2; else break; }
+    return { from: k, to: e, now: i === 0 }; } }
+  return null;
+}
+function cyTodayCard(k) {
+  if (!CY.on || k !== todayKey()) return '';
+  const I = cyInfo(k);
+  if (!I) return `<button class="card cy-today" data-act="cy-open"><span class="cy-dot" style="background:${CY.col}">🌸</span><span class="grow" style="text-align:left"><b>${tx('Zykluskalender', 'Cycle calendar')}</b><span class="small t2">${tx('Trag den Beginn deiner Periode ein – dann zeigt dir die App, wann deine Power-Tage sind.', 'Log the start of your period – the app will then show you your power days.')}</span></span><span>${SV.right}</span></button>`;
+  const P = cyPh(I.ph);
+  return `<button class="card cy-today" data-act="cy-open"><span class="cy-dot" style="background:${P.col}">${I.cd}</span><span class="grow" style="text-align:left"><span class="small muted">${tx('Zyklustag', 'Cycle day')} ${I.cd} · ${esc(P.name)}</span><b>${esc(P.short)}</b></span><span>${SV.right}</span></button>`;
+}
+function cyCompassHTML() {
+  const t = todayKey(), I = cyInfo(t), M = cyModel(), en = LANG === 'en';
+  if (!M.starts.length) return `<div class="card cy-comp"><div class="title" style="font-size:15px">🌸 ${tx('Dein Zyklus-Kompass', 'Your cycle compass')}</div><div class="small t2" style="margin-top:4px">${tx('Tippe im Kalender auf den ersten Tag deiner letzten Periode und trag die Stärke ein. Danach berechnet die App deine Phasen und Power-Tage.', 'Tap the first day of your last period in the calendar and log how strong it was. The app then works out your phases and power days.')}</div></div>`;
+  let h = `<div class="card cy-comp"><div class="title" style="font-size:15px">🌸 ${tx('Dein Zyklus-Kompass', 'Your cycle compass')}</div>`;
+  if (I) { const P = cyPh(I.ph);
+    h += `<div class="cy-now"><span class="cy-dot big" style="background:${P.col}">${I.cd}</span><div class="grow"><div class="small muted">${tx('Heute · Zyklustag', 'Today · cycle day')} ${I.cd} ${tx('von', 'of')} ~${I.L}</div><b>${esc(P.name)}: ${esc(P.short)}</b><div class="small t2" style="margin-top:3px;line-height:1.45">${esc(P.tip)}</div></div></div>`;
+    h += `<div class="cy-facts"><div><span class="small muted">${tx('Nächste Periode', 'Next period')}</span><b>${I.toNext <= 1 ? tx('ab morgen', 'from tomorrow') : tx(`in ${I.toNext} Tagen`, `in ${I.toNext} days`)}</b><span class="small muted">${fmtKey(I.next, { weekday: 'short', day: '2-digit', month: '2-digit' })}</span></div>
+      <div><span class="small muted">${tx('Zykluslänge', 'Cycle length')}</span><b>Ø ${M.len} ${tx('Tage', 'days')}</b><span class="small muted">${M.ints.length ? tx(`aus ${M.ints.length} Zyklen`, `from ${M.ints.length} cycles`) : tx('Startwert', 'default')}</span></div></div>`; }
+  const W = cyPowerWindow();
+  if (W) { const free = []; for (let k = W.from; k <= W.to; k = shiftKey(k, 1)) if (k >= t && !S.plan[k] && !mainGroup(k)) free.push(k);
+    h += `<div class="cy-power"><div>⚡ <b>${W.now ? tx('Deine Power-Tage laufen', 'Your power days are on') : tx('Deine nächsten Power-Tage', 'Your next power days')}</b></div><div class="small t2">${fmtKey(W.from, { weekday: 'short', day: '2-digit', month: '2-digit' })} – ${fmtKey(W.to, { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${tx('ideal für schwere Sätze und neue Bestwerte', 'ideal for heavy sets and new bests')}</div>
+      ${free.length ? `<button class="btn sm primary" data-act="plan-new" data-k="${free[0]}" style="margin-top:8px">📅 ${tx('Training am', 'Plan workout on')} ${fmtKey(free[0], { weekday: 'short', day: '2-digit', month: '2-digit' })} ${tx('planen', '')}</button>` : ''}</div>`; }
+  // Persönliches Muster
+  const ph = cyPattern(), tot = Object.values(ph).reduce((a, x) => a + x.n, 0), totPR = Object.values(ph).reduce((a, x) => a + x.pr, 0);
+  if (tot) {
+    const rows = ['mens', 'foll', 'ovu', 'lut', 'late'].map(p => { const x = ph[p], P = cyPh(p), e = x.e.length ? x.e.reduce((a, b) => a + b, 0) / x.e.length : 0;
+      return `<tr><td><i class="cy-sw" style="background:${P.col}"></i>${esc(P.name.replace(/ \(.*\)/, ''))}</td><td class="r">${x.n}</td><td class="r">${x.pr}</td><td class="r">${e ? (e >= 2.5 ? '⚡' : e >= 1.75 ? '🙂' : '😴') : '–'}</td></tr>`; }).join('');
+    const top = Object.entries(ph).filter(([, x]) => x.n >= 2).sort((a, b) => b[1].pr / b[1].n - a[1].pr / a[1].n)[0];
+    h += `<div class="lab" style="margin-top:14px">${tx('Dein Muster', 'Your pattern')}</div><table class="data cy-tab"><thead><tr><th>${tx('Phase', 'Phase')}</th><th class="r">${tx('Trainings', 'Workouts')}</th><th class="r">${tx('Bestwerte', 'PRs')}</th><th class="r">${tx('Energie', 'Energy')}</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="small t2" style="margin-top:6px;line-height:1.45">${totPR >= 3 && top && top[1].pr ? tx(`Bei dir fallen die meisten Bestwerte pro Training in die Phase „${cyPh(top[0]).name}“. Plane dort deine schwersten Einheiten.`, `You set the most PRs per workout in the “${cyPh(top[0]).name}” phase. Plan your heaviest sessions there.`) : tx('Je mehr Trainings und Zyklen du einträgst, desto genauer zeigt dir die App, in welcher Phase du am stärksten bist.', 'The more workouts and cycles you log, the better the app can show you in which phase you are strongest.')}</div>`;
+  }
+  h += `<div class="small muted" style="margin-top:12px;line-height:1.45">🔒 ${tx('Deine Zyklusdaten bleiben nur auf diesem Handy und werden nie mit Freunden geteilt. Die Prognose ist eine Schätzung aus deinen Einträgen und eignet sich nicht zur Verhütung oder Familienplanung. Die Forschung zum Training im Zyklus ist nicht eindeutig – jede Frau erlebt ihn anders. Hör auf deinen Körper.', 'Your cycle data stays on this phone only and is never shared with friends. The forecast is an estimate based on your entries and is not suitable for contraception or family planning. Research on training across the cycle is mixed – every woman experiences it differently. Listen to your body.')}</div></div>`;
+  return h;
+}
+function cyLegendHTML() {
+  const g = [0.06, .2, .38, .62, .9].map(a => cyHexA(CY.col, a)).join(',');
+  return `<div class="cy-legend"><span class="cy-grad" style="background:linear-gradient(90deg,${g})"></span><span class="small t2">${tx('leicht', 'light')} → ${tx('stark', 'strong')}</span>
+    <span class="small t2"><i class="cy-fcbox"></i>${tx('Prognose', 'Forecast')}</span><span class="small t2"><b style="color:${CY_PH.ovu.col}">✦</b> ${tx('Eisprung (geschätzt)', 'Ovulation (est.)')}</span></div>`;
+}
+const cyLv = () => [tx('Keine', 'None'), tx('Leicht', 'Light'), tx('Mittel', 'Medium'), tx('Stark', 'Heavy')];
+async function cyEditDay(k) {
+  const I = cyInfo(k), d = Object.assign({ p: 0, s: 0, e: 0, sy: [] }, CY.days[k] || {}), fut = k > todayKey();
+  const head = I ? (() => { const P = cyPh(I.ph); return `<div class="cy-head"><span class="cy-dot" style="background:${P.col}">${I.cd}</span><div class="grow"><b>${esc(P.name)}${I.fc || fut ? ' · ' + tx('Prognose', 'forecast') : ''}</b><div class="small t2" style="line-height:1.4">${esc(P.tip)}</div></div></div>`; })() : '';
+  if (fut) {
+    const free = !S.plan[k];
+    const go = await modal({ title: fmtKey(k, { weekday: 'long', day: '2-digit', month: 'long' }), body: head || tx('Für diesen Tag gibt es noch keine Prognose.', 'No forecast for this day yet.'), ok: free ? tx('Training planen', 'Plan workout') : '', cancel: tx('Schließen', 'Close') });
+    if (go && await editPlan(k)) render();
+    return;
+  }
+  const seg = (f, labels, from = 0) => `<div class="seg cy-seg" data-f="${f}">${labels.map((l, i) => `<button type="button" data-v="${i + from}" class="${(d[f] || 0) === i + from ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const body = `${head}<label class="lab">${tx('Periode', 'Period')}</label>${seg('p', cyLv())}
+    <label class="lab">${tx('Beschwerden', 'Symptoms')}</label>${seg('s', cyLv())}
+    <div class="chipwrap" id="cy-sy" style="margin-top:8px">${CY_SYM().map(([v, l]) => `<button type="button" class="chipsel ${d.sy.includes(v) ? 'on' : ''}" data-sy="${v}">${l}</button>`).join('')}</div>
+    <label class="lab">${tx('Energie', 'Energy')}</label>${seg('e', [tx('–', '–'), '😴 ' + tx('Niedrig', 'Low'), '🙂 ' + tx('Normal', 'Normal'), '⚡ ' + tx('Hoch', 'High')])}`;
+  let res = null;
+  const ok = await modal({ title: fmtKey(k, { weekday: 'long', day: '2-digit', month: 'long' }), body, ok: tx('Speichern', 'Save'), cancel: tx('Abbrechen', 'Cancel'),
+    onOpen: bg => {
+      bg.querySelector('.modal').classList.add('cy-modal');
+      bg.addEventListener('click', e => {
+        const b = e.target.closest('.cy-seg button'); if (b) { const f = b.parentElement.dataset.f; d[f] = +b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return; }
+        const c = e.target.closest('[data-sy]'); if (c) { const v = c.dataset.sy; d.sy = d.sy.includes(v) ? d.sy.filter(x => x !== v) : [...d.sy, v]; c.classList.toggle('on'); if (d.sy.length && !d.s) { d.s = 1; bg.querySelector('[data-f="s"] [data-v="1"]').click(); } return; }
+        if (e.target.closest('[data-r="1"]')) res = d;
+      }, true);
+    } });
+  if (!ok || !res) return;
+  if (!res.p && !res.s && !res.e && !res.sy.length) delete CY.days[k];
+  else CY.days[k] = { p: res.p || 0, s: res.s || 0, ...(res.e ? { e: res.e } : {}), ...(res.sy.length ? { sy: res.sy } : {}) };
+  saveCy(); render(); checkBadges();
+}
+async function cySetup() {
+  const en = LANG === 'en', t = todayKey();
+  let col = CY.col, out = null;
+  const body = `<div class="small t2" style="line-height:1.45">${tx('Trag ein, wann deine letzte Periode begonnen hat. Die App berechnet daraus deine Zyklusphasen und schlägt dir vor, wann du am besten schwer trainierst. Mit jedem eingetragenen Zyklus wird die Prognose genauer.', 'Enter when your last period started. The app works out your cycle phases and suggests when it is best to train heavy. Every cycle you log makes the forecast more accurate.')}</div>
+    <label class="lab">${tx('Erster Tag der letzten Periode', 'First day of your last period')}</label><input class="f" type="date" id="cy-start" max="${t}" value="${shiftKey(t, -7)}">
+    <div class="row" style="gap:10px"><div class="grow"><label class="lab">${tx('Zykluslänge (Tage)', 'Cycle length (days)')}</label><input class="f" type="number" inputmode="numeric" id="cy-len" min="21" max="40" value="${CY.len || 28}"></div>
+    <div class="grow"><label class="lab">${tx('Periodendauer (Tage)', 'Period length (days)')}</label><input class="f" type="number" inputmode="numeric" id="cy-plen" min="2" max="10" value="${CY.plen || 5}"></div></div>
+    <label class="lab">${tx('Farbe im Kalender', 'Colour in the calendar')}</label><div class="swatches" id="cy-cols">${CY_COLORS.map(([c, d, e]) => `<button type="button" class="swatch ${col === c ? 'on' : ''}" data-c="${c}" style="background:${c}" aria-label="${en ? e : d}">${col === c ? '✓' : ''}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:10px">🔒 ${tx('Bleibt nur auf diesem Handy.', 'Stays on this phone only.')}</div>`;
+  const ok = await modal({ title: '🌸 ' + tx('Zykluskalender einrichten', 'Set up cycle calendar'), body, ok: tx('Starten', 'Start'), cancel: tx('Abbrechen', 'Cancel'),
+    onOpen: bg => bg.addEventListener('click', e => {
+      const s = e.target.closest('#cy-cols [data-c]'); if (s) { col = s.dataset.c; bg.querySelectorAll('#cy-cols .swatch').forEach(x => { x.classList.toggle('on', x === s); x.textContent = x === s ? '✓' : ''; }); return; }
+      if (e.target.closest('[data-r="1"]')) out = { start: bg.querySelector('#cy-start').value, len: +bg.querySelector('#cy-len').value, plen: +bg.querySelector('#cy-plen').value };
+    }, true) });
+  if (!ok || !out) return;
+  CY.on = true; CY.col = col;
+  CY.len = Math.max(21, Math.min(40, Math.round(out.len) || 28)); CY.plen = Math.max(2, Math.min(10, Math.round(out.plen) || 5));
+  if (/^\d{4}-\d\d-\d\d$/.test(out.start) && out.start <= t) for (let i = 0; i < CY.plen; i++) { const k = shiftKey(out.start, i); if (k > t) break; if (!CY.days[k]) CY.days[k] = { p: i < 2 ? 2 : 1, s: 0 }; }
+  saveCy(); S.calMode = 'cycle'; lsSet('tt_calmode', 'cycle');
+  const d = keyDate(t); S.tab = 'today'; S.settings = false; S.cal = { y: d.getFullYear(), m: d.getMonth() };
+  render(); window.scrollTo(0, 0); checkBadges();
+  toast(tx('Zykluskalender ist aktiv', 'Cycle calendar is on'));
+}
+function cySettingsHTML() {
+  if (!CY.on) return `<h2>🌸 ${tx('Zykluskalender', 'Cycle calendar')}</h2><div class="small muted" style="margin:-4px 0 8px">${tx('Trag deine Periode und Beschwerden im Trainingskalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir vor, wann die beste Zeit für schwere Trainings ist. Bleibt nur auf diesem Handy.', 'Log your period and symptoms in the training calendar. The app shows your cycle phases and suggests the best time for heavy training. Stays on this phone only.')}</div>
+    <button class="btn block" data-act="cy-setup">🌸 ${tx('Zykluskalender einrichten', 'Set up cycle calendar')}</button>`;
+  return `<h2>🌸 ${tx('Zykluskalender', 'Cycle calendar')}</h2>
+    <label class="lab">${tx('Farbe', 'Colour')}</label><div class="swatches">${CY_COLORS.map(([c, d, e]) => `<button class="swatch ${CY.col === c ? 'on' : ''}" data-act="cy-col" data-c="${c}" style="background:${c}" aria-label="${LANG === 'en' ? e : d}">${CY.col === c ? '✓' : ''}</button>`).join('')}</div>
+    <div class="row" style="gap:10px"><div class="grow"><label class="lab">${tx('Zykluslänge (Startwert)', 'Cycle length (default)')}</label><input class="f" data-cyset="len" inputmode="numeric" value="${CY.len}"></div>
+    <div class="grow"><label class="lab">${tx('Periodendauer (Startwert)', 'Period length (default)')}</label><input class="f" data-cyset="plen" inputmode="numeric" value="${CY.plen}"></div></div>
+    <div class="small muted" style="margin-top:6px">${tx('Sobald du zwei Perioden eingetragen hast, rechnet die App mit deinen echten Werten.', 'Once you have logged two periods, the app uses your real numbers.')}</div>
+    <div class="row" style="gap:10px;margin-top:10px"><button class="btn grow" data-act="cy-off">${tx('Ausschalten', 'Turn off')}</button><button class="btn danger grow" data-act="cy-wipe">${tx('Zyklusdaten löschen', 'Delete cycle data')}</button></div>`;
+}
+document.addEventListener('change', e => {
+  const i = e.target.closest('[data-cyset]'); if (!i) return;
+  const f = i.dataset.cyset, v = Math.round(parseFloat(String(i.value).replace(',', '.')));
+  const [lo, hi] = f === 'len' ? [21, 40] : [2, 10];
+  if (v >= lo && v <= hi) { CY[f] = v; saveCy(); toast(tx('Gespeichert', 'Saved')); } else { i.value = CY[f]; toast(tx(`Bitte ${lo}–${hi} Tage`, `Please ${lo}–${hi} days`)); }
+});
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act^="cy-"],[data-act="cal-mode"]'); if (!el) return;
+  e.stopPropagation();
+  const a = el.dataset.act;
+  if (a === 'cal-mode') { S.calMode = el.dataset.v; lsSet('tt_calmode', S.calMode); render(); }
+  else if (a === 'cy-day') cyEditDay(el.dataset.k);
+  else if (a === 'cy-setup') cySetup();
+  else if (a === 'cy-open') { if (!CY.on) return cySetup(); const d = keyDate(todayKey()); S.calMode = 'cycle'; lsSet('tt_calmode', 'cycle'); S.cal = { y: d.getFullYear(), m: d.getMonth() }; render(); window.scrollTo(0, 0); }
+  else if (a === 'cy-col') { CY.col = el.dataset.c; saveCy(); render(); }
+  else if (a === 'cy-promo-x') { lsSet('tt_cy_promo_x', 1); render(); }
+  else if (a === 'cy-off') { CY.on = false; saveCy(); S.calMode = 'train'; lsSet('tt_calmode', 'train'); render(); toast(tx('Zykluskalender ausgeschaltet – deine Einträge bleiben gespeichert', 'Cycle calendar off – your entries are kept')); }
+  else if (a === 'cy-wipe') { if (await modal({ title: tx('Zyklusdaten löschen?', 'Delete cycle data?'), body: tx('Alle Einträge zu Periode, Beschwerden und Energie werden von diesem Handy gelöscht.', 'All period, symptom and energy entries will be deleted from this phone.'), ok: tx('Löschen', 'Delete'), danger: true })) { CY.days = {}; CY.on = false; saveCy(); S.calMode = 'train'; lsSet('tt_calmode', 'train'); render(); toast(tx('Zyklusdaten gelöscht', 'Cycle data deleted')); } }
+}, true);
+
 /* ---- Progress ---- */
 const METRICS = { max: ['Max. Gewicht', 'kg'], orm: ['1RM (geschätzt)', 'kg'], reps: ['Max. Wdh.', 'Wdh.'], vol: ['Volumen', 'kg'] };
 function seriesFor(exId, metric) {
@@ -3114,19 +3368,35 @@ function badgeSVG(b, big) {
 function computeBadges() {
   const en = LANG === 'en', bw = +PREF.bw || 0, out = [];
   const keys = Object.keys(S.days).filter(k => (S.days[k].entries || []).some(e => validSets(e.sets).length)).sort();
+  const keySet = new Set(keys);
   const firstW = {}, bestW = {}, firstT = {}, bestT = {}, lift = { b: 0, s: 0, d: 0 };
   let total = 0, cardio = 0, prDays = 0, prStreak = 0, firstPR = null, streakPR = null, maxDayVol = 0, dayVolAt = {};
+  // weitere Zähler: Sätze, Wiederholungen, Serien, Gewohnheiten
+  let nSets = 0, nReps = 0, wStreak = 0, maxMonth = 0, maxWeek = 0, comeback = 0, early = 0, late = 0, weekend = 0, planDone = 0, fin = 0, longS = 0, mStreak = 0;
+  const exSeen = new Set(), perMonth = {}, wkGroups = {}, hist = {}, kept = new Set(), cyc = { mens: 0, power: 0, full: false }, cycPh = {};
   const won = {}; const hit = (id, k) => { if (!won[id]) won[id] = k; };
   const weekOf = k => { const d = new Date(k + 'T12:00:00'); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d.toISOString().slice(0, 10); };
   const perWeek = {};
+  const prevMonth = mo => { let [y, m] = mo.split('-').map(Number); m--; if (!m) { m = 12; y--; } return y + '-' + pad(m); };
+  const MAIN6 = ['Brust', 'Rücken', 'Beine', 'Schultern', 'Arme', 'Bauch'];
   keys.forEach((k, i) => {
     const day = S.days[k]; let vol = 0, pr = false;
-    perWeek[weekOf(k)] = (perWeek[weekOf(k)] || 0) + 1;
+    const wk = weekOf(k), mo = k.slice(0, 7);
+    perWeek[wk] = (perWeek[wk] || 0) + 1; maxWeek = Math.max(maxWeek, perWeek[wk]);
+    perMonth[mo] = (perMonth[mo] || 0) + 1; maxMonth = Math.max(maxMonth, perMonth[mo]);
+    if (i > 0 && cyDD(keys[i - 1], k) >= 14) comeback++;
+    if (day.start) { const h = new Date(day.start).getHours(); if (h < 8) early++; if (h >= 20) late++; }
+    if (day.start && day.end && day.end - day.start >= 3600e3 && day.end - day.start < 6 * 3600e3) longS++;
+    if (day.finished) fin++;
+    if (S.plan && S.plan[k]) planDone++;
+    if (keyDate(k).getDay() === 0 && keySet.has(shiftKey(k, -1))) weekend++;
     (day.entries || []).forEach(e => {
       const sets = validSets(e.sets), x = exById(e.exId) || {}, isC = x.kind === 'cardio' || (typeof isCardio === 'function' && isCardio(e.exId));
-      if (isC) { cardio += sets.reduce((a, s) => a + (s.m || 0), 0); return; }
+      if (sets.length) { exSeen.add(e.exId); let c = fixCat(x.cat || ''); if (c === 'Po') c = 'Beine'; (wkGroups[wk] = wkGroups[wk] || new Set()).add(c); }
+      if (isC) { cardio += sets.reduce((a, s) => a + (s.m || 0), 0); nSets += sets.length; return; }
       if (isTime(e.exId)) {
         const hs = sets.filter(s => !s.wu && (s.r || 0) >= 1); if (!hs.length) return;
+        nSets += hs.length;
         const top = Math.max(...hs.map(s => s.r)), id = e.exId;
         if (firstT[id] == null) firstT[id] = top; else if (top > (bestT[id] || 0)) pr = true;
         bestT[id] = Math.max(bestT[id] || 0, top);
@@ -3136,6 +3406,7 @@ function computeBadges() {
         return;
       }
       const work = sets.filter(s => !s.wu && effW(e.exId, s.w) > 0 && (s.r || 0) >= 1);
+      sets.filter(s => !s.wu && (s.r || 0) >= 1).forEach(s => { nSets++; nReps += s.r; });
       work.forEach(s => vol += effW(e.exId, s.w) * s.r);
       if (!work.length) return;
       const top = Math.max(...work.map(s => effW(e.exId, s.w)));
@@ -3144,6 +3415,9 @@ function computeBadges() {
       bestW[e.exId] = Math.max(bestW[e.exId] || 0, top);
       const g = firstW[e.exId].w > 0 ? bestW[e.exId] / firstW[e.exId].w : 1;
       [[1.1, 'b'], [1.25, 's'], [1.5, 'g'], [2, 'd']].forEach(([f, t]) => { if (g >= f - 1e-9) hit('ex:' + e.exId + ':' + t, k); });
+      // Niveau gehalten: mind. 4 Trainings über mind. 4 Wochen, die letzten 3 mit mind. 95 % des Bestwerts
+      const H = hist[e.exId] = hist[e.exId] || []; H.push(top);
+      if (!kept.has(e.exId) && H.length >= 4 && cyDD(firstW[e.exId].k, k) >= 28 && H.slice(-3).every(v => v >= bestW[e.exId] * .95 - 1e-9)) kept.add(e.exId);
       if (BENCH_IDS.includes(e.exId)) lift.b = Math.max(lift.b, top);
       if (SQUAT_IDS.includes(e.exId)) lift.s = Math.max(lift.s, top);
       if (DL_IDS.includes(e.exId)) lift.d = Math.max(lift.d, top);
@@ -3152,13 +3426,36 @@ function computeBadges() {
     hit('first', k);
     if (pr) { hit('firstpr', k); prStreak++; } else prStreak = 0;
     if (prStreak >= 3) hit('prstreak', k);
-    if (perWeek[weekOf(k)] >= 3) hit('week3', k);
-    [10, 20, 30, 40, 50, 75, 100, 150, 200, 365, 500].forEach(c => { if (n >= c) hit('n' + c, k); });
+    if (perWeek[wk] >= 3) hit('week3', k);
+    if (perWeek[wk] >= 4) hit('week4', k);
+    if (perWeek[wk] >= 5) hit('week5', k);
+    [3, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 365, 500].forEach(c => { if (n >= c) hit('n' + c, k); });
+    if (vol >= 5000) hit('vol5', k);
     if (vol >= 10000) hit('vol10', k);
-    [[100000, 'tot100'], [1000000, 'tot1000']].forEach(([v, id]) => { if (total >= v) hit(id, k); });
-    [[600, 'c10'], [3000, 'c50']].forEach(([v, id]) => { if (cardio >= v) hit(id, k); });
-    [60, 80, 100, 120, 140].forEach(w => { if (lift.b >= w) hit('b' + w, k); });
+    [[1000, 'tot1'], [10000, 'tot10'], [50000, 'tot50'], [100000, 'tot100'], [500000, 'tot500'], [1000000, 'tot1000']].forEach(([v, id]) => { if (total >= v) hit(id, k); });
+    [[60, 'c1'], [180, 'c3'], [600, 'c10'], [1500, 'c25'], [3000, 'c50'], [6000, 'c100']].forEach(([v, id]) => { if (cardio >= v) hit(id, k); });
+    if (cardio > 0) hit('cardio1', k);
+    [50, 250, 1000, 2500].forEach(v => { if (nSets >= v) hit('set' + v, k); });
+    [1000, 5000, 25000].forEach(v => { if (nReps >= v) hit('rep' + v, k); });
+    [5, 10, 20, 40].forEach(v => { if (exSeen.size >= v) hit('vx' + v, k); });
+    if (wkGroups[wk] && MAIN6.every(g => wkGroups[wk].has(g))) hit('allround', k);
+    // Wochen am Stück mit mindestens einem Training
+    { let s = 0; const d = new Date(wk + 'T12:00:00'); while (perWeek[d.toISOString().slice(0, 10)]) { s++; d.setDate(d.getDate() - 7); } wStreak = s; }
+    [2, 4, 8, 12, 26, 52].forEach(w => { if (wStreak >= w) hit('ws' + w, k); });
+    [4, 8, 12, 16].forEach(c => { if (perMonth[mo] >= c) hit('mo' + c, k); });
+    // Monate am Stück mit mindestens 6 Trainings
+    { let s = 0, m = mo; while ((perMonth[m] || 0) >= 6) { s++; m = prevMonth(m); } mStreak = Math.max(mStreak, s); }
+    if (mStreak >= 3) hit('q3', k); if (mStreak >= 6) hit('q6', k);
+    [1, 3, 5, 10].forEach(c => { if (kept.size >= c) hit('kept' + c, k); });
+    if (comeback) hit('comeback', k);
+    if (early) hit('early1', k); if (early >= 10) hit('early10', k);
+    if (late) hit('late1', k); if (late >= 10) hit('late10', k);
+    if (weekend) hit('weekend', k); if (weekend >= 4) hit('weekend4', k);
+    if (fin) hit('fin1', k); if (fin >= 10) hit('fin10', k); if (fin >= 50) hit('fin50', k);
+    if (planDone) hit('plan1', k); if (planDone >= 5) hit('plan5', k); if (planDone >= 20) hit('plan20', k);
+    if (longS) hit('long1', k);
     [100, 140, 180].forEach(w => { if (lift.s >= w) hit('s' + w, k); });
+    [60, 80, 100, 120, 140].forEach(w => { if (lift.b >= w) hit('b' + w, k); });
     [100, 140, 180, 220].forEach(w => { if (lift.d >= w) hit('d' + w, k); });
     if (lift.b + lift.s + lift.d >= 500) hit('t500', k);
     if (bw) {
@@ -3167,20 +3464,46 @@ function computeBadges() {
       [[2, 'bw_d2'], [2.5, 'bw_d25']].forEach(([f, id]) => { if (lift.d >= bw * f) hit(id, k); });
     }
     // 4 Wochen am Stück mit mind. 2 Trainings
-    const wk = weekOf(k); let ok = 0; for (let j = 0; j < 4; j++) { const d = new Date(wk + 'T12:00:00'); d.setDate(d.getDate() - 7 * j); if ((perWeek[d.toISOString().slice(0, 10)] || 0) >= 2) ok++; }
+    let ok = 0; for (let j = 0; j < 4; j++) { const d = new Date(wk + 'T12:00:00'); d.setDate(d.getDate() - 7 * j); if ((perWeek[d.toISOString().slice(0, 10)] || 0) >= 2) ok++; }
     if (ok === 4) hit('streak4', k);
+    // Zyklus (nur wenn der Zykluskalender aktiv ist)
+    if (CY.on) { const I = cyInfo(k); if (I && !I.fc) {
+      const cd = CY.days[k];
+      if (cd && cd.p > 0) { cyc.mens++; hit('cy_mens1', k); if (cyc.mens >= 5) hit('cy_mens5', k); }
+      if (pr && (I.ph === 'foll' || I.ph === 'ovu')) hit('cy_power', k);
+      const ph = cycPh[I.start] = cycPh[I.start] || new Set(); ph.add(I.ph === 'late' ? 'lut' : I.ph === 'ovu' ? 'foll' : I.ph);
+      if (ph.has('mens') && ph.has('foll') && ph.has('lut')) hit('cy_full', k);
+    } }
   });
   const n = keys.length, T = (de, e) => en ? e : de;
   const add = (cat, id, tier, name, desc, prog, look) => out.push(Object.assign({ cat, id, tier, name, desc, at: won[id] || null, prog: won[id] ? 1 : Math.max(0, Math.min(1, prog || 0)) }, look));
   // Start
   add('start', 'first', 'bronze', T('Erster Schritt', 'First step'), T('Dein erstes Training eingetragen.', 'Logged your first workout.'), 0, { emoji: '🏁' });
+  add('start', 'fin1', 'bronze', T('Geschafft!', 'Done!'), T('Ein Training mit „Training beenden“ abgeschlossen.', 'Finished a workout with “Finish workout”.'), fin, { emoji: '✅' });
   add('start', 'firstpr', 'bronze', T('Erste Steigerung', 'First PR'), T('Zum ersten Mal mehr Gewicht als je zuvor bei einer Übung.', 'Lifted more than ever before on an exercise.'), 0, { emoji: '📈' });
-  add('start', 'week3', 'silver', T('Dranbleiber', 'Committed'), T('3 Trainings in einer Woche.', '3 workouts in one week.'), Math.max(0, ...Object.values(perWeek), 0) / 3, { emoji: '🔥' });
+  add('start', 'cardio1', 'bronze', T('Erstes Cardio', 'First cardio'), T('Zum ersten Mal Cardio eingetragen.', 'Logged cardio for the first time.'), 0, { emoji: '🏃' });
+  add('start', 'plan1', 'bronze', T('Plan erfüllt', 'Plan kept'), T('An einem geplanten Tag trainiert.', 'Trained on a planned day.'), planDone, { emoji: '📅' });
+  add('start', 'week3', 'silver', T('Dranbleiber', 'Committed'), T('3 Trainings in einer Woche.', '3 workouts in one week.'), maxWeek / 3, { emoji: '🔥' });
   add('start', 'prstreak', 'gold', T('Rekord-Serie', 'PR streak'), T('3 Trainings hintereinander mit neuem Rekord.', '3 workouts in a row with a new PR.'), prStreak / 3, { emoji: '⚡' });
   add('start', 'streak4', 'gold', T('Eiserne Routine', 'Iron routine'), T('4 Wochen am Stück mindestens 2 Trainings pro Woche.', '4 weeks in a row with at least 2 workouts each.'), 0, { emoji: '🗓️' });
   // Anzahl
-  [[10, 'bronze'], [20, 'bronze'], [30, 'bronze'], [40, 'bronze'], [50, 'silver'], [75, 'silver'], [100, 'gold'], [150, 'gold'], [200, 'diamond'], [365, 'diamond'], [500, 'elite']].forEach(([c, t]) =>
+  [[3, 'bronze'], [5, 'bronze'], [10, 'bronze'], [20, 'bronze'], [30, 'bronze'], [40, 'bronze'], [50, 'silver'], [75, 'silver'], [100, 'gold'], [150, 'gold'], [200, 'diamond'], [365, 'diamond'], [500, 'elite']].forEach(([c, t]) =>
     add('count', 'n' + c, t, T(c + ' Trainings', c + ' workouts'), T(`${c} Trainingstage eingetragen.`, `${c} training days logged.`), n / c, { big: c, unit: T('TRAININGS', 'WORKOUTS'), left: T(`noch ${c - n} Trainings`, `${c - n} to go`) }));
+  // Dranbleiben & Halten – auch ohne Steigerung erreichbar
+  [[2, 'bronze'], [4, 'bronze'], [8, 'silver'], [12, 'gold'], [26, 'diamond'], [52, 'elite']].forEach(([w, t]) =>
+    add('keep', 'ws' + w, t, T(`${w} Wochen am Stück`, `${w} weeks in a row`), T(`${w} Wochen hintereinander mindestens ein Training pro Woche.`, `At least one workout a week for ${w} weeks in a row.`), wStreak / w, { big: w, unit: T('WOCHEN', 'WEEKS'), left: T(`aktuell ${wStreak} Wochen`, `currently ${wStreak} weeks`) }));
+  [[4, 'bronze'], [8, 'silver'], [12, 'gold'], [16, 'diamond']].forEach(([c, t]) =>
+    add('keep', 'mo' + c, t, T(`${c} im Monat`, `${c} in a month`), T(`${c} Trainings in einem Kalendermonat.`, `${c} workouts in one calendar month.`), maxMonth / c, { big: c, unit: T('IM MONAT', 'A MONTH'), left: T(`Rekord: ${maxMonth} im Monat`, `Best: ${maxMonth} a month`) }));
+  add('keep', 'week4', 'silver', T('4 pro Woche', '4 a week'), T('4 Trainings in einer Woche.', '4 workouts in one week.'), maxWeek / 4, { big: 4, unit: T('PRO WOCHE', 'A WEEK') });
+  add('keep', 'week5', 'gold', T('5 pro Woche', '5 a week'), T('5 Trainings in einer Woche.', '5 workouts in one week.'), maxWeek / 5, { big: 5, unit: T('PRO WOCHE', 'A WEEK') });
+  add('keep', 'q3', 'gold', T('Quartal durchgezogen', 'Solid quarter'), T('3 Monate hintereinander jeweils mindestens 6 Trainings.', 'At least 6 workouts a month for 3 months in a row.'), mStreak / 3, { big: 3, unit: T('MONATE', 'MONTHS') });
+  add('keep', 'q6', 'diamond', T('Halbes Jahr stark', 'Strong half-year'), T('6 Monate hintereinander jeweils mindestens 6 Trainings.', 'At least 6 workouts a month for 6 months in a row.'), mStreak / 6, { big: 6, unit: T('MONATE', 'MONTHS') });
+  [[1, 'bronze'], [3, 'silver'], [5, 'gold'], [10, 'diamond']].forEach(([c, t]) =>
+    add('keep', 'kept' + c, t, c === 1 ? T('Niveau gehalten', 'Level kept') : T(`Niveau gehalten ×${c}`, `Level kept ×${c}`), T(`Bei ${c === 1 ? 'einer Übung' : c + ' Übungen'} über mindestens 4 Wochen dein Niveau gehalten: die letzten 3 Trainings mit mindestens 95 % deines Bestwerts. Perfekt für das Ziel „Halten“.`, `Kept your level on ${c === 1 ? 'one exercise' : c + ' exercises'} for at least 4 weeks: your last 3 sessions at 95 % or more of your best. Perfect for the “Maintain” goal.`),
+      kept.size / c, { big: c, unit: T(c === 1 ? 'ÜBUNG' : 'ÜBUNGEN', c === 1 ? 'EXERCISE' : 'EXERCISES'), left: T(`${kept.size} von ${c}`, `${kept.size} of ${c}`) }));
+  add('keep', 'comeback', 'bronze', T('Comeback', 'Comeback'), T('Nach mindestens 2 Wochen Pause wieder trainiert.', 'Trained again after a break of at least 2 weeks.'), 0, { emoji: '💪' });
+  add('keep', 'plan5', 'silver', T('Planerfüller', 'Plan keeper'), T('An 5 geplanten Tagen trainiert.', 'Trained on 5 planned days.'), planDone / 5, { big: 5, unit: T('GEPLANT', 'PLANNED') });
+  add('keep', 'plan20', 'gold', T('Planprofi', 'Plan pro'), T('An 20 geplanten Tagen trainiert.', 'Trained on 20 planned days.'), planDone / 20, { big: 20, unit: T('GEPLANT', 'PLANNED') });
   // Kraft-Clubs
   const club = (id, cur, w, t, nm, ex) => add('club', id, t, `${nm} ${w} kg`, T(`${ex} mit ${w} kg (mind. 1 Wiederholung).`, `${ex} with ${w} kg (at least 1 rep).`), cur / w, { big: w, unit: 'KG', sub: nm, left: T(`noch ${fmtKg(w - cur)} kg`, `${fmtKg(w - cur)} kg to go`) });
   [[60, 'bronze'], [80, 'silver'], [100, 'gold'], [120, 'diamond'], [140, 'elite']].forEach(([w, t]) => club('b' + w, lift.b, w, t, T('Bank', 'Bench'), T('Bankdrücken', 'Bench press')));
@@ -3195,15 +3518,43 @@ function computeBadges() {
   bwb('bw_s15', lift.s, 1.5, 'gold', T('Kniebeuge', 'Squat'), T('Kniebeuge', 'Squat')); bwb('bw_s2', lift.s, 2, 'elite', T('Kniebeuge', 'Squat'), T('Kniebeuge', 'Squat'));
   bwb('bw_d2', lift.d, 2, 'gold', T('Kreuzheben', 'Deadlift'), T('Kreuzheben', 'Deadlift')); bwb('bw_d25', lift.d, 2.5, 'elite', T('Kreuzheben', 'Deadlift'), T('Kreuzheben', 'Deadlift'));
   // Fleiß
+  const ton = (id, v, t) => add('work', id, t, T(`${fmtKg(v / 1000)} ${v >= 2000 ? 'Tonnen' : 'Tonne'}`, `${fmtKg(v / 1000)} ${v >= 2000 ? 'tonnes' : 'tonne'}`), T(`Insgesamt ${v.toLocaleString('de')} kg bewegt.`, `${v.toLocaleString('en')} kg moved in total.`), total / v, { big: v >= 1e6 ? '1000' : v / 1000, unit: T('TONNEN', 'TONNES'), left: T(`${fmtKg(total / 1000)} von ${fmtKg(v / 1000)} t`, `${fmtKg(total / 1000)} of ${fmtKg(v / 1000)} t`) });
+  ton('tot1', 1000, 'bronze'); ton('tot10', 10000, 'bronze'); ton('tot50', 50000, 'silver'); ton('tot100', 100000, 'gold'); ton('tot500', 500000, 'diamond'); ton('tot1000', 1000000, 'elite');
+  add('work', 'vol5', 'bronze', T('5 Tonnen an 1 Tag', '5 tonnes in 1 day'), T('5.000 kg bewegt in einem einzigen Training.', '5,000 kg moved in a single workout.'), maxDayVol / 5000, { big: 5, unit: T('T AN 1 TAG', 'T IN 1 DAY'), left: T(`Rekord: ${fmtKg(maxDayVol / 1000)} t`, `Best: ${fmtKg(maxDayVol / 1000)} t`) });
   add('work', 'vol10', 'silver', T('10 Tonnen', '10 tonnes'), T('10.000 kg bewegt in einem einzigen Training.', '10,000 kg moved in a single workout.'), maxDayVol / 10000, { big: 10, unit: T('T AN 1 TAG', 'T IN 1 DAY'), left: T(`Rekord: ${fmtKg(maxDayVol / 1000)} t`, `Best: ${fmtKg(maxDayVol / 1000)} t`) });
-  add('work', 'tot100', 'gold', T('100 Tonnen', '100 tonnes'), T('Insgesamt 100.000 kg bewegt.', '100,000 kg moved in total.'), total / 1e5, { big: 100, unit: T('TONNEN', 'TONNES'), left: T(`${fmtKg(total / 1000)} von 100 t`, `${fmtKg(total / 1000)} of 100 t`) });
-  add('work', 'tot1000', 'diamond', T('1.000 Tonnen', '1,000 tonnes'), T('Insgesamt eine Million Kilo bewegt.', 'One million kilos moved in total.'), total / 1e6, { big: '1000', unit: T('TONNEN', 'TONNES'), left: T(`${fmtKg(total / 1000)} von 1.000 t`, `${fmtKg(total / 1000)} of 1,000 t`) });
-  add('work', 'c10', 'silver', T('10 Stunden Cardio', '10 hours cardio'), T('Insgesamt 10 Stunden Cardio.', '10 hours of cardio in total.'), cardio / 600, { big: 10, unit: T('STD CARDIO', 'H CARDIO'), left: T(`${fmtKg(cardio / 60)} von 10 Std.`, `${fmtKg(cardio / 60)} of 10 h`) });
-  add('work', 'c50', 'gold', T('50 Stunden Cardio', '50 hours cardio'), T('Insgesamt 50 Stunden Cardio.', '50 hours of cardio in total.'), cardio / 3000, { big: 50, unit: T('STD CARDIO', 'H CARDIO'), left: T(`${fmtKg(cardio / 60)} von 50 Std.`, `${fmtKg(cardio / 60)} of 50 h`) });
+  [[50, 'bronze'], [250, 'silver'], [1000, 'gold'], [2500, 'diamond']].forEach(([v, t]) => add('work', 'set' + v, t, T(`${v.toLocaleString('de')} Sätze`, `${v.toLocaleString('en')} sets`), T(`Insgesamt ${v.toLocaleString('de')} Sätze eingetragen.`, `${v.toLocaleString('en')} sets logged in total.`), nSets / v, { big: v, unit: T('SÄTZE', 'SETS'), left: T(`${nSets} von ${v}`, `${nSets} of ${v}`) }));
+  [[1000, 'bronze'], [5000, 'silver'], [25000, 'gold']].forEach(([v, t]) => add('work', 'rep' + v, t, T(`${v.toLocaleString('de')} Wiederholungen`, `${v.toLocaleString('en')} reps`), T(`Insgesamt ${v.toLocaleString('de')} Wiederholungen.`, `${v.toLocaleString('en')} reps in total.`), nReps / v, { big: v >= 1000 ? v / 1000 + 'k' : v, unit: T('WDH.', 'REPS'), left: T(`${nReps.toLocaleString('de')} von ${v.toLocaleString('de')}`, `${nReps.toLocaleString('en')} of ${v.toLocaleString('en')}`) }));
+  [[1, 'c1', 'bronze'], [3, 'c3', 'bronze'], [10, 'c10', 'silver'], [25, 'c25', 'silver'], [50, 'c50', 'gold'], [100, 'c100', 'diamond']].forEach(([h, id, t]) =>
+    add('work', id, t, T(`${h} ${h === 1 ? 'Stunde' : 'Stunden'} Cardio`, `${h} ${h === 1 ? 'hour' : 'hours'} cardio`), T(`Insgesamt ${h} ${h === 1 ? 'Stunde' : 'Stunden'} Cardio.`, `${h} ${h === 1 ? 'hour' : 'hours'} of cardio in total.`), cardio / (h * 60), { big: h, unit: T('STD CARDIO', 'H CARDIO'), left: T(`${fmtKg(cardio / 60)} von ${h} Std.`, `${fmtKg(cardio / 60)} of ${h} h`) }));
+  add('work', 'long1', 'bronze', T('Ausdauernd', 'Stamina'), T('Ein Training von mindestens 60 Minuten.', 'A workout of at least 60 minutes.'), 0, { big: 60, unit: 'MIN' });
+  add('work', 'fin10', 'silver', T('10 abgeschlossen', '10 finished'), T('10 Trainings mit „Training beenden“ abgeschlossen.', '10 workouts finished with “Finish workout”.'), fin / 10, { big: 10, unit: T('BEENDET', 'FINISHED') });
+  add('work', 'fin50', 'gold', T('50 abgeschlossen', '50 finished'), T('50 Trainings mit „Training beenden“ abgeschlossen.', '50 workouts finished with “Finish workout”.'), fin / 50, { big: 50, unit: T('BEENDET', 'FINISHED') });
+  // Vielfalt & Gewohnheiten
+  [[5, 'bronze'], [10, 'silver'], [20, 'gold'], [40, 'diamond']].forEach(([v, t]) => add('var', 'vx' + v, t, T(`${v} Übungen`, `${v} exercises`), T(`${v} verschiedene Übungen ausprobiert.`, `Tried ${v} different exercises.`), exSeen.size / v, { big: v, unit: T('ÜBUNGEN', 'EXERCISES'), left: T(`${exSeen.size} von ${v}`, `${exSeen.size} of ${v}`) }));
+  add('var', 'allround', 'gold', T('Allrounder', 'All-rounder'), T('In einer Woche Brust, Rücken, Beine, Schultern, Arme und Bauch trainiert.', 'Trained chest, back, legs, shoulders, arms and core in one week.'), 0, { emoji: '🧩' });
+  add('var', 'early1', 'bronze', T('Frühaufsteher', 'Early bird'), T('Ein Training vor 8 Uhr begonnen.', 'Started a workout before 8 am.'), 0, { emoji: '🌅' });
+  add('var', 'early10', 'gold', T('Morgenmensch', 'Morning person'), T('10 Trainings vor 8 Uhr begonnen.', 'Started 10 workouts before 8 am.'), early / 10, { emoji: '☀️' });
+  add('var', 'late1', 'bronze', T('Nachteule', 'Night owl'), T('Ein Training nach 20 Uhr begonnen.', 'Started a workout after 8 pm.'), 0, { emoji: '🌙' });
+  add('var', 'late10', 'gold', T('Spätschicht', 'Late shift'), T('10 Trainings nach 20 Uhr begonnen.', 'Started 10 workouts after 8 pm.'), late / 10, { emoji: '🦉' });
+  add('var', 'weekend', 'bronze', T('Wochenend-Krieger', 'Weekend warrior'), T('Samstag und Sonntag am selben Wochenende trainiert.', 'Trained on Saturday and Sunday of the same weekend.'), 0, { emoji: '🏖️' });
+  add('var', 'weekend4', 'silver', T('Wochenend-Profi', 'Weekend pro'), T('4 Wochenenden mit Training an Samstag und Sonntag.', '4 weekends with workouts on Saturday and Sunday.'), weekend / 4, { emoji: '🎯' });
   // Halten (Plank, Seitstütz)
   Object.entries(HOLD_STEPS).forEach(([id, steps]) => { const x = exById(id); if (!x) return; const cur = bestT[id] || 0, nm = id === 'plank' ? 'Plank' : T('Seitstütz', 'Side plank');
     steps.forEach(([sec, tier]) => add('hold', 'hold:' + id + ':' + sec, tier, `${nm} ${sec >= 60 && sec % 60 === 0 ? sec / 60 + ' min' : sec + ' s'}`, T(`${nm} ${sec} Sekunden am Stück gehalten.`, `${nm} held for ${sec} seconds.`), cur / sec,
       { big: sec >= 60 && sec % 60 === 0 ? sec / 60 : sec, unit: sec >= 60 && sec % 60 === 0 ? 'MIN' : 'SEK', sub: nm, left: T(`noch ${Math.max(0, sec - cur)} s`, `${Math.max(0, sec - cur)} s to go`) })); });
+  // Zyklus – nur sichtbar, wenn der Zykluskalender aktiv ist; wird nie mit Freunden geteilt
+  if (CY.on) {
+    const M = cyModel(), logged = Object.keys(CY.days).length;
+    const first = M.starts[0] || null, third = M.starts[2] || null, tenth = Object.keys(CY.days).sort()[9] || null;
+    if (first) won.cy_first = first; if (third) won.cy_3 = third; if (tenth) won.cy_log10 = tenth;
+    add('cycle', 'cy_first', 'bronze', T('Zyklus gestartet', 'Cycle started'), T('Die erste Periode im Zykluskalender eingetragen.', 'Logged your first period in the cycle calendar.'), 0, { emoji: '🌸' });
+    add('cycle', 'cy_log10', 'bronze', T('Gut beobachtet', 'Well observed'), T('An 10 Tagen Periode, Beschwerden oder Energie eingetragen.', 'Logged period, symptoms or energy on 10 days.'), logged / 10, { emoji: '📝', left: T(`${logged} von 10 Tagen`, `${logged} of 10 days`) });
+    add('cycle', 'cy_3', 'silver', T('3 Zyklen', '3 cycles'), T('3 Perioden eingetragen – die Prognose wird jetzt richtig genau.', '3 periods logged – the forecast is now really accurate.'), M.starts.length / 3, { big: 3, unit: T('ZYKLEN', 'CYCLES') });
+    add('cycle', 'cy_mens1', 'bronze', T('Trotzdem stark', 'Strong anyway'), T('An einem Periodentag trainiert.', 'Trained on a period day.'), 0, { emoji: '💪' });
+    add('cycle', 'cy_mens5', 'silver', T('Lässt sich nicht bremsen', 'Unstoppable'), T('An 5 Periodentagen trainiert.', 'Trained on 5 period days.'), cyc.mens / 5, { big: 5, unit: T('TAGE', 'DAYS') });
+    add('cycle', 'cy_power', 'gold', T('Power-Phase genutzt', 'Power phase used'), T('Einen neuen Bestwert in deiner Follikel- oder Eisprungphase aufgestellt.', 'Set a new personal best in your follicular or ovulation phase.'), 0, { emoji: '⚡' });
+    add('cycle', 'cy_full', 'gold', T('Ganzer Zyklus', 'Full cycle'), T('In einem Zyklus während der Periode, der Follikelphase und der Lutealphase trainiert.', 'Trained during your period, follicular and luteal phase within one cycle.'), 0, { emoji: '🌙' });
+  }
   Object.keys(firstT).forEach(id => {
     const x = exById(id); if (!x) return; const g = bestT[id] / firstT[id];
     [[1.1, 'b', 'bronze', '+10 %'], [1.25, 's', 'silver', '+25 %'], [1.5, 'g', 'gold', '+50 %'], [2, 'd', 'diamond', '×2']].forEach(([f, t, tier, lbl]) =>
@@ -3221,8 +3572,8 @@ function computeBadges() {
   return out;
 }
 const BADGE_CATS = () => LANG === 'en'
-  ? [['start', 'Getting started'], ['count', 'Workouts'], ['club', 'Strength clubs'], ['bw', 'Body weight'], ['work', 'Hard work'], ['hold', 'Holds'], ['ex', 'Progress per exercise']]
-  : [['start', 'Start'], ['count', 'Anzahl Trainings'], ['club', 'Kraft-Clubs'], ['bw', 'Nach Körpergewicht'], ['work', 'Fleiß'], ['hold', 'Halten'], ['ex', 'Steigerung pro Übung']];
+  ? [['start', 'Getting started'], ['count', 'Workouts'], ['keep', 'Consistency & maintaining'], ['work', 'Hard work'], ['var', 'Variety & habits'], ['cycle', 'Cycle'], ['club', 'Strength clubs'], ['bw', 'Body weight'], ['hold', 'Holds'], ['ex', 'Progress per exercise']]
+  : [['start', 'Start'], ['count', 'Anzahl Trainings'], ['keep', 'Dranbleiben & Halten'], ['work', 'Fleiß'], ['var', 'Vielfalt & Gewohnheiten'], ['cycle', 'Zyklus'], ['club', 'Kraft-Clubs'], ['bw', 'Nach Körpergewicht'], ['hold', 'Halten'], ['ex', 'Steigerung pro Übung']];
 const badgeTile = b => `<button class="bdg ${b.at ? 'won' : 'lock'}" data-act="badge" data-id="${esc(b.id)}">${b.exId ? `<span class="bdg-ex">${icon((exById(b.exId) || {}).icon)}</span>` : ''}${badgeSVG(b)}
   <span class="bdg-n">${esc(b.exId ? b.big : b.name)}</span>${b.at ? '' : `<span class="bdg-bar"><i style="width:${Math.round(b.prog * 100)}%"></i></span>`}</button>`;
 function badgesSection() {
@@ -4475,7 +4826,7 @@ document.addEventListener('click', async ev => {
     }
   }
 });
-function backupText() { return JSON.stringify({ app: 'trainingstagebuch', v: 1, prefs: { name: PREF.name, accent: PREF.accent, theme: PREF.theme, lang: PREF.lang, bw: PREF.bw, goal: PREF.goal, holdStep: PREF.holdStep }, custom: S.custom, hidden: S.hidden, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms, nosug: S.nosug, days: S.days }); }
+function backupText() { return JSON.stringify({ app: 'trainingstagebuch', v: 1, cycle: CY, prefs: { name: PREF.name, accent: PREF.accent, theme: PREF.theme, lang: PREF.lang, bw: PREF.bw, goal: PREF.goal, holdStep: PREF.holdStep }, custom: S.custom, hidden: S.hidden, routines: S.routines, plan: S.plan, lr: S.lr, gyms: S.gyms, nosug: S.nosug, days: S.days }); }
 function lastBackupText() { const t = lsGet('tt_lastBackup'); if (!t) return 'Noch kein Backup gesichert.'; const d = Math.floor((Date.now() - t) / 864e5); return 'Letztes Backup: ' + (d === 0 ? 'heute' : d === 1 ? 'gestern' : 'vor ' + d + ' Tagen'); }
 function importBackup(v) {
   try {
@@ -4496,6 +4847,7 @@ function importBackup(v) {
     if (['auto', 'de', 'en'].includes(pf.lang)) PREF.lang = pf.lang;
     if (+pf.bw >= 30 && +pf.bw <= 300) PREF.bw = +pf.bw;
     if (GOALS[pf.goal]) PREF.goal = pf.goal; if ([3, 5, 10].includes(+pf.holdStep)) PREF.holdStep = +pf.holdStep;
+    if (d.cycle && typeof d.cycle.days === 'object') { Object.entries(d.cycle.days).forEach(([k, v]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && v && typeof v === 'object' && !CY.days[k]) CY.days[k] = { p: Math.max(0, Math.min(3, +v.p || 0)), s: Math.max(0, Math.min(3, +v.s || 0)), ...(v.e ? { e: Math.max(1, Math.min(3, +v.e)) } : {}), ...(Array.isArray(v.sy) ? { sy: v.sy.filter(x => typeof x === 'string').slice(0, 10) } : {}) }; }); if (d.cycle.on) CY.on = true; if (/^#[0-9a-f]{6}$/i.test(d.cycle.col || '')) CY.col = d.cycle.col; if (+d.cycle.len >= 21 && +d.cycle.len <= 40) CY.len = +d.cycle.len; if (+d.cycle.plen >= 2 && +d.cycle.plen <= 10) CY.plen = +d.cycle.plen; saveCy(); }
     try { localStorage.removeItem('tt_badges'); } catch (e) {}
     savePrefs();
     Store.saveSettings(); render(); toast(`${n} Trainingstage importiert`);
@@ -4716,7 +5068,7 @@ const Fr = {
   host: () => location.hostname.replace(/^www\./, '') === FR_HOST,
   stats() {
     const s = Fr.st(), keys = sortedDayKeys(), mo = todayKey().slice(0, 7), l = {};
-    const won = computeBadges().filter(b => b.at).map(b => b.id);
+    const won = computeBadges().filter(b => b.at && b.cat !== 'cycle').map(b => b.id);
     FR_LIFTS.forEach(([k, ids]) => {
       let best = 0;
       keys.forEach(d => (S.days[d].entries || []).forEach(e => { if (!ids.includes(e.exId)) return; validSets(e.sets).forEach(x => { if (x.wu || !(x.r >= 1)) return; const w = effW(e.exId, x.w); if (w > best) best = w; }); }));
