@@ -289,7 +289,8 @@ ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x
  'ganzkoerpertraining-2x-pro-woche': 'pl_fb2', 'trainingsplan-anfaenger-fitnessstudio': 'pl_beg', 'po-training-beste-uebungen': 'women',
  'plateau-ueberwinden': 'pl_hub', 'push-pull-beine-split': 'pl_ppl', 'muskelkater-was-hilft': 'c_wu',
  'rpe-rir-erklaert': 'g_rpe', 'supersaetze': 'g_ss', 'dropsaetze': 'g_drop', 'aufwaermen-krafttraining': 'g_wu',
- 'saetze-pro-muskel-pro-woche': 'g_vol', 'muskelaufbau-ohne-zunehmen': 'g_recomp', 'deload-entlastungswoche': 'g_deload', 'satzpause-wie-lange': 'g_rest'}
+ 'saetze-pro-muskel-pro-woche': 'g_vol', 'muskelaufbau-ohne-zunehmen': 'g_recomp', 'deload-entlastungswoche': 'g_deload', 'satzpause-wie-lange': 'g_rest',
+ 'oberkoerper-unterkoerper-split': 'pl_ul'}
 def aimg(a): return ART_IMG.get(a.get('de', a['slug']))
 def iu(k, w=1400):
     if IMG[k][0].startswith('/'): return f'{IMG[k][0]}-{800 if w <= 800 else 1400}.jpg'  # selbst gehostet, Markenzeichen weichgezeichnet

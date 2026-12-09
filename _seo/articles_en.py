@@ -281,4 +281,86 @@ ARTICLES_EN = [
 <h2>Bottom line</h2>
 <p>Muscle soreness is a normal response to unfamiliar training and goes away on its own. Ease in, train regularly and progress in small steps. Soreness will quickly become rarer, and you will see your progress not in aching legs but in the numbers in your workout log.</p>
 '''},
+{
+'slug': 'upper-lower-split', 'de': 'oberkoerper-unterkoerper-split',
+'title': 'Upper Lower Split: 4-Day Workout Plan',
+'desc': 'The upper/lower split explained: who it suits, how to schedule your week and a ready-to-use 4-day workout plan with exercises, sets and reps.',
+'cat': 'Workout plans', 'min': 7, 'date': '2026-12-09',
+'body': '''
+<p>You have been doing full-body workouts for a few months, your sessions keep getting longer and you would like to train four times a week? Then the upper/lower split is a natural next step. It is simple to plan, fits well into a normal working week and trains every muscle twice a week.</p>
+<h2>What is an upper/lower split?</h2>
+<p>With an upper/lower split you divide your body into two halves: on upper days you train chest, back, shoulders and arms; on lower days you train legs, glutes and core. Each session becomes shorter and more focused than a full-body workout, yet every muscle group still gets regular work.</p>
+<p>Four sessions a week is the usual setup: two upper and two lower. To keep things varied, each day comes in two versions (A and B) with different exercises or emphasis.</p>
+<h2>Who is this split for?</h2>
+<ul>
+<li><b>Early intermediates:</b> if you can perform the main lifts with good form and have made solid progress on a <a href="full-body-workout-twice-a-week.html">full-body plan</a>, the split lets you fit in more volume.</li>
+<li><b>People with four training days:</b> the plan is built around four sessions. If you only have two or three days, stick with full-body training.</li>
+<li><b>Anyone who prefers shorter sessions:</b> instead of cramming every muscle into one long workout, you spread the work across more, shorter sessions.</li>
+</ul>
+<p>For complete beginners, a simple <a href="beginner-gym-workout-plan.html">beginner workout plan</a> is usually the better choice. It teaches you the movements before you add volume.</p>
+<h2>How to schedule your training days</h2>
+<p>The key is not to put two identical days back to back. Two proven options:</p>
+<table>
+<tr><th>Day</th><th>Option 1</th><th>Option 2</th></tr>
+<tr><td>Monday</td><td>Upper A</td><td>Upper A</td></tr>
+<tr><td>Tuesday</td><td>Lower A</td><td>Lower A</td></tr>
+<tr><td>Wednesday</td><td>Rest</td><td>Rest</td></tr>
+<tr><td>Thursday</td><td>Upper B</td><td>Rest</td></tr>
+<tr><td>Friday</td><td>Lower B</td><td>Upper B</td></tr>
+<tr><td>Saturday</td><td>Rest</td><td>Lower B</td></tr>
+<tr><td>Sunday</td><td>Rest</td><td>Rest</td></tr>
+</table>
+<p>If you miss a day, simply shift the order forward instead of skipping a session. What matters is alternating A and B, not the day of the week.</p>
+<h2>The 4-day workout plan</h2>
+<p>The A days start with a heavy compound lift in a lower rep range; the B days use different exercises and slightly higher reps. The guide <a href="how-many-reps.html">How many reps?</a> explains why that makes sense.</p>
+<h3>Upper A</h3>
+<ul>
+<li>[[benchbb]] – 3 sets × 5–8 reps</li>
+<li>[[cablerow]] – 3 × 8–10</li>
+<li>[[ohpdb]] – 3 × 8–10</li>
+<li>[[latpull]] – 3 × 10–12</li>
+<li>[[lateral]] – 2 × 12–15</li>
+<li>[[curl]] and [[triceps]] – 2 × 10–12 each</li>
+</ul>
+<h3>Lower A</h3>
+<ul>
+<li>[[squat]] – 3 × 5–8</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[legpress]] – 2 × 10–12</li>
+<li>[[legcurl]] – 3 × 10–12</li>
+<li>[[calf]] – 3 × 10–15</li>
+<li>[[plank]] – 3 sets</li>
+</ul>
+<h3>Upper B</h3>
+<ul>
+<li>[[inclinedb]] – 3 × 8–12</li>
+<li>[[pullup]] or [[assistpullup]] – 3 × 6–10</li>
+<li>[[dbrow]] – 3 × 10–12 per side</li>
+<li>[[cablefly]] – 2 × 12–15</li>
+<li>[[facepull]] – 2 × 12–15</li>
+<li>[[hammercurl]] and [[ropepush]] – 2 × 10–15 each</li>
+</ul>
+<h3>Lower B</h3>
+<ul>
+<li>[[deadlift]] – 3 × 4–6</li>
+<li>[[bulgarian]] – 3 × 8–10 per leg</li>
+<li>[[hipthrust]] – 3 × 8–12</li>
+<li>[[legext]] – 2 × 12–15</li>
+<li>[[seatedcalf]] – 3 × 12–15</li>
+<li>[[hanglegraise]] – 3 × 8–12</li>
+</ul>
+<p>You can swap individual exercises if a machine is missing or a movement does not suit you, for example [[hacksquat]] instead of squats or [[machinerow]] instead of cable rows. Just make sure each day includes a push and a pull (upper) or a squat and a hip-hinge pattern (lower).</p>
+<h2>Choosing and increasing weights</h2>
+<p>Pick a weight for each exercise that lets you hit the lower end of the rep range with clean form and one or two reps left in the tank. Once you reach the top of the range in all sets, increase the weight slightly next time. That is the principle of <a href="progressive-overload.html">progressive overload</a>.</p>
+<p>For the heavy compound lifts, the <a href="/en/calculators/one-rep-max-calculator.html">one-rep max calculator</a> helps you estimate a suitable working weight from your previous sets.</p>
+<h2>Common upper/lower split mistakes</h2>
+<ul>
+<li><b>Too many exercises:</b> six exercises per day is plenty. Keep adding more and eventually you are just training tired.</li>
+<li><b>Half-hearted lower days:</b> leg days are tough, but they are half the plan. Avoid starting them on an empty tank after a long workday when you can.</li>
+<li><b>Constantly changing exercises:</b> stick with the same exercises for several weeks so you can actually measure progress.</li>
+<li><b>Not writing anything down:</b> with four sessions a week it is easy to lose track of which weight you used last time.</li>
+</ul>
+<h2>Bottom line</h2>
+<p>The upper/lower split is a solid choice for anyone who wants to train four times a week. It is easy to follow, hits every muscle twice a week and leaves enough room for recovery. Log your sets in your workout log, progress in small steps, and after a few hard weeks treat yourself to a lighter week, too.</p>
+'''},
 ]

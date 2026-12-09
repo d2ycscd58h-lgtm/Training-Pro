@@ -282,4 +282,86 @@ ARTICLES = [
 <h2>Fazit</h2>
 <p>Muskelkater ist eine normale Reaktion auf ungewohnte Belastung und verschwindet von selbst. Steig behutsam ein, trainiere regelmäßig und steigere dich in kleinen Schritten. Dann wird der Kater schnell seltener – und deine Fortschritte siehst du nicht an schmerzenden Beinen, sondern an deinen Zahlen im Trainingstagebuch.</p>
 '''},
+{
+'slug': 'oberkoerper-unterkoerper-split',
+'title': 'Oberkörper Unterkörper Split: Trainingsplan für 4 Tage pro Woche',
+'desc': 'Oberkörper/Unterkörper-Split erklärt: für wen er passt, wie du die Woche aufteilst, plus fertiger 4-Tage-Trainingsplan mit Übungen und Sätzen.',
+'cat': 'Trainingspläne', 'min': 7, 'date': '2026-12-09',
+'body': '''
+<p>Du trainierst seit einigen Monaten Ganzkörper, die Einheiten werden immer länger und du willst gern viermal pro Woche ins Studio? Dann ist der Oberkörper/Unterkörper-Split (oft kurz OK/UK-Split oder Upper/Lower genannt) ein naheliegender nächster Schritt. Er ist einfach zu planen, lässt sich gut in eine normale Arbeitswoche einbauen und trainiert jeden Muskel zweimal pro Woche.</p>
+<h2>Was ist ein Oberkörper/Unterkörper-Split?</h2>
+<p>Beim OK/UK-Split teilst du deinen Körper in zwei Hälften: An Oberkörpertagen trainierst du Brust, Rücken, Schultern und Arme, an Unterkörpertagen Beine, Po und Rumpf. Jeder Trainingstag wird dadurch kürzer und fokussierter als ein Ganzkörpertraining, und trotzdem kommt jede Muskelgruppe regelmäßig dran.</p>
+<p>Üblich sind vier Einheiten pro Woche: zweimal Oberkörper, zweimal Unterkörper. Damit es nicht eintönig wird, gibt es von jedem Tag zwei Varianten (A und B) mit unterschiedlichen Übungen oder Schwerpunkten.</p>
+<h2>Für wen eignet sich der Split?</h2>
+<ul>
+<li><b>Leicht Fortgeschrittene:</b> Wer die Grundübungen sauber beherrscht und mit einem <a href="ganzkoerpertraining-2x-pro-woche.html">Ganzkörperplan</a> gute Fortschritte gemacht hat, kann mit dem Split mehr Volumen unterbringen.</li>
+<li><b>Menschen mit vier Trainingstagen:</b> Der Plan ist auf vier Einheiten ausgelegt. Hast du nur zwei oder drei Tage, bleib lieber beim Ganzkörpertraining.</li>
+<li><b>Alle, die kürzere Einheiten wollen:</b> Statt alle Muskeln in eine lange Einheit zu packen, verteilst du die Arbeit auf mehr, aber kürzere Trainings.</li>
+</ul>
+<p>Für komplette Einsteiger ist ein einfacher <a href="trainingsplan-anfaenger-fitnessstudio.html">Anfänger-Trainingsplan</a> meist die bessere Wahl. Dort lernst du die Bewegungen, bevor du das Volumen erhöhst.</p>
+<h2>So verteilst du die Trainingstage</h2>
+<p>Wichtig ist, dass nicht zwei gleiche Tage direkt hintereinander liegen. Zwei bewährte Varianten:</p>
+<table>
+<tr><th>Tag</th><th>Variante 1</th><th>Variante 2</th></tr>
+<tr><td>Montag</td><td>Oberkörper A</td><td>Oberkörper A</td></tr>
+<tr><td>Dienstag</td><td>Unterkörper A</td><td>Unterkörper A</td></tr>
+<tr><td>Mittwoch</td><td>Pause</td><td>Pause</td></tr>
+<tr><td>Donnerstag</td><td>Oberkörper B</td><td>Pause</td></tr>
+<tr><td>Freitag</td><td>Unterkörper B</td><td>Oberkörper B</td></tr>
+<tr><td>Samstag</td><td>Pause</td><td>Unterkörper B</td></tr>
+<tr><td>Sonntag</td><td>Pause</td><td>Pause</td></tr>
+</table>
+<p>Fällt einmal ein Tag aus, schiebst du die Reihenfolge einfach weiter, statt eine Einheit zu streichen. Entscheidend ist der Wechsel A – B, nicht der Wochentag.</p>
+<h2>Der 4-Tage-Trainingsplan</h2>
+<p>Die A-Tage starten mit einer schweren Grundübung im niedrigeren Wiederholungsbereich, die B-Tage setzen andere Übungen und etwas mehr Wiederholungen ein. Warum das sinnvoll ist, erklärt der Artikel <a href="wiederholungen-kraft-muskelaufbau-ausdauer.html">Wie viele Wiederholungen?</a></p>
+<h3>Oberkörper A</h3>
+<ul>
+<li>[[benchbb]] – 3 Sätze × 5–8 Wiederholungen</li>
+<li>[[cablerow]] – 3 × 8–10</li>
+<li>[[ohpdb]] – 3 × 8–10</li>
+<li>[[latpull]] – 3 × 10–12</li>
+<li>[[lateral]] – 2 × 12–15</li>
+<li>[[curl]] und [[triceps]] – je 2 × 10–12</li>
+</ul>
+<h3>Unterkörper A</h3>
+<ul>
+<li>[[squat]] – 3 × 5–8</li>
+<li>[[rdl]] – 3 × 8–10</li>
+<li>[[legpress]] – 2 × 10–12</li>
+<li>[[legcurl]] – 3 × 10–12</li>
+<li>[[calf]] – 3 × 10–15</li>
+<li>[[plank]] – 3 Sätze</li>
+</ul>
+<h3>Oberkörper B</h3>
+<ul>
+<li>[[inclinedb]] – 3 × 8–12</li>
+<li>[[pullup]] oder [[assistpullup]] – 3 × 6–10</li>
+<li>[[dbrow]] – 3 × 10–12 pro Seite</li>
+<li>[[cablefly]] – 2 × 12–15</li>
+<li>[[facepull]] – 2 × 12–15</li>
+<li>[[hammercurl]] und [[ropepush]] – je 2 × 10–15</li>
+</ul>
+<h3>Unterkörper B</h3>
+<ul>
+<li>[[deadlift]] – 3 × 4–6</li>
+<li>[[bulgarian]] – 3 × 8–10 pro Bein</li>
+<li>[[hipthrust]] – 3 × 8–12</li>
+<li>[[legext]] – 2 × 12–15</li>
+<li>[[seatedcalf]] – 3 × 12–15</li>
+<li>[[hanglegraise]] – 3 × 8–12</li>
+</ul>
+<p>Du kannst einzelne Übungen tauschen, wenn ein Gerät fehlt oder eine Bewegung nicht zu dir passt – etwa [[hacksquat]] statt Kniebeuge oder [[machinerow]] statt Kabelrudern. Achte nur darauf, dass jeder Tag eine Drück- und eine Zugbewegung (Oberkörper) bzw. eine Kniebeuge- und eine Hüftbeuge-Bewegung (Unterkörper) enthält.</p>
+<h2>Gewichte wählen und steigern</h2>
+<p>Wähle für jede Übung ein Gewicht, mit dem du die untere Wiederholungszahl sauber schaffst und noch ein bis zwei Wiederholungen im Tank hast. Schaffst du in allen Sätzen die obere Grenze, erhöhst du beim nächsten Mal das Gewicht in kleinen Schritten. Das ist das Prinzip der <a href="progressive-ueberlastung.html">progressiven Überlastung</a>.</p>
+<p>Für die schweren Grundübungen hilft der <a href="/rechner/1rm-rechner.html">1RM-Rechner</a>, um aus deinen bisherigen Sätzen ein passendes Arbeitsgewicht abzuschätzen.</p>
+<h2>Häufige Fehler beim OK/UK-Split</h2>
+<ul>
+<li><b>Zu viele Übungen:</b> Sechs Übungen pro Tag reichen. Wer immer mehr dazunimmt, trainiert irgendwann nur noch müde.</li>
+<li><b>Unterkörper halbherzig:</b> Beintage sind anstrengend, aber sie sind die Hälfte des Plans. Starte sie nicht erst nach einem langen Arbeitstag mit leerem Tank, wenn es sich vermeiden lässt.</li>
+<li><b>Ständig Übungen wechseln:</b> Bleib mehrere Wochen bei denselben Übungen, damit du Fortschritt überhaupt messen kannst.</li>
+<li><b>Nichts aufschreiben:</b> Bei vier Einheiten pro Woche verliert man schnell den Überblick, welches Gewicht beim letzten Mal dran war.</li>
+</ul>
+<h2>Fazit</h2>
+<p>Der Oberkörper/Unterkörper-Split ist eine solide Wahl für alle, die viermal pro Woche trainieren möchten. Er ist übersichtlich, trainiert jeden Muskel zweimal pro Woche und lässt genug Raum zur Erholung. Trag deine Sätze in dein Trainingstagebuch ein, steigere dich in kleinen Schritten – und gönn dir nach einigen harten Wochen auch mal eine leichtere Woche.</p>
+'''},
 ]
