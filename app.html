@@ -182,6 +182,18 @@
   .cy-tab td,.cy-tab th{padding:5px 4px;font-size:13px}.cy-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
   .cy-head{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--surface-2);margin-bottom:4px}
   .cy-seg button{font-size:12.5px;padding:0 2px}
+  .cy-best{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2)}
+  .cy-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+  .cy-bd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;min-width:0}.cy-bd.on{background:var(--surface);box-shadow:0 0 0 2px #e0a400 inset}
+  .cy-bar{display:flex;align-items:flex-end;width:14px;height:42px;border-radius:7px;background:var(--line);overflow:hidden}.cy-bar i{display:block;width:100%;border-radius:7px}
+  .cy-bm{font-size:11px;min-height:14px}
+  .cy-shot{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);text-align:center;cursor:zoom-in}
+  .cy-shot img{display:block;max-width:100%;max-height:230px;margin:0 auto;object-fit:contain}.cy-shot.big img{max-height:none}
+  .cy-mms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+  .cy-mmh{font-size:13px;font-weight:700;margin-bottom:4px}
+  .cy-mmg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cy-mmg>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-style:normal;border-radius:6px;padding:0;min-width:0}
+  .cy-mmg button{background:var(--surface-2)}.cy-mmg button.st{color:#fff;font-weight:800}.cy-mmg .w{color:var(--muted);font-size:10px;font-weight:700}.cy-mmg .fut{opacity:.3}
   .day-groups{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}
   .day-groups .dg{display:inline-flex;align-items:center;gap:6px}
   .cal-tag.plan{background:transparent !important;border:2px dashed;padding:0 3px}
@@ -3012,7 +3024,7 @@ function viewCalendar() {
       <div class="lbl" style="cursor:default">${esc(title)}<span class="sub">${total} ${total === 1 ? 'Trainingstag' : 'Trainingstage'}${planned ? ' · ' + planned + ' geplant' : ''}</span></div>
       <button class="icon-btn" data-act="cal-month" data-d="1" aria-label="Nächster Monat" ${next ? 'disabled style="opacity:.3"' : ''}>${SV.right}</button></div>
     ${CY.on ? `<div class="seg cal-modeseg" style="margin-top:12px"><button data-act="cal-mode" data-v="train" class="${cyMode ? '' : 'on'}">🏋️ ${tx('Training eintragen', 'Log training')}</button><button data-act="cal-mode" data-v="cycle" class="${cyMode ? 'on' : ''}" style="${cyMode ? `color:${CY.col}` : ''}">🌸 ${tx('Zyklus eintragen', 'Log cycle')}</button></div>`
-      : PREF.body === 'f' && !lsGet('tt_cy_promo_x') ? `<div class="card cy-promo" style="margin-top:12px"><button class="icon-btn cy-x" data-act="cy-promo-x" aria-label="${tx('Ausblenden', 'Hide')}">${SV.x}</button><b>🌸 ${tx('Neu: Zykluskalender', 'New: cycle calendar')}</b><div class="small t2" style="margin:4px 0 10px;line-height:1.45">${tx('Trag deine Periode direkt hier im Kalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir deine Power-Tage für schwere Trainings vor.', 'Log your period right here in the calendar. The app shows your cycle phases and suggests your power days for heavy training.')}</div><button class="btn primary sm" data-act="cy-setup">${tx('Einrichten', 'Set up')}</button></div>` : ''}
+      : PREF.body === 'f' && !lsGet('tt_cy_promo_x') ? `<div class="card cy-promo" style="margin-top:12px"><button class="icon-btn cy-x" data-act="cy-promo-x" aria-label="${tx('Ausblenden', 'Hide')}">${SV.x}</button><b>🌸 ${tx('Neu: Zykluskalender', 'New: cycle calendar')}</b><div class="small t2" style="margin:4px 0 10px;line-height:1.45">${tx('Trag deine Periode direkt hier im Kalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir deine Power-Tage für schwere Trainings vor.', 'Log your period right here in the calendar. The app shows your cycle phases and suggests your power days for heavy training.')}</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary sm" data-act="cy-setup">${tx('Einrichten', 'Set up')}</button><button class="btn sm" data-act="cy-import">📸 ${tx('Aus anderer App übernehmen', 'Import from another app')}</button></div></div>` : ''}
     <div class="card cal" style="margin-top:12px${CY.on ? `;--cy-fc:${CY.col}` : ''}">
       <div class="cal-grid cal-head">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => `<div>${w}</div>`).join('')}</div>
       <div class="cal-grid">${cells}</div></div>
@@ -3132,7 +3144,7 @@ function cyModel() {
   const starts = runs.map(r => r.start), ints = [];
   for (let i = 1; i < starts.length; i++) { const d = cyDD(starts[i - 1], starts[i]); if (d >= 18 && d <= 45) ints.push(d); }
   const last = a => a.slice(-6), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
-  const len = ints.length ? Math.round(avg(last(ints))) : (+CY.len || 28);
+  const len = ints.length ? Math.round(avg(ints.slice(-12))) : (+CY.len || 28);
   // eine gerade laufende Periode zählt noch nicht zur durchschnittlichen Dauer
   const pl = runs.filter(r => r.end < shiftKey(todayKey(), -2)).map(r => cyDD(r.start, r.end) + 1).filter(n => n >= 2 && n <= 10);
   const plen = pl.length ? Math.round(avg(last(pl))) : (+CY.plen || 5);
@@ -3199,6 +3211,115 @@ function cyPattern() {
   Object.keys(CY.days).forEach(k => { const d = CY.days[k], I = cyInfo(k); if (I && d.e) ph[I.ph].e.push(d.e); });
   return ph;
 }
+// ---- Bester Trainingstag ----
+// Grundlage: Meta-Analyse McNulty u. a. 2020 – Leistung in der frühen Follikelphase (Periode) im Schnitt nur minimal niedriger,
+// größter Unterschied zur späten Follikelphase; Empfehlung: individueller Ansatz. Ein Umbrella-Review (Colenso-Semple u. a. 2023)
+// findet keinen klaren Einfluss. Deshalb: kleiner Phasen-Grundwert + deine eigenen Daten (Energie, Bestwerte, Beschwerden) + Erholung.
+function cyPhaseBase(I) {
+  if (I.ph === 'mens') return I.cd <= 2 ? 1 : 1.5;
+  if (I.ph === 'foll') return I.cd >= (I.ov - 1) / 2 + 2 ? 3 : 2.5; // späte Follikelphase am höchsten
+  if (I.ph === 'ovu') return 2.8;
+  if (I.ph === 'lut') return 2;
+  return 1.5; // vor der Periode
+}
+let cyPatCache = null;
+function cyPersonal() {
+  if (cyPatCache && cyPatCache.t > Date.now() - 5000) return cyPatCache.v;
+  const ph = cyPattern(), all = Object.values(ph), n = all.reduce((a, x) => a + x.n, 0), pr = all.reduce((a, x) => a + x.pr, 0), adj = {};
+  Object.entries(ph).forEach(([p, x]) => {
+    let v = 0;
+    if (x.e.length >= 3) v += (x.e.reduce((a, b) => a + b, 0) / x.e.length - 2) * .8;   // deine Energie in dieser Phase
+    if (x.n >= 3 && n >= 10 && pr >= 3) v += Math.max(-1, Math.min(1, (x.pr / x.n - pr / n) * 3)); // deine Bestwerte in dieser Phase
+    adj[p] = Math.max(-1.2, Math.min(1.2, v));
+  });
+  cyPatCache = { t: Date.now(), v: adj };
+  return adj;
+}
+function cyDayScore(k) {
+  const I = cyInfo(k); if (!I) return null;
+  const M = cyModel(), adj = cyPersonal(), why = [];
+  let s = cyPhaseBase(I); const P = cyPh(I.ph);
+  why.push(P.name);
+  const a = adj[I.ph] || 0; s += a;
+  if (a >= .3) why.push(tx('bei dir starke Phase', 'a strong phase for you')); else if (a <= -.3) why.push(tx('bei dir eher schwächere Phase', 'a weaker phase for you'));
+  // erwartete Beschwerden aus deinem Muster bzw. heutiger Eintrag
+  const d = CY.days[k]; let sym = d ? (d.s || 0) : null;
+  if (sym == null) sym = I.ph === 'mens' && M.fw[I.cd] != null ? M.fw[I.cd] - 1 : I.ph === 'late' && M.bk[I.toNext] != null ? M.bk[I.toNext] : 0;
+  if (sym > .5) { s -= Math.min(1.2, sym * .5); why.push(tx('oft Beschwerden', 'symptoms likely')); }
+  if (d && d.e) { s += (d.e - 2) * .6; }
+  // Erholung: am Tag nach einem (geplanten) Training etwas weniger
+  const y = shiftKey(k, -1);
+  if (mainGroup(y) || S.plan[y]) { s -= .5; } else why.push(tx('ausgeruht', 'rested'));
+  return { k, s, I, why };
+}
+function cyBestDays(n = 7) {
+  const t = todayKey(), list = [];
+  for (let i = 0; i < n; i++) { const r = cyDayScore(shiftKey(t, i)); if (r) list.push(r); }
+  if (!list.length) return null;
+  const mx = Math.max(...list.map(x => x.s)), mn = Math.min(...list.map(x => x.s));
+  list.forEach(x => x.lv = mx - mn < .3 ? 2 : 1 + Math.round((x.s - mn) / (mx - mn) * 2));
+  const best = list.slice().sort((a, b) => b.s - a.s || a.k.localeCompare(b.k))[0];
+  return { list, best };
+}
+function cyBestHTML() {
+  const B = cyBestDays(); if (!B) return '';
+  const t = todayKey(), b = B.best;
+  const cols = B.list.map(x => { const P = cyPh(x.I.ph), on = x.k === b.k, done = mainGroup(x.k), pl = S.plan[x.k];
+    return `<button class="cy-bd ${on ? 'on' : ''}" data-act="${x.k === t || done ? 'cy-open' : pl ? 'plan-tap' : 'plan-new'}" data-k="${x.k}"><span class="small muted">${fmtKey(x.k, { weekday: 'short' }).replace('.', '')}</span><span class="cy-bar"><i style="height:${[0, 34, 67, 100][x.lv]}%;background:${P.col}"></i></span><b>${keyDate(x.k).getDate()}.</b><span class="cy-bm">${on ? '⭐' : done ? '✓' : pl ? '📅' : ''}</span></button>`; }).join('');
+  return `<div class="cy-best"><div><b>⭐ ${tx('Dein bester Trainingstag', 'Your best training day')}: ${b.k === t ? tx('heute', 'today') : fmtKey(b.k, { weekday: 'long', day: '2-digit', month: '2-digit' })}</b></div>
+    <div class="small t2" style="margin-top:2px">${esc(b.why.join(' · '))}</div>
+    <div class="cy-week">${cols}</div>
+    ${b.k !== t && !S.plan[b.k] && !mainGroup(b.k) ? `<button class="btn sm primary" data-act="plan-new" data-k="${b.k}">📅 ${tx('Training am', 'Plan workout on')} ${fmtKey(b.k, { weekday: 'short', day: '2-digit', month: '2-digit' })} ${tx('planen', '')}</button>` : ''}
+    <div class="small muted" style="margin-top:8px;line-height:1.45">${tx('So rechnet die App: Studien finden nur kleine Unterschiede über den Zyklus – in den ersten Periodentagen ist die Leistung im Schnitt minimal geringer, in der späten Follikelphase am höchsten. Fachleute empfehlen deshalb, auf die eigene Erfahrung zu schauen. Darum zählen deine Einträge zu Energie, Beschwerden und Bestwerten mit, und je mehr du einträgst, desto persönlicher wird die Empfehlung. Ein Tag nach einem Training gilt als etwas weniger erholt.', 'How the app calculates this: studies find only small differences across the cycle – performance is on average slightly lower in the first days of your period and highest in the late follicular phase. Experts therefore recommend going by your own experience. That is why your entries for energy, symptoms and personal bests count too, and the more you log, the more personal the recommendation. The day after a workout counts as slightly less recovered.')}</div></div>`;
+}
+// ---- Frühere Zyklen nachtragen (z. B. vom Jahresrückblick einer anderen App abtippen) ----
+function cyImport() {
+  const t = todayKey(), sel = new Set(), exist = new Set(cyModel().starts);
+  let plen = CY.plen || 5, img = null;
+  const bg = document.createElement('div'); bg.className = 'modal-bg bdg-full cy-imp';
+  const months = () => { let h = ''; const d0 = keyDate(t);
+    for (let i = 0; i < 13; i++) { const y = new Date(d0.getFullYear(), d0.getMonth() - i, 1), Y = y.getFullYear(), Mo = y.getMonth(), days = new Date(Y, Mo + 1, 0).getDate(), lead = (y.getDay() + 6) % 7;
+      let c = ''; for (let j = 0; j < lead; j++) c += '<i></i>';
+      for (let d = 1; d <= days; d++) { const k = `${Y}-${pad(Mo + 1)}-${pad(d)}`; if (k > t) { c += `<i class="fut">${d}</i>`; continue; }
+        const isS = sel.has(k) || exist.has(k), inP = [...sel].some(s => k >= s && cyDD(s, k) < plen) || ((CY.days[k] || {}).p > 0);
+        c += `<button type="button" data-ik="${k}" class="${isS ? 'st' : inP ? 'in' : ''}" ${isS || inP ? `style="background:${cyHexA(CY.col, isS ? .9 : .45)}"` : ''}>${d}</button>`; }
+      h += `<div class="cy-mm"><div class="cy-mmh">${y.toLocaleDateString(LOC, { month: 'long', year: 'numeric' })}</div><div class="cy-mmg">${['M', 'D', 'M', 'D', 'F', 'S', 'S'].map(w => `<i class="w">${w}</i>`).join('')}${c}</div></div>`; }
+    return h; };
+  const draw = () => {
+    bg.innerHTML = `<div class="modal"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📸 ${tx('Frühere Zyklen nachtragen', 'Add past cycles')}</h3><button class="btn sm" data-close>${tx('Schließen', 'Close')}</button></div>
+      <div class="bdg-scroll">
+        <div class="small t2" style="line-height:1.45">${tx('Lade einen Screenshot deiner bisherigen Zyklus-App hoch, zum Beispiel den Jahresrückblick. Er erscheint hier als Vorlage, und du tippst darunter einfach den <b>ersten Tag jeder Periode</b> an. Aus deinen Zyklen berechnet die App den weiteren Verlauf.', 'Upload a screenshot from your previous cycle app, for example the year overview. It appears here as a template – just tap the <b>first day of each period</b> below. The app calculates the rest of your cycle from it.')}</div>
+        <label class="btn block cy-up" style="margin-top:10px">🖼️ ${img ? tx('Anderen Screenshot wählen', 'Choose another screenshot') : tx('Screenshot hochladen', 'Upload screenshot')}<input type="file" accept="image/*" id="cy-file" hidden></label>
+        ${img ? `<div class="cy-shot"><img src="${img}" alt="${tx('Dein Screenshot', 'Your screenshot')}"></div><div class="small muted" style="margin-top:4px">${tx('Tippe auf das Bild, um es zu vergrößern. Es wird nicht gespeichert.', 'Tap the image to enlarge it. It is not saved.')}</div>` : ''}
+        <label class="lab">${tx('Wie viele Tage dauert deine Periode meist?', 'How many days does your period usually last?')}</label>
+        <div class="seg cy-plen">${[3, 4, 5, 6, 7].map(v => `<button type="button" data-pl="${v}" class="${plen === v ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <div class="small muted" style="margin:8px 0 4px">${sel.size ? tx(`${sel.size} Periode(n) markiert`, `${sel.size} period(s) marked`) : tx('Noch keine Periode markiert.', 'No period marked yet.')}${exist.size ? ' · ' + tx(`${exist.size} schon eingetragen`, `${exist.size} already logged`) : ''}</div>
+        <div class="cy-mms">${months()}</div>
+      </div>
+      <button class="btn primary block" data-imp-save style="margin-top:10px" ${sel.size ? '' : 'disabled'}>${tx('Übernehmen', 'Apply')}${sel.size ? ` (${sel.size})` : ''}</button></div>`;
+  };
+  const keep = () => { const s = bg.querySelector('.bdg-scroll'); return s ? s.scrollTop : 0; };
+  bg.addEventListener('click', e => {
+    if (e.target === bg || e.target.closest('[data-close]')) { bg.remove(); return; }
+    const sh = e.target.closest('.cy-shot'); if (sh) { sh.classList.toggle('big'); return; }
+    const pl = e.target.closest('[data-pl]'); if (pl) { const st = keep(); plen = +pl.dataset.pl; draw(); bg.querySelector('.bdg-scroll').scrollTop = st; return; }
+    const c = e.target.closest('[data-ik]');
+    if (c) { const k = c.dataset.ik; if (exist.has(k)) { toast(tx('Schon eingetragen – ändern kannst du es im Kalender', 'Already logged – change it in the calendar')); return; }
+      const st = keep(); if (sel.has(k)) sel.delete(k); else sel.add(k); draw(); bg.querySelector('.bdg-scroll').scrollTop = st; return; }
+    if (e.target.closest('[data-imp-save]')) {
+      let n = 0; [...sel].sort().forEach(s => { for (let i = 0; i < plen; i++) { const k = shiftKey(s, i); if (k > t) break; if (!CY.days[k]) { CY.days[k] = { p: i < 2 ? 2 : 1, s: 0 }; n++; } } });
+      CY.on = true; CY.plen = plen; saveCy(); bg.remove();
+      S.calMode = 'cycle'; lsSet('tt_calmode', 'cycle'); const d = keyDate(t); S.tab = 'today'; S.settings = false; S.cal = { y: d.getFullYear(), m: d.getMonth() };
+      render(); window.scrollTo(0, 0); checkBadges();
+      const M = cyModel(); toast(tx(`${sel.size} Perioden übernommen · Ø ${M.len} Tage Zyklus`, `${sel.size} periods added · avg cycle ${M.len} days`));
+    }
+  });
+  bg.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (img) URL.revokeObjectURL(img); img = URL.createObjectURL(f); draw();
+  });
+  draw(); document.body.appendChild(bg);
+}
 function cyPowerWindow() {
   const t = todayKey();
   for (let i = 0; i < 45; i++) { const k = shiftKey(t, i), I = cyInfo(k); if (I && (I.ph === 'foll' || I.ph === 'ovu')) {
@@ -3210,21 +3331,22 @@ function cyTodayCard(k) {
   if (!CY.on || k !== todayKey()) return '';
   const I = cyInfo(k);
   if (!I) return `<button class="card cy-today" data-act="cy-open"><span class="cy-dot" style="background:${CY.col}">🌸</span><span class="grow" style="text-align:left"><b>${tx('Zykluskalender', 'Cycle calendar')}</b><span class="small t2">${tx('Trag den Beginn deiner Periode ein – dann zeigt dir die App, wann deine Power-Tage sind.', 'Log the start of your period – the app will then show you your power days.')}</span></span><span>${SV.right}</span></button>`;
-  const P = cyPh(I.ph);
-  return `<button class="card cy-today" data-act="cy-open"><span class="cy-dot" style="background:${P.col}">${I.cd}</span><span class="grow" style="text-align:left"><span class="small muted">${tx('Zyklustag', 'Cycle day')} ${I.cd} · ${esc(P.name)}</span><b>${esc(P.short)}</b></span><span>${SV.right}</span></button>`;
+  const P = cyPh(I.ph), B = cyBestDays(), top = B && B.best.k === k;
+  return `<button class="card cy-today" data-act="cy-open"><span class="cy-dot" style="background:${P.col}">${I.cd}</span><span class="grow" style="text-align:left"><span class="small muted">${tx('Zyklustag', 'Cycle day')} ${I.cd} · ${esc(P.name)}</span><b>${top ? '⭐ ' + tx('Heute ist dein bester Trainingstag der Woche', 'Today is your best training day this week') : esc(P.short)}</b>${!top && B ? `<span class="small t2">⭐ ${tx('Bester Tag', 'Best day')}: ${fmtKey(B.best.k, { weekday: 'long', day: '2-digit', month: '2-digit' })}</span>` : ''}</span><span>${SV.right}</span></button>`;
 }
 function cyCompassHTML() {
   const t = todayKey(), I = cyInfo(t), M = cyModel(), en = LANG === 'en';
-  if (!M.starts.length) return `<div class="card cy-comp"><div class="title" style="font-size:15px">🌸 ${tx('Dein Zyklus-Kompass', 'Your cycle compass')}</div><div class="small t2" style="margin-top:4px">${tx('Tippe im Kalender auf den ersten Tag deiner letzten Periode und trag die Stärke ein. Danach berechnet die App deine Phasen und Power-Tage.', 'Tap the first day of your last period in the calendar and log how strong it was. The app then works out your phases and power days.')}</div></div>`;
+  if (!M.starts.length) return `<div class="card cy-comp"><div class="title" style="font-size:15px">🌸 ${tx('Dein Zyklus-Kompass', 'Your cycle compass')}</div><div class="small t2" style="margin-top:4px">${tx('Tippe im Kalender auf den ersten Tag deiner letzten Periode und trag die Stärke ein. Danach berechnet die App deine Phasen und Power-Tage.', 'Tap the first day of your last period in the calendar and log how strong it was. The app then works out your phases and power days.')}</div><button class="btn block" data-act="cy-import" style="margin-top:10px">📸 ${tx('Frühere Zyklen aus anderer App nachtragen', 'Add past cycles from another app')}</button></div>`;
   let h = `<div class="card cy-comp"><div class="title" style="font-size:15px">🌸 ${tx('Dein Zyklus-Kompass', 'Your cycle compass')}</div>`;
   if (I) { const P = cyPh(I.ph);
     h += `<div class="cy-now"><span class="cy-dot big" style="background:${P.col}">${I.cd}</span><div class="grow"><div class="small muted">${tx('Heute · Zyklustag', 'Today · cycle day')} ${I.cd} ${tx('von', 'of')} ~${I.L}</div><b>${esc(P.name)}: ${esc(P.short)}</b><div class="small t2" style="margin-top:3px;line-height:1.45">${esc(P.tip)}</div></div></div>`;
     h += `<div class="cy-facts"><div><span class="small muted">${tx('Nächste Periode', 'Next period')}</span><b>${I.toNext <= 1 ? tx('ab morgen', 'from tomorrow') : tx(`in ${I.toNext} Tagen`, `in ${I.toNext} days`)}</b><span class="small muted">${fmtKey(I.next, { weekday: 'short', day: '2-digit', month: '2-digit' })}</span></div>
       <div><span class="small muted">${tx('Zykluslänge', 'Cycle length')}</span><b>Ø ${M.len} ${tx('Tage', 'days')}</b><span class="small muted">${M.ints.length ? tx(`aus ${M.ints.length} Zyklen`, `from ${M.ints.length} cycles`) : tx('Startwert', 'default')}</span></div></div>`; }
+  h += cyBestHTML();
   const W = cyPowerWindow();
   if (W) { const free = []; for (let k = W.from; k <= W.to; k = shiftKey(k, 1)) if (k >= t && !S.plan[k] && !mainGroup(k)) free.push(k);
     h += `<div class="cy-power"><div>⚡ <b>${W.now ? tx('Deine Power-Tage laufen', 'Your power days are on') : tx('Deine nächsten Power-Tage', 'Your next power days')}</b></div><div class="small t2">${fmtKey(W.from, { weekday: 'short', day: '2-digit', month: '2-digit' })} – ${fmtKey(W.to, { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${tx('ideal für schwere Sätze und neue Bestwerte', 'ideal for heavy sets and new bests')}</div>
-      ${free.length ? `<button class="btn sm primary" data-act="plan-new" data-k="${free[0]}" style="margin-top:8px">📅 ${tx('Training am', 'Plan workout on')} ${fmtKey(free[0], { weekday: 'short', day: '2-digit', month: '2-digit' })} ${tx('planen', '')}</button>` : ''}</div>`; }
+      </div>`; }
   // Persönliches Muster
   const ph = cyPattern(), tot = Object.values(ph).reduce((a, x) => a + x.n, 0), totPR = Object.values(ph).reduce((a, x) => a + x.pr, 0);
   if (tot) {
@@ -3234,6 +3356,7 @@ function cyCompassHTML() {
     h += `<div class="lab" style="margin-top:14px">${tx('Dein Muster', 'Your pattern')}</div><table class="data cy-tab"><thead><tr><th>${tx('Phase', 'Phase')}</th><th class="r">${tx('Trainings', 'Workouts')}</th><th class="r">${tx('Bestwerte', 'PRs')}</th><th class="r">${tx('Energie', 'Energy')}</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="small t2" style="margin-top:6px;line-height:1.45">${totPR >= 3 && top && top[1].pr ? tx(`Bei dir fallen die meisten Bestwerte pro Training in die Phase „${cyPh(top[0]).name}“. Plane dort deine schwersten Einheiten.`, `You set the most PRs per workout in the “${cyPh(top[0]).name}” phase. Plan your heaviest sessions there.`) : tx('Je mehr Trainings und Zyklen du einträgst, desto genauer zeigt dir die App, in welcher Phase du am stärksten bist.', 'The more workouts and cycles you log, the better the app can show you in which phase you are strongest.')}</div>`;
   }
+  h += `<button class="btn block" data-act="cy-import" style="margin-top:12px">📸 ${tx('Frühere Zyklen nachtragen', 'Add past cycles')}</button>`;
   h += `<div class="small muted" style="margin-top:12px;line-height:1.45">🔒 ${tx('Deine Zyklusdaten bleiben nur auf diesem Handy und werden nie mit Freunden geteilt. Die Prognose ist eine Schätzung aus deinen Einträgen und eignet sich nicht zur Verhütung oder Familienplanung. Die Forschung zum Training im Zyklus ist nicht eindeutig – jede Frau erlebt ihn anders. Hör auf deinen Körper.', 'Your cycle data stays on this phone only and is never shared with friends. The forecast is an estimate based on your entries and is not suitable for contraception or family planning. Research on training across the cycle is mixed – every woman experiences it differently. Listen to your body.')}</div></div>`;
   return h;
 }
@@ -3303,6 +3426,7 @@ function cySettingsHTML() {
     <div class="row" style="gap:10px"><div class="grow"><label class="lab">${tx('Zykluslänge (Startwert)', 'Cycle length (default)')}</label><input class="f" data-cyset="len" inputmode="numeric" value="${CY.len}"></div>
     <div class="grow"><label class="lab">${tx('Periodendauer (Startwert)', 'Period length (default)')}</label><input class="f" data-cyset="plen" inputmode="numeric" value="${CY.plen}"></div></div>
     <div class="small muted" style="margin-top:6px">${tx('Sobald du zwei Perioden eingetragen hast, rechnet die App mit deinen echten Werten.', 'Once you have logged two periods, the app uses your real numbers.')}</div>
+    <button class="btn block" data-act="cy-import" style="margin-top:10px">📸 ${tx('Frühere Zyklen nachtragen (Screenshot als Vorlage)', 'Add past cycles (screenshot as template)')}</button>
     <div class="row" style="gap:10px;margin-top:10px"><button class="btn grow" data-act="cy-off">${tx('Ausschalten', 'Turn off')}</button><button class="btn danger grow" data-act="cy-wipe">${tx('Zyklusdaten löschen', 'Delete cycle data')}</button></div>`;
 }
 document.addEventListener('change', e => {
@@ -3318,6 +3442,7 @@ document.addEventListener('click', async e => {
   if (a === 'cal-mode') { S.calMode = el.dataset.v; lsSet('tt_calmode', S.calMode); render(); }
   else if (a === 'cy-day') cyEditDay(el.dataset.k);
   else if (a === 'cy-setup') cySetup();
+  else if (a === 'cy-import') cyImport();
   else if (a === 'cy-open') { if (!CY.on) return cySetup(); const d = keyDate(todayKey()); S.calMode = 'cycle'; lsSet('tt_calmode', 'cycle'); S.cal = { y: d.getFullYear(), m: d.getMonth() }; render(); window.scrollTo(0, 0); }
   else if (a === 'cy-col') { CY.col = el.dataset.c; saveCy(); render(); }
   else if (a === 'cy-promo-x') { lsSet('tt_cy_promo_x', 1); render(); }
