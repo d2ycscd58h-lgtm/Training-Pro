@@ -5459,7 +5459,17 @@ window.addEventListener('online', () => { if (S.tab === 'friends') render(); Fr.
 { const _r = render; render = function () { _r(); const m = document.getElementById('main'), t = hintsHTML(); if (m && t) m.insertAdjacentHTML('afterbegin', t); try { checkBadges(); } catch (e) {} try { Fr.schedule(); } catch (e) {} }; }
 document.addEventListener('click', e => { const o = e.target.closest('[data-os]'); if (!o) return; const H = lsGet('tt_hints') || {}; H.os = o.dataset.os; lsSet('tt_hints', H); render(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-hint]'); if (!b) return; const H = lsGet('tt_hints') || {}; H[b.dataset.hint] = Date.now(); lsSet('tt_hints', H); render(); });
-function gcEvent() {} // Besucherzählung übernimmt DolphinPage
+// Anonyme Zählung der Kaufschritte (Besucher zählt Bakeup selbst). Gesendet wird nur der Name des Schritts und die Sprache,
+// ohne Namen, Trainingsdaten oder Kennung; auf dem Gerät wird dafür nichts gespeichert (nur pro Aufruf einmal je Schritt).
+// Ziel: die gemeinsame Sammlung „feedback“ (hinzufügen public, lesen nur Inhaber), sichtbar im Bakeup-Dashboard unter
+// „Gespeicherte Einträge“. Schritte: app-geoeffnet, test-gestartet, kaufen-angesehen, kaufen-geklickt, test-vorbei, freigeschaltet.
+const GC_SENT = {};
+function gcEvent(step) {
+  try {
+    if (GC_SENT[step] || !DB.ready()) return; GC_SENT[step] = 1;
+    DB.call('POST', 'feedback', { body: { message: 'Zählung: ' + step, name: 'anonym', appVersion: 'web', lang: LANG } }).catch(() => {});
+  } catch (e) {}
+}
 /* ================= Verkauf: Testphase + Lizenz (Polar) ================= */
 // >>> Diese Werte aus dem Polar-Dashboard eintragen <<<
 const LIC_CFG = {
@@ -5530,13 +5540,14 @@ const Lic = {
     if (h >= 24) { const d = Math.ceil(h / 24); return T(`noch ${d} ${d === 1 ? 'Tag' : 'Tage'}`, `${d} day${d === 1 ? '' : 's'} left`); }
     return h >= 1 ? T(`noch ${Math.ceil(h)} Std.`, `${Math.ceil(h)} h left`) : T(`noch ${Math.max(1, Math.ceil(h * 60))} Min.`, `${Math.max(1, Math.ceil(h * 60))} min left`);
   },
-  buy() { window.open(LIC_CFG.checkout, '_blank'); },
+  buy() { gcEvent('kaufen-geklickt'); window.open(LIC_CFG.checkout, '_blank'); },
   overlay(kind, haveKey) {
     document.getElementById('lic-ov')?.remove();
     const ov = document.createElement('div'); ov.id = 'lic-ov'; ov.className = 'lic-ov';
     const keyForm = `<div class="lic-key"><input class="f" id="lic-in" placeholder="${T('Lizenzcode aus der Kauf-Mail', 'License key from your purchase email')}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn block" data-lic="act">${T('Freischalten', 'Unlock')}</button><div class="lic-err" id="lic-err"></div></div>`;
     const logo = `<div class="sp-logo">${icon('benchbb')}</div>`;
+    gcEvent(kind === 'locked' ? 'test-vorbei' : kind === 'welcome' || kind === 'invite' ? 'app-geoeffnet' : 'kaufen-angesehen');
     if (kind === 'invite') {
       const n = Fr.st().pendingName;
       ov.innerHTML = `<div class="lic-box">${logo}

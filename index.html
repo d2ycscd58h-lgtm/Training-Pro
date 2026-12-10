@@ -340,6 +340,11 @@
   // >>> Gleicher Kauf-Link wie in app.html (LIC_CFG.checkout) <<<
   const CHECKOUT = 'https://buy.polar.sh/polar_cl_HQlI0e8lITHFglq4iEA69gxeA8emvku4Bp97x3wLJ6V';
   document.querySelectorAll('[data-buy]').forEach(a => a.href = CHECKOUT);
+  // Anonyme Zählung „Kaufen auf der Website geklickt“ (siehe app.html gcEvent und Datenschutz Punkt 4a)
+  document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', () => {
+    if (location.hostname.replace(/^www\./, '') !== 'meintrainingstagebuch.com' || a._sent) return; a._sent = 1;
+    try { fetch('/_data/feedback', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Zählung: kaufen-geklickt-website', name: 'anonym', appVersion: 'web', lang: 'de' }) }).catch(() => {}); } catch (e) {}
+  }));
   document.getElementById('yr').textContent = new Date().getFullYear();
   // Scroll-Effekte: Elemente fliegen hinein, wenn sie sichtbar werden, und wieder hinaus, wenn sie den Bildschirm verlassen
   (function () {
