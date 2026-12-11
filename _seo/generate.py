@@ -25,7 +25,7 @@ def slugify(s):
 # ---------------- Sprachen ----------------
 CATS = ['Brust', 'Rücken', 'Beine', 'Po', 'Schultern', 'Arme', 'Bauch', 'Cardio']
 L = {
- 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', pl='trainingsplaene', app='fitness-app', nut='ernaehrung', nav_nut='Ernährung', nav_pl='Trainingspläne', nav_app='App & Vergleich', photo='Fotos', via='via Unsplash', home='/', lang='de', locale='de_DE', og='og-image.png',
+ 'de': dict(ex='uebungen', gd='ratgeber', calc='rechner', pl='trainingsplaene', app='fitness-app', nut='ernaehrung', rev='bewertungen.html', nav_rev='Bewertungen', nav_nut='Ernährung', nav_pl='Trainingspläne', nav_app='App & Vergleich', photo='Fotos', via='via Unsplash', home='/', lang='de', locale='de_DE', og='og-image.png',
    catslug={'Brust': 'brust', 'Rücken': 'ruecken', 'Beine': 'beine', 'Po': 'po', 'Schultern': 'schultern', 'Arme': 'arme', 'Bauch': 'bauch', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Brustübungen', 'Rücken': 'Rückenübungen', 'Beine': 'Beinübungen', 'Po': 'Po-Übungen', 'Schultern': 'Schulterübungen', 'Arme': 'Armübungen (Bizeps & Trizeps)', 'Bauch': 'Bauchübungen', 'Cardio': 'Cardio-Übungen'},
    catintro={
@@ -65,7 +65,7 @@ L = {
    by_group='Übungen nach Muskelgruppe', t_gd='Ratgeber Krafttraining: Trainingspläne & Tipps | Trainingstagebuch', d_gd='Krafttraining verständlich erklärt: Trainingspläne, RPE, Supersätze, Dropsätze, Satzpausen, Trainingsvolumen, Deload, Aufwärmen und Muskelaufbau ohne Zunehmen.',
    calc_links='Kostenlose Rechner',
  ),
- 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nut='en/nutrition', nav_nut='Nutrition', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
+ 'en': dict(ex='en/exercises', gd='en/guides', calc='en/calculators', pl='en/workout-plans', app='en/app', nut='en/nutrition', rev='en/reviews.html', nav_rev='Reviews', nav_nut='Nutrition', nav_pl='Workout plans', nav_app='App & comparison', photo='Photos', via='via Unsplash', home='/', lang='en', locale='en_US', og='og-image-en.png',
    catslug={'Brust': 'chest', 'Rücken': 'back', 'Beine': 'legs', 'Po': 'glutes', 'Schultern': 'shoulders', 'Arme': 'arms', 'Bauch': 'abs', 'Cardio': 'cardio'},
    cattitle={'Brust': 'Chest exercises', 'Rücken': 'Back exercises', 'Beine': 'Leg exercises', 'Po': 'Glute exercises', 'Schultern': 'Shoulder exercises', 'Arme': 'Arm exercises (biceps & triceps)', 'Bauch': 'Ab exercises', 'Cardio': 'Cardio exercises'},
    catintro={
@@ -317,7 +317,7 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
         sw = f'<a href="{alt.replace("index.html", "")}" hreflang="{other}">{T["other"]}</a>'
     exhub, gdhub, calchub = f'/{T["ex"]}/', f'/{T["gd"]}/', f'/{T["calc"]}/'
     cur = '/' + path
-    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (f'/{T["nut"]}/', T['nav_nut']), (calchub, T['nav_calc'])])
+    tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (f'/{T["nut"]}/', T['nav_nut']), (calchub, T['nav_calc']), (f'/{T["rev"]}', T['nav_rev'])])
     cr = list(dict.fromkeys(IMG[k][1] for k in credit))
     crh = f'<p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">{T["photo"]}: {E(", ".join(cr))} {T["via"]}</p>' if cr else ''
     doc = f'''<!DOCTYPE html>
@@ -552,7 +552,7 @@ for l in ('de', 'en'):
 <h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
          [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['c_pl'])
-for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py', 'extra_quick.py'):
+for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py', 'extra_quick.py', 'extra_reviews.py'):
     exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
 # ---------------- Sitemap ----------------
