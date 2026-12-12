@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "name": "Mel",
+  "stars": 5,
+  "text": "Die App ist super. Endlich muss ich mir das Gewicht nicht mehr merken und es ist sehr praktisch, dass man bei jedem Gerät nochmal nachlesen kann wie man es genau ausführt. Die Abzeichen und dass man sich mit anderen messen kann, motivieren zusätzlich. Und leckere Rezepte noch dazu. :-)",
+  "date": "2026-12-12",
+  "lang": "de"
+ },
+ {
+  "name": "Sascha",
+  "stars": 5,
+  "text": "Ich nutze das Trainingstagebuch seit ein paar Wochen. Ich bin begeistert. Ohne App war mein Training eher planlos. Jetzt gibt mir die App die Richtung vor, ich spüre erste Erfolge. Alles top",
+  "date": "2026-12-12",
+  "lang": "de"
+ }
+]
