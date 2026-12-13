@@ -483,6 +483,20 @@
   nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
   nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:11px;font-weight:500;color:var(--muted)}
   nav.tabs button.on{color:var(--accent)}
+  #rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + var(--safe-bottom));width:min(560px,calc(100% - 24px));z-index:19;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px 12px 12px;display:none}
+  #rest.show{display:block;animation:restin .25s ease}
+  body.rest-on{padding-bottom:calc(170px + var(--safe-bottom))}
+  @keyframes restin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+  #rest .rrow{display:flex;align-items:center;gap:8px}
+  #rest .rt{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:74px}
+  #rest .rl{flex:1;font-size:13px;color:var(--text-2);line-height:1.25}
+  #rest .rb{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:7px 9px;font-size:13px;font-weight:600}
+  #rest .rbar{height:5px;border-radius:3px;background:var(--line);margin-top:9px;overflow:hidden}
+  #rest .rbar i{display:block;height:100%;background:var(--accent);width:100%;transition:width .25s linear}
+  #rest.done{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+  #rest.done .rt{color:var(--accent)}
+  .rest-step{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .rest-step b{font-size:20px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
   nav.tabs svg{width:24px;height:24px}
   /* Ernährung */
   .fd-pills{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 10px;padding:2px 16px;scrollbar-width:none}.fd-pills::-webkit-scrollbar{display:none}
@@ -2449,6 +2463,7 @@ function viewSettings() {
     <div class="small t2" style="margin-top:8px">${(() => { const G = goalOf(); if (G.keep) return LANG === 'en' ? 'Example: last time 60 kg × 10 → today again 60 kg × 10.' : 'Beispiel: letztes Mal 60 kg × 10 → heute wieder 60 kg × 10.'; return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
     <label class="lab" style="margin-top:12px">${LANG === 'en' ? 'Holds (plank): target increase' : 'Halte-Übungen (Plank): Steigerung pro Training'}</label>
     <div class="seg">${[3, 5, 10].map(v => `<button data-act="holdstep" data-v="${v}" class="${(+PREF.holdStep || 5) === v ? 'on' : ''}">+${v} s</button>`).join('')}</div>
+    ${restSettingsHTML()}
     ${cySettingsHTML()}
     <h2 id="gyms">${tx('Meine Studios', 'My gyms')}</h2>
     <div class="small muted" style="margin:-4px 0 8px">${tx('Trainierst du in mehreren Studios? Maschinen und Kabelzüge sind überall anders eingestellt. Die App merkt sich ihre Gewichte deshalb je Studio. Hanteln und Körpergewicht gelten überall.', 'Training at more than one gym? Machines and cables differ from gym to gym, so the app keeps their weights per gym. Free weights and bodyweight count everywhere.')}</div>
@@ -4830,6 +4845,10 @@ document.addEventListener('click', async ev => {
     case 'goal': PREF.goal = el.dataset.v; savePrefs(); render(); toast(LANG === 'en' ? 'Targets updated' : 'Ziele angepasst'); break;
     case 'goal-info': goalInfo(el.dataset.v); break;
     case 'holdstep': PREF.holdStep = +el.dataset.v; savePrefs(); render(); break;
+    case 'rest-on': PREF.restOn = el.dataset.v === '1'; savePrefs(); if (!PREF.restOn) Rest.stop(); render(); break;
+    case 'rest-dur': PREF.restSec = Math.min(600, Math.max(15, restSec() + +el.dataset.d)); savePrefs(); render(); break;
+    case 'rest-preset': PREF.restSec = +el.dataset.v; savePrefs(); render(); break;
+    case 'rest-sig': PREF.restSig = el.dataset.v; savePrefs(); render(); if (el.dataset.v !== 'off') Rest.signal(true); break;
     case 'cal-open': { const d = keyDate(S.day); S.cal = { y: d.getFullYear(), m: d.getMonth() }; render(); window.scrollTo(0, 0); break; }
     case 'cal-close': S.cal = null; render(); break;
     case 'cal-month': { let { y, m } = S.cal; m += +el.dataset.d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.cal = { y, m }; render(); break; }
@@ -4898,7 +4917,7 @@ document.addEventListener('click', async ev => {
       if (S.sw) swStop(true);
       const e = getEntry(S.day, S.ex, true); if (!e.sets[i]) return;
       S.sw = { day: S.day, ex: S.ex, i, t0: Date.now() }; lsSet('tt_sw', S.sw); touchDay(S.day); Store.saveDay(S.day); render(); break; }
-    case 'ok-set': { const e = getEntry(S.day, S.ex); const st = e && e.sets[+el.dataset.i]; if (!st) return; delete st.plan; touchDay(S.day); Store.saveDay(S.day); render(); break; }
+    case 'ok-set': { const e = getEntry(S.day, S.ex); const st = e && e.sets[+el.dataset.i]; if (!st) return; delete st.plan; touchDay(S.day); Store.saveDay(S.day); render(); Rest.afterSet(+el.dataset.i); break; }
     case 'del-set': { const e = getEntry(S.day, S.ex); if (!e) return; if (S.sw && S.sw.ex === S.ex && S.sw.day === S.day) { if (S.sw.i === +el.dataset.i) swStop(false); else if (S.sw.i > +el.dataset.i) { S.sw.i--; lsSet('tt_sw', S.sw); } } e.sets.splice(+el.dataset.i, 1); Store.saveDay(S.day); render(); break; }
     case 'new-ex': { const r = await exerciseDialog(S.q ? { name: S.q.trim(), icon: 'generic', _new: true } : undefined); if (!r) return; const x = { id: 'c_' + uid(), name: r.name, icon: r.icon, cat: 'Eigene' }; if (r.img) { x.img = r.img; x.icon = 'img:' + x.id; } S.custom.push(x); Store.saveSettings(); render(); toast('Übung hinzugefügt'); break; }
     case 'ex-menu': {
@@ -5003,6 +5022,62 @@ function addSet(focus) {
   Store.saveCache(); render();
   if (focus !== false) setTimeout(() => { const inp = document.querySelector(`[data-in="r"][data-i="${e.sets.length - 1}"]`); inp && inp.focus(); }, 30);
 }
+/* ================= Pausen-Timer =================
+   Startet, sobald bei einem Satz die Wiederholungen eingetragen sind (Feld verlassen) oder ein vorbereiteter Satz bestätigt wird.
+   Dauer und Signal in den Einstellungen. Ton über Web Audio (nur solange die App geöffnet ist), Vibration über navigator.vibrate
+   (Android; iPhone-Browser unterstützen keine Vibration). Das Ende wird als Zeitpunkt gespeichert, damit der Timer nach dem
+   Wechsel in eine andere App richtig weiterläuft. */
+function restSec() { return Math.min(600, Math.max(15, +PREF.restSec || 90)); }
+function restOn() { return PREF.restOn !== false; }
+function fmtRest(sec) { sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function restSettingsHTML() {
+  const sig = PREF.restSig || 'both', on = restOn(), canVib = 'vibrate' in navigator;
+  return `<h2>${tx('Pausen-Timer', 'Rest timer')}</h2>
+    <div class="small muted" style="margin:-4px 0 8px">${tx('Startet automatisch, sobald du bei einem Satz die Wiederholungen einträgst. Unten erscheint dann die Restzeit.', 'Starts automatically as soon as you enter the reps of a set. The remaining time then shows at the bottom.')}</div>
+    <div class="seg">${[['1', tx('An', 'On')], ['0', tx('Aus', 'Off')]].map(([v, l]) => `<button data-act="rest-on" data-v="${v}" class="${(on ? '1' : '0') === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${on ? `<label class="lab" style="margin-top:12px">${tx('Pausenlänge', 'Rest length')}</label>
+    <div class="seg">${[60, 90, 120, 180].map(v => `<button data-act="rest-preset" data-v="${v}" class="${restSec() === v ? 'on' : ''}">${fmtRest(v)}</button>`).join('')}</div>
+    <div class="rest-step"><button class="btn sm" data-act="rest-dur" data-d="-15" aria-label="${tx('15 Sekunden weniger', '15 seconds less')}">−15 s</button><b>${fmtRest(restSec())}</b><button class="btn sm" data-act="rest-dur" data-d="15" aria-label="${tx('15 Sekunden mehr', '15 seconds more')}">+15 s</button></div>
+    <label class="lab" style="margin-top:12px">${tx('Signal am Ende', 'Signal at the end')}</label>
+    <div class="seg">${[['both', tx('Ton + Vibration', 'Sound + vibration')], ['sound', tx('Ton', 'Sound')], ['vib', tx('Vibration', 'Vibration')], ['off', tx('Stumm', 'Silent')]].map(([v, l]) => `<button data-act="rest-sig" data-v="${v}" class="${sig === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:6px">${canVib ? tx('Tippen spielt das Signal zur Probe ab.', 'Tap to test the signal.') : tx('Dein Browser unterstützt keine Vibration (auf dem iPhone erlaubt Apple das für Web-Apps nicht). Der Ton kommt, solange die App geöffnet ist – bei Stummschaltung des Handys bleibt er aus.', 'Your browser does not support vibration (Apple does not allow it for web apps on iPhone). The sound plays while the app is open – not when your phone is on silent.')}</div>` : ''}`;
+}
+const Rest = {
+  st: lsGet('tt_rest') || null, iv: null, ac: null, doneT: null,
+  el() { let d = document.getElementById('rest'); if (!d) { d = document.createElement('div'); d.id = 'rest'; d.setAttribute('role', 'timer'); document.body.appendChild(d);
+      d.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const a = b.dataset.rest;
+        if (a === 'x') this.stop(); else if (this.st) { this.st.end += +a * 1000; this.st.dur = Math.max(15, this.st.dur + +a); lsSet('tt_rest', this.st); this.tick(); } }); }
+    return d; },
+  unlock() { // Web Audio muss durch eine Berührung freigeschaltet werden (iPhone)
+    try { if (!this.ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = new C(); }
+      if (this.ac.state === 'suspended') this.ac.resume();
+      const b = this.ac.createBuffer(1, 1, 22050), s = this.ac.createBufferSource(); s.buffer = b; s.connect(this.ac.destination); s.start(0); } catch (e) {} },
+  beep() { try { this.unlock(); const ac = this.ac; if (!ac) return; const t0 = ac.currentTime + 0.05;
+      [0, 0.28, 0.56].forEach((d, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = i === 2 ? 1175 : 880;
+        g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.5, t0 + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (i === 2 ? 0.45 : 0.2));
+        o.connect(g); g.connect(ac.destination); o.start(t0 + d); o.stop(t0 + d + 0.5); }); } catch (e) {} },
+  signal(test) { const sig = PREF.restSig || 'both';
+    if (sig === 'both' || sig === 'sound') this.beep();
+    if ((sig === 'both' || sig === 'vib') && 'vibrate' in navigator) try { navigator.vibrate(test ? [200] : [300, 150, 300, 150, 500]); } catch (e) {} },
+  afterSet(i) { // nur für den zuletzt eingetragenen Satz, nicht beim Korrigieren älterer Sätze; kein Timer bei Cardio
+    if (!restOn() || !S.ex || isCardio(S.ex)) return; const e = getEntry(S.day, S.ex); if (!e || i !== e.sets.length - 1) return;
+    const s = e.sets[i]; if (!s || s.r == null || s.plan) return; this.start(); },
+  start() { this.unlock(); const dur = restSec(); this.st = { end: Date.now() + dur * 1000, dur }; lsSet('tt_rest', this.st); clearTimeout(this.doneT); this.run(); },
+  stop() { this.st = null; lsSet('tt_rest', null); clearInterval(this.iv); this.iv = null; clearTimeout(this.doneT); document.body.classList.remove('rest-on'); const d = document.getElementById('rest'); if (d) d.className = ''; },
+  run() { clearInterval(this.iv); this.tick(); this.iv = setInterval(() => this.tick(), 250); },
+  tick() { const st = this.st, d = this.el(); document.body.classList.toggle('rest-on', !!st); if (!st) { d.className = ''; return; }
+    const left = (st.end - Date.now()) / 1000;
+    if (left <= 0) { clearInterval(this.iv); this.iv = null; const late = -left > 10; this.st = null; lsSet('tt_rest', null);
+      d.className = 'show done'; d.innerHTML = `<div class="rrow"><span class="rt">0:00</span><span class="rl"><b>${tx('Pause vorbei', 'Rest over')}</b><br>${tx('Weiter mit dem nächsten Satz 💪', 'On to the next set 💪')}</span><button class="rb" data-rest="x">OK</button></div>`;
+      if (!late && !document.hidden) this.signal(); this.doneT = setTimeout(() => { if (!this.st) { d.className = ''; document.body.classList.remove('rest-on'); } }, 6000); return; }
+    d.className = 'show'; const pct = Math.max(0, Math.min(100, left / st.dur * 100));
+    if (!d.querySelector('.rt') || d.classList.contains('done')) d.innerHTML = `<div class="rrow"><span class="rt"></span><span class="rl">${tx('Pause', 'Rest')}</span><button class="rb" data-rest="-15">−15</button><button class="rb" data-rest="15">+15</button><button class="rb" data-rest="x" aria-label="${tx('Pause beenden', 'End rest')}">✕</button></div><div class="rbar"><i></i></div>`;
+    d.querySelector('.rt').textContent = fmtRest(left); d.querySelector('.rbar i').style.width = pct + '%'; },
+};
+document.addEventListener('change', ev => { const el = ev.target; if (el.dataset && el.dataset.in === 'r' && S.ex) Rest.afterSet(+el.dataset.i); });
+document.addEventListener('touchstart', () => { if (restOn() && !Rest.ac) Rest.unlock(); }, { once: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Rest.st) Rest.run(); });
+if (Rest.st) setTimeout(() => Rest.run(), 0);
 document.addEventListener('input', ev => {
   if (ev.target.dataset.pref === 'name') { PREF.name = ev.target.value.slice(0, 30); savePrefs(); return; }
   if (ev.target.dataset.pref === 'bw') { const v = num(ev.target.value); PREF.bw = v && v >= 30 && v <= 300 ? Math.round(v * 10) / 10 : ''; savePrefs(); return; }
