@@ -403,7 +403,7 @@
 </script>
 <script>
 (function(){var b=document.getElementById('stickyCta'),h=document.querySelector('.hero .ctas');if(!b||!h)return;
-function f(){var r=h.getBoundingClientRect();b.classList.toggle('on',r.bottom<0)}addEventListener('scroll',f,{passive:true});f()})();
+var ly=scrollY;function f(){var y=scrollY,d=y-ly;if(Math.abs(d)<6)return;var past=h.getBoundingClientRect().bottom<0;b.classList.toggle('on',past&&d<0);ly=y}addEventListener('scroll',f,{passive:true})})();
 </script>
 <script>
 (function(){
