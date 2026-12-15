@@ -182,16 +182,8 @@
   }
 
   .phone.vid{aspect-ratio:1080/1920}
-  .demo{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0b0d12}
-  .demo .dm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
-  .demo .dm.on{opacity:1}
-  .dm-cap{position:absolute;left:50%;bottom:11%;transform:translate(-50%,0);background:var(--accent);color:#fff;font-weight:700;font-size:clamp(12px,3.6vw,15px);padding:8px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:opacity .25s,transform .25s;z-index:3}
-  .dm-cap.out{opacity:0;transform:translate(-50%,8px)}
-  .dm-hl{position:absolute;border:3px solid #ff7a28;border-radius:12px;opacity:0;transition:opacity .3s;z-index:2;pointer-events:none}
-  .dm-hl.on{opacity:1}
-  .dm-tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0;z-index:2;pointer-events:none}
-  .dm-tap.go{animation:dmTap .6s ease-out}
-  @keyframes dmTap{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
+  .phone video{width:100%;height:100%;object-fit:cover;border-radius:36px;display:block;background:#0b0d12;pointer-events:none}
+  .phone video::-webkit-media-controls,.phone video::-webkit-media-controls-start-playback-button,.phone video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
   .stickycta{display:none}
   @media (max-width:860px){
     .tabs-m{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
@@ -244,10 +236,7 @@
     </div>
     <div class="note" data-r="up" style="--d:.32s">Kein Abo · Kein Konto · Deine Daten bleiben auf deinem Handy</div>
   </div>
-  <div class="phwrap"><div class="phone vid" id="heroPhone"><div class="demo" id="demo" role="img" aria-label="Rundgang durch die App: Ziel für jeden Satz, Satz eintragen, Pausen-Timer, Übungen mit Animation, Fortschritt, Muskelkarte, Was trainiere ich heute, fertige Trainingspläne, Rezepte, Kalender und Jahresrückblick">
-    <img class="dm on" src="img/app/demo/ex0.jpg" alt=""><img class="dm" alt="">
-    <span class="dm-hl"></span><span class="dm-tap"></span><span class="dm-cap">Ziel für jeden Satz</span>
-  </div></div></div>
+  <div class="phwrap"><div class="phone vid" id="heroPhone"><video id="demoVid" src="img/app/demo/tour.mp4" poster="img/app/demo/tour.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Rundgang durch die App: Ziel für jeden Satz, Satz eintragen, Pausen-Timer, Übungen mit Animation, Fortschritt, Muskelkarte, Was trainiere ich heute, fertige Trainingspläne, Rezepte, Kalender und Jahresrückblick"></video></div></div>
 </div></div>
 
 <a class="btn p stickycta" id="stickyCta" href="app.html">7 Tage gratis testen · ohne Konto</a>
@@ -418,36 +407,14 @@ function f(){var r=h.getBoundingClientRect();b.classList.toggle('on',r.bottom<0)
 </script>
 <script>
 (function(){
-  var box=document.getElementById('demo'); if(!box) return;
-  var im=box.querySelectorAll('.dm'), cap=box.querySelector('.dm-cap'), hl=box.querySelector('.dm-hl'), tap=box.querySelector('.dm-tap');
-  var P='img/app/demo/', cur=0;
-  var L=[6.1,18.5,87.3,14]; // Kasten „Letztes Mal / Ziel heute"
-  var steps=[
-    {i:'ex0',c:'Ziel für jeden Satz',d:2600,hl:L},
-    {i:'ex0',c:'Satz in Sekunden eintragen',d:900,tap:[66.7,57.6]},
-    {i:'ex1',d:700},
-    {i:'rest0',c:'Pause läuft von selbst',d:1000},{i:'rest1',d:1000},{i:'rest2',d:1100},
-    {i:'anim0',c:'Übungen mit Animation',d:650},{i:'anim1',d:650},{i:'anim2',d:650},{i:'anim3',d:650},{i:'anim0',d:650},{i:'anim1',d:650},
-    {i:'prog',c:'Fortschritt & Rekorde',d:2400},
-    {i:'mm',c:'Muskelkarte',d:2400},
-    {i:'home',c:'Was trainiere ich heute?',d:1100,tap:[50,39.4]},
-    {i:'wt',d:2300},
-    {i:'pgm',c:'Fertige Trainingspläne',d:2400},
-    {i:'food',c:'Rezepte & Meal-Prep',d:2400},
-    {i:'cycle',c:'Trainingskalender',d:2200},
-    {i:'wr0',c:'Dein Jahresrückblick',d:2400}
-  ];
-  var seen={}; steps.forEach(function(s){ if(!seen[s.i]){ seen[s.i]=1; var x=new Image(); x.src=P+s.i+'.jpg'; } });
-  var k=0, last='ex0';
-  function show(s){
-    if(s.i!==last){ var nx=im[1-cur]; nx.src=P+s.i+'.jpg'; nx.classList.add('on'); im[cur].classList.remove('on'); cur=1-cur; last=s.i; }
-    if(s.c && s.c!==cap.textContent){ cap.classList.add('out'); setTimeout(function(){ cap.textContent=s.c; cap.classList.remove('out'); },220); }
-    if(s.hl){ hl.style.left=s.hl[0]+'%'; hl.style.top=s.hl[1]+'%'; hl.style.width=s.hl[2]+'%'; hl.style.height=s.hl[3]+'%'; hl.classList.add('on'); } else hl.classList.remove('on');
-    if(s.tap){ tap.style.left=s.tap[0]+'%'; tap.style.top=s.tap[1]+'%'; tap.classList.remove('go'); void tap.offsetWidth; setTimeout(function(){ tap.classList.add('go'); }, Math.max(0,s.d-650)); }
-  }
-  function next(){ var s=steps[k]; show(s); k=(k+1)%steps.length; setTimeout(tick,s.d); }
-  function tick(){ if(document.hidden){ setTimeout(tick,500); return; } next(); }
-  next();
+  var v=document.getElementById('demoVid'); if(!v) return;
+  v.muted=true;
+  function go(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  var t=v.play(); if(t&&t.catch) t.catch(function(){
+    // z. B. iPhone im Stromsparmodus: beim ersten Tippen oder Scrollen starten
+    ['touchend','click','scroll','keydown'].forEach(function(e){ addEventListener(e,go,{once:true,passive:true}); });
+  });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
 })();
 </script>
 </body>
