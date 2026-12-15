@@ -181,6 +181,28 @@
     .xcard{min-height:300px}
     section{padding:70px 0}
   }
+
+  .phone.vid{aspect-ratio:1080/1920}
+  .phone video{width:100%;height:100%;object-fit:cover;border-radius:36px;display:block;background:#0b0d12}
+  .stickycta{display:none}
+  @media (max-width:860px){
+    .tabs-m{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+    .tabs-m::-webkit-scrollbar{display:none}
+    .hero{padding:26px 0 30px}
+    .hero .w{gap:16px}
+    .hero .w>div:first-child{display:contents}
+    .hero .eyebrow{display:none}
+    .hero h1{order:1;margin:0}
+    .hero .ctas{order:2}
+    .hero .ctas .btn.p{flex:1 1 100%;text-align:center}
+    .hero .ctas .btn:not(.p){display:none}
+    .hero .note{order:3;margin:0;text-align:center}
+    .hero .w>[data-r=zoom]{order:4;margin-top:6px}
+    .hero .lead{order:5;margin:6px 0 0}
+    .hero .phone.vid{width:min(240px,62vw)}
+    .stickycta{display:block;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+    .stickycta.on{transform:none}
+  }
   /* ---------- Scroll-Effekte: fliegen beim Scrollen hinein und beim Zurückscrollen wieder hinaus ---------- */
   .js [data-r]{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
   .js [data-r=up]{transform:translate3d(0,60px,0)}
@@ -214,8 +236,10 @@
     </div>
     <div class="note" data-r="up" style="--d:.32s">Kein Abo · Kein Konto · Deine Daten bleiben auf deinem Handy</div>
   </div>
-  <div data-r="zoom" style="--d:.2s"><div class="phone" id="heroPhone"><img src="shot-exercise.png" alt="Übung mit Ziel für heute"></div></div>
+  <div data-r="zoom" style="--d:.2s"><div class="phone vid" id="heroPhone"><video src="img/app/demo-loop.mp4" poster="img/app/demo-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="Die App zeigt, was du letztes Mal geschafft hast, du trägst einen Satz ein und der Pausen-Timer startet"></video></div></div>
 </div></div>
+
+<a class="btn p stickycta" id="stickyCta" href="app.html">7 Tage gratis testen · ohne Konto</a>
 
 <div class="w"><div class="stats">
   <div class="stat" data-r="up"><b data-count="117">117</b><span>Übungen mit Animation</span></div>
@@ -376,6 +400,10 @@
     const kick = () => { if (!run) { run = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   })();
+</script>
+<script>
+(function(){var b=document.getElementById('stickyCta'),h=document.querySelector('.hero .ctas');if(!b||!h)return;
+function f(){var r=h.getBoundingClientRect();b.classList.toggle('on',r.bottom<0)}addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>
