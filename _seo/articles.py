@@ -364,4 +364,68 @@ ARTICLES = [
 <h2>Fazit</h2>
 <p>Der Oberkörper/Unterkörper-Split ist eine solide Wahl für alle, die viermal pro Woche trainieren möchten. Er ist übersichtlich, trainiert jeden Muskel zweimal pro Woche und lässt genug Raum zur Erholung. Trag deine Sätze in dein Trainingstagebuch ein, steigere dich in kleinen Schritten – und gönn dir nach einigen harten Wochen auch mal eine leichtere Woche.</p>
 '''},
+{
+'slug': 'bankdruecken-steigern',
+'title': 'Bankdrücken steigern: So kommst du an mehr Gewicht',
+'desc': 'Bankdrücken steigern: Technik-Check, Plan für zwei Einheiten pro Woche, passende Zusatzübungen und was hilft, wenn das Gewicht seit Wochen stillsteht.',
+'cat': 'Übungen', 'min': 6, 'date': '2026-12-16',
+'body': '''
+<p>Kaum eine Übung wird im Gym so oft verglichen wie das Bankdrücken – und kaum eine bleibt so hartnäckig beim selben Gewicht stehen. Meist fehlt dann keine Geheimübung, sondern eines von drei Dingen: eine stabile Technik, genug Übung pro Woche oder ein klarer Plan für die nächste Steigerung. Genau darum geht es hier.</p>
+<h2>Zuerst die Technik: Stabil drücken heißt mehr drücken</h2>
+<p>Beim [[benchbb]] arbeiten Brust, vordere Schulter und Trizeps zusammen. Je stabiler du liegst, desto besser kommt deine Kraft an der Stange an. Geh vor dem ersten Arbeitssatz diese Punkte durch:</p>
+<ul>
+<li><b>Füße:</b> fest am Boden, die ganze Zeit an derselben Stelle.</li>
+<li><b>Schulterblätter:</b> nach hinten unten ziehen und dort halten. Der Po bleibt auf der Bank.</li>
+<li><b>Griff:</b> etwas breiter als schulterbreit, Daumen um die Stange, Handgelenke möglichst gerade über den Unterarmen.</li>
+<li><b>Ablassen:</b> kontrolliert zur Brustmitte, Ellbogen etwa 45° vom Körper statt weit nach außen gestellt.</li>
+<li><b>Hochdrücken:</b> kraftvoll, ohne die Stange von der Brust abprallen zu lassen.</li>
+</ul>
+<p>Film dich gelegentlich von der Seite. Wenn jede Wiederholung gleich aussieht, kannst du deine Zahlen von Woche zu Woche ehrlich vergleichen.</p>
+<h2>Wie oft pro Woche Bankdrücken?</h2>
+<p>Für die meisten sind zwei Einheiten pro Woche ein guter Ausgangspunkt. Bankdrücken ist auch eine Frage der Übung: Wer die Bewegung öfter sauber wiederholt, wird sicherer darin. Außerdem verteilst du die Sätze, statt alles an einem langen Brusttag unterzubringen. Lass zwischen den beiden Tagen mindestens einen, besser zwei Tage Pause.</p>
+<h2>Beispielplan: zwei Tage, zwei Aufgaben</h2>
+<table>
+<tr><th>Tag</th><th>Übung</th><th>Sätze × Wiederholungen</th></tr>
+<tr><td>Tag 1 (schwer)</td><td>[[benchbb]]</td><td>4 × 4–6</td></tr>
+<tr><td>Tag 1</td><td>[[inclinedb]]</td><td>3 × 8–10</td></tr>
+<tr><td>Tag 1</td><td>[[triceps]]</td><td>2 × 10–12</td></tr>
+<tr><td>Tag 2 (leichter)</td><td>[[benchbb]]</td><td>3 × 8–10</td></tr>
+<tr><td>Tag 2</td><td>[[closebench]]</td><td>2 × 8–10</td></tr>
+<tr><td>Tag 2</td><td>[[cablerow]]</td><td>3 × 8–12</td></tr>
+</table>
+<p>Das ist nur der Teil rund ums Bankdrücken. Beine, Rücken und Schultern gehören weiterhin in deinen Plan. Gut einbauen lassen sich die beiden Tage zum Beispiel in einen <a href="oberkoerper-unterkoerper-split.html">Oberkörper/Unterkörper-Split</a>.</p>
+<p>Beende die Sätze am Anfang mit etwa ein bis zwei sauberen Wiederholungen in Reserve. Zwischen den schweren Sätzen darfst du dir zwei bis drei Minuten Pause gönnen.</p>
+<h2>So steigerst du das Gewicht</h2>
+<p>Am einfachsten geht es mit einem Wiederholungsbereich: Du behältst das Gewicht, bis du in allen Sätzen die obere Grenze schaffst. Erst dann legst du auf. So könnte das am leichteren Tag aussehen:</p>
+<table>
+<tr><th>Training</th><th>Gewicht</th><th>Wiederholungen</th></tr>
+<tr><td>1</td><td>60 kg</td><td>9 / 8 / 8</td></tr>
+<tr><td>2</td><td>60 kg</td><td>10 / 9 / 8</td></tr>
+<tr><td>3</td><td>60 kg</td><td>10 / 10 / 9</td></tr>
+<tr><td>4</td><td>60 kg</td><td>10 / 10 / 10</td></tr>
+<tr><td>5</td><td>62,5 kg</td><td>8 / 8 / 8</td></tr>
+</table>
+<p>Die Zahlen sind ein Beispiel, dein Tempo kann anders sein. Hat dein Studio kleine Scheiben mit 1,25 kg, nutze sie: 2,5 kg mehr auf der Stange sind beim Bankdrücken oft schon ein ordentlicher Schritt. Das Prinzip dahinter erklärt der Artikel zur <a href="progressive-ueberlastung.html">progressiven Überlastung</a>.</p>
+<h3>Maximalkraft schätzen statt ständig testen</h3>
+<p>Du musst nicht jede Woche ausprobieren, was einmal geht. Gib einen guten Satz in den <a href="/rechner/1rm-rechner.html">1RM-Rechner</a> ein und du bekommst einen Schätzwert für dein Maximum. Steigt dieser Wert über mehrere Wochen, wirst du stärker.</p>
+<h2>Welche Zusatzübungen helfen?</h2>
+<ul>
+<li><b>Mehr Brust:</b> [[benchdb]] oder [[inclinedb]] – jede Seite muss ihr Gewicht selbst stabilisieren.</li>
+<li><b>Mehr Trizeps:</b> [[closebench]] oder [[dips]], wenn dir vor allem das letzte Stück nach oben schwerfällt.</li>
+<li><b>Starker Rücken:</b> [[dbrow]] oder [[facepull]] als Ausgleich zum vielen Drücken.</li>
+</ul>
+<p>Ein bis zwei davon pro Einheit reichen. Wer fünf Brustübungen aneinanderreiht, ist irgendwann nur noch müde.</p>
+<h2>Bankdrücken stagniert – was tun?</h2>
+<ul>
+<li><b>Nur ein schlechter Tag?</b> Dann nichts ändern. Erst wenn über mehrere Wochen nichts vorangeht, lohnt sich eine Anpassung.</li>
+<li><b>Zu oft bis zum Versagen?</b> Lass ein bis zwei Wiederholungen im Tank und achte auf saubere Sätze.</li>
+<li><b>Zu wenig Sätze?</b> Ergänze an einem Tag einen Satz und beobachte, wie du dich erholst.</li>
+<li><b>Dauerhaft müde?</b> Eine <a href="deload-entlastungswoche.html">Entlastungswoche</a> kann mehr bringen als noch ein harter Versuch.</li>
+<li><b>Schlaf und Essen?</b> Wer wenig schläft oder gerade abnimmt, steigert sich oft langsamer.</li>
+</ul>
+<h2>Sicherheit geht vor</h2>
+<p>Trainiere schwere Sätze nur mit einer Hilfsperson oder im Rack mit passend eingestellten Sicherheitsablagen. Wer allein trainiert und beides nicht hat, nimmt besser die [[chestpress]] oder Kurzhanteln. Bei stechenden oder anhaltenden Schmerzen in der Schulter brichst du die Übung ab und lässt die Ursache ärztlich klären.</p>
+<h2>Fazit</h2>
+<p>Mehr Gewicht beim Bankdrücken kommt selten durch einen Trick, sondern durch viele ähnliche, saubere Einheiten. Drücke zweimal pro Woche, halte die Technik gleich und steigere erst die Wiederholungen, dann das Gewicht. Schreib jeden Satz in dein Trainingstagebuch – dann weißt du beim nächsten Mal genau, welche Zahl du schlagen willst.</p>
+'''},
 ]

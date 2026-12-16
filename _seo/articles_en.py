@@ -363,4 +363,68 @@ ARTICLES_EN = [
 <h2>Bottom line</h2>
 <p>The upper/lower split is a solid choice for anyone who wants to train four times a week. It is easy to follow, hits every muscle twice a week and leaves enough room for recovery. Log your sets in your workout log, progress in small steps, and after a few hard weeks treat yourself to a lighter week, too.</p>
 '''},
+{
+'slug': 'how-to-increase-bench-press', 'de': 'bankdruecken-steigern',
+'title': 'How to Increase Your Bench Press: Technique, Plan and Progression',
+'desc': 'How to increase your bench press: a technique check, a simple twice-a-week plan, useful accessory exercises and what to do when the weight stalls.',
+'cat': 'Exercises', 'min': 6, 'date': '2026-12-16',
+'body': '''
+<p>Few lifts get compared as often as the bench press, and few get stuck at the same weight so stubbornly. What is missing is rarely a secret exercise. It is usually one of three things: solid technique, enough practice each week or a clear plan for the next step up. That is what this guide covers.</p>
+<h2>Technique first: a stable press is a stronger press</h2>
+<p>The [[benchbb]] works your chest, front shoulders and triceps together. The more stable your position, the more of your strength reaches the bar. Run through these points before your first working set:</p>
+<ul>
+<li><b>Feet:</b> planted on the floor, in the same spot for the whole set.</li>
+<li><b>Shoulder blades:</b> pull them back and down and keep them there. Your glutes stay on the bench.</li>
+<li><b>Grip:</b> slightly wider than shoulder width, thumbs around the bar, wrists roughly straight above your forearms.</li>
+<li><b>Lowering:</b> under control to mid-chest, elbows at about 45° from your body rather than flared wide.</li>
+<li><b>Pressing:</b> drive up hard without bouncing the bar off your chest.</li>
+</ul>
+<p>Film yourself from the side now and then. When every rep looks the same, you can compare your numbers honestly from week to week.</p>
+<h2>How often should you bench per week?</h2>
+<p>For most people, two sessions a week is a good starting point. Benching is partly a skill: the more often you repeat the movement cleanly, the more confident you get. You also spread your sets out instead of cramming everything into one long chest day. Leave at least one day between the two sessions, ideally two.</p>
+<h2>Sample plan: two days, two jobs</h2>
+<table>
+<tr><th>Day</th><th>Exercise</th><th>Sets × reps</th></tr>
+<tr><td>Day 1 (heavy)</td><td>[[benchbb]]</td><td>4 × 4–6</td></tr>
+<tr><td>Day 1</td><td>[[inclinedb]]</td><td>3 × 8–10</td></tr>
+<tr><td>Day 1</td><td>[[triceps]]</td><td>2 × 10–12</td></tr>
+<tr><td>Day 2 (lighter)</td><td>[[benchbb]]</td><td>3 × 8–10</td></tr>
+<tr><td>Day 2</td><td>[[closebench]]</td><td>2 × 8–10</td></tr>
+<tr><td>Day 2</td><td>[[cablerow]]</td><td>3 × 8–12</td></tr>
+</table>
+<p>This is only the bench-focused part. Legs, back and shoulders still belong in your programme. The two days fit nicely into an <a href="/en/guides/upper-lower-split.html">upper/lower split</a>, for example.</p>
+<p>To begin with, finish your sets with about one or two clean reps in reserve. Between heavy sets, give yourself two to three minutes of rest.</p>
+<h2>How to add weight</h2>
+<p>The simplest method is a rep range: keep the weight the same until you hit the top of the range in every set, and only then add more. On the lighter day, that could look like this:</p>
+<table>
+<tr><th>Session</th><th>Weight</th><th>Reps</th></tr>
+<tr><td>1</td><td>60 kg</td><td>9 / 8 / 8</td></tr>
+<tr><td>2</td><td>60 kg</td><td>10 / 9 / 8</td></tr>
+<tr><td>3</td><td>60 kg</td><td>10 / 10 / 9</td></tr>
+<tr><td>4</td><td>60 kg</td><td>10 / 10 / 10</td></tr>
+<tr><td>5</td><td>62.5 kg</td><td>8 / 8 / 8</td></tr>
+</table>
+<p>These numbers are just an example, and your pace may differ. If your gym has small 1.25 kg plates, use them: an extra 2.5 kg on the bar is often a decent jump on the bench press. The guide to <a href="/en/guides/progressive-overload.html">progressive overload</a> explains the principle behind it.</p>
+<h3>Estimate your max instead of testing it all the time</h3>
+<p>You do not need to find out every week what you can lift once. Enter a good set into the <a href="/en/calculators/one-rep-max-calculator.html">one-rep max calculator</a> to get an estimate of your max. If that estimate climbs over several weeks, you are getting stronger.</p>
+<h2>Which accessory exercises help?</h2>
+<ul>
+<li><b>More chest:</b> [[benchdb]] or [[inclinedb]], where each side has to stabilise its own weight.</li>
+<li><b>More triceps:</b> [[closebench]] or [[dips]], if the last part of the press is what you struggle with.</li>
+<li><b>A strong back:</b> [[dbrow]] or [[facepull]] to balance out all the pressing.</li>
+</ul>
+<p>One or two of these per session is enough. Stack five chest exercises in a row and at some point you are just tired.</p>
+<h2>Bench press stuck? What to do</h2>
+<ul>
+<li><b>Just one bad day?</b> Change nothing. An adjustment only makes sense when nothing has moved for several weeks.</li>
+<li><b>Training to failure too often?</b> Keep one or two reps in the tank and focus on clean sets.</li>
+<li><b>Too few sets?</b> Add one set on one of the days and watch how well you recover.</li>
+<li><b>Always tired?</b> A <a href="/en/guides/deload-week.html">deload week</a> can do more for you than another all-out attempt.</li>
+<li><b>Sleep and food?</b> If you sleep little or are currently losing weight, progress is often slower.</li>
+</ul>
+<h2>Safety comes first</h2>
+<p>Only do heavy sets with a spotter or in a rack with the safety bars set to the right height. If you train alone and have neither, the [[chestpress]] or dumbbells are the better choice. If you feel sharp or persistent shoulder pain, stop the exercise and have a doctor look into the cause.</p>
+<h2>Bottom line</h2>
+<p>A bigger bench press rarely comes from a trick. It comes from many similar, clean sessions. Press twice a week, keep your technique consistent and add reps first, then weight. Write every set down in your workout log, and next time you will know exactly which number to beat.</p>
+'''},
 ]

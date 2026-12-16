@@ -251,6 +251,7 @@ IMG = {
  'g_recomp': ('/img/ratgeber/g_recomp', 'Ella Olsson'),
  'g_deload': ('/img/ratgeber/g_deload', 'Joachim Schnürle'),
  'g_rest': ('/img/ratgeber/g_rest', 'William Warby'),
+ 'g_bench': ('https://images.unsplash.com/photo-1793393448086-002623ad08be', 'Aiden Craver'),
  'f_bowl': ('/img/ernaehrung/f_bowl', 'MealPro'),
  'f_chili': ('/img/ernaehrung/f_chili', 'Svitlana'),
  'f_oats': ('/img/ernaehrung/f_oats', 'Alisha Hieb'),
@@ -292,7 +293,7 @@ ART_IMG = {'trainingstagebuch-fuehren': 'gd', 'progressive-ueberlastung': 'pl_5x
  'plateau-ueberwinden': 'pl_hub', 'push-pull-beine-split': 'pl_ppl', 'muskelkater-was-hilft': 'c_wu',
  'rpe-rir-erklaert': 'g_rpe', 'supersaetze': 'g_ss', 'dropsaetze': 'g_drop', 'aufwaermen-krafttraining': 'g_wu',
  'saetze-pro-muskel-pro-woche': 'g_vol', 'muskelaufbau-ohne-zunehmen': 'g_recomp', 'deload-entlastungswoche': 'g_deload', 'satzpause-wie-lange': 'g_rest',
- 'oberkoerper-unterkoerper-split': 'pl_ul'}
+ 'oberkoerper-unterkoerper-split': 'pl_ul', 'bankdruecken-steigern': 'g_bench'}
 def aimg(a): return ART_IMG.get(a.get('de', a['slug']))
 def iu(k, w=1400):
     if IMG[k][0].startswith('/'): return f'{IMG[k][0]}-{800 if w <= 800 else 1400}.jpg'  # selbst gehostet, Markenzeichen weichgezeichnet
