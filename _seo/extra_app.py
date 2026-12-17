@@ -86,6 +86,7 @@ APP = {
    dict(k='noabo', slug='fitness-app-ohne-abo', vs='Abo-Apps', img='a_noabo', name='Fitness-App ohne Abo', card='Einmal 4,99 € statt jeden Monat zahlen.',
      t='Fitness-App ohne Abo: Trainings-App mit Einmalkauf | Trainingstagebuch',
      d='Fitness-App ohne Abo gesucht? Das Trainingstagebuch kostet nach 7 Tagen Test einmalig 4,99 €: kein Abo, keine Verlängerung, keine Werbung, kein Konto.',
+     press=('Frag Fitty: Gym-Tracker ohne Abo-Zwang', 'https://fragfitty.de/artikel/gym-tracker-kleine-entwickler-ohne-abo'),
      h1='Fitness-App ohne Abo: einmal zahlen, für immer trainieren', lead='Die meisten Trainings-Apps verdienen ihr Geld mit Monats- oder Jahresabos. Das Trainingstagebuch nicht: 7 Tage kostenlos testen, danach einmalig 4,99 €.',
      rows=[('Kosten im 1. Jahr', '+4,99 €', 'ca. 24–60 $ (je nach App und Tarif)'), ('Kosten nach 2 Jahren', '+4,99 €', 'ca. 48–120 $'),
            ('Kündigung nötig', '+Nein', 'Ja, sonst verlängert sich das Abo'), ('Werbung', '+Keine', 'je nach App'), ('Konto nötig', '+Nein', 'oft ja')],
@@ -272,6 +273,7 @@ for l in ('de', 'en'):
             body += cmp_table(l, P['rows'], P['vs']) + f'<p class="meta">{E(A["note"])}</p>'
         body += f'<h2>{A["why"]}</h2>' + feats(l, P['why'])
         if P.get('when'): body += f'<h2>{A["when"]}</h2><p>{E(P["when"])}</p>'
+        if P.get('press'): body += f'<p class="meta">Erwähnt in: <a href="{E(P["press"][1])}" target="_blank" rel="noopener">{E(P["press"][0])}</a></p>'
         body += f'<h2>{A["move"] if P["k"] in ("strong", "hevy") else A["start"]}</h2><div class="steps">' + ''.join(f'<div class="step">{s}</div>' for s in P['steps']) + '</div>'
         body += cta(l) + faqhtml(l, P['faq'])
         chips = ''.join(f'<a href="{hub}{q["slug"]}.html">{E(q["name"])}</a>' for q in A['pages'] if q is not P)
