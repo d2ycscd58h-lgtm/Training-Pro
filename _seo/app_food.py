@@ -31,7 +31,8 @@ def ing(i, g, disp):
     return o
 
 def pack(r, kind):
-    d = {'id': r['id'], 'kind': kind, 'img': f'/img/ernaehrung/{r["img"]}-800.jpg', 'serv': r['serv'], 'n': r['n'],
+    # Neue Rezepte dürfen statt eines selbst gehosteten Bildes ein Unsplash-Foto nutzen (Feld imgurl, ohne ?-Parameter)
+    d = {'id': r['id'], 'kind': kind, 'img': (r['imgurl'] + '?auto=format&fit=crop&w=800&q=70') if r.get('imgurl') else f'/img/ernaehrung/{r["img"]}-800.jpg', 'serv': r['serv'], 'n': r['n'],
          'time': r['time'] if kind == 'quick' else r['prep'] + r['cook'], 'ing': [ing(i, g, dp) for i, g, dp in r['ing']]}
     if kind == 'quick': d['ph'] = list(r['phases'])
     else: d['fridge'] = '2–3' if r['id'] == 'lachs' else r['fridge']; d['freeze'] = r['freeze']; d['tags'] = list(r['tags']); d['maxd'] = r['fridge']  # Tage-Regler höchstens bis zur Haltbarkeit im Kühlschrank
