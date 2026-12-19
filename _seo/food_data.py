@@ -57,6 +57,7 @@ NUT = {
  'cheese':   (270, 29, 0, 16, 'geriebener Käse (light)', 'light grated cheese'),
  'smsalmon': (180, 21, 0, 10, 'Räucherlachs', 'smoked salmon'),
  'creamcheese': (140, 11, 4, 9, 'Frischkäse (light)', 'light cream cheese'),
+ 'strawberry': (32, 0.7, 5.5, 0.4, 'Erdbeeren (TK)', 'frozen strawberries'),
 }
 def nut(items):
     k = p = c = f = 0
@@ -482,6 +483,20 @@ Q += [
           when='Semolina is finely ground and digests quickly. That makes the pudding a great choice 1 to 2 hours before training, especially if you train in the morning or don\'t feel very hungry beforehand.',
           tips=['For more protein, stir in 100 g of skyr or Greek yogurt after cooking.', 'When bulking, double the semolina and add a banana.']),
   ing=[('milk', 300, '300 ml'), ('semolina', 40, None), ('honey', 10, '2 TL|2 tsp'), ('berries', 100, None)]),
+]
+Q += [
+ dict(id='erdbeer', img='w_erdbeer', imgurl='https://images.unsplash.com/photo-1579954115545-a95591f28bfc', serv=1, time=5, phases=('post', 'cut'),
+  de=dict(slug='erdbeer-quark-shake', name='Erdbeer-Quark-Shake ohne Proteinpulver', short='Cremig, fruchtig und mit rund 30 g Eiweiß: der Erdbeershake aus Magerquark, Milch und TK-Erdbeeren für nach dem Training.',
+          extra=['1 Spritzer Zitronensaft', 'etwas Vanille nach Geschmack'],
+          steps=['Gefrorene Erdbeeren 5 Minuten antauen lassen, dann lassen sie sich leichter mixen.', 'Haferflocken in den Mixer geben und kurz fein mahlen.', 'Erdbeeren, Magerquark, Milch, Honig, Zitronensaft und Vanille dazugeben.', 'Etwa 30 Sekunden mixen, bis der Shake glatt und cremig ist. Ist er zu dick, noch einen Schuss Milch oder Wasser dazugeben.'],
+          when='Nach dem Training liefert der Shake rund 30 g Eiweiß aus Quark und Milch und dazu Kohlenhydrate aus Erdbeeren, Haferflocken und Honig. Mit knapp 400 kcal passt er auch in der Diätphase als sättigende Zwischenmahlzeit, die nach Dessert schmeckt.',
+          tips=['Mit gefrorenen Erdbeeren wird der Shake kalt und dick wie ein Milchshake, ganz ohne Eiswürfel.', 'In der Diät den Honig weglassen und Wasser statt der Hälfte der Milch nehmen, das spart rund 90 kcal.']),
+  en=dict(slug='strawberry-protein-shake', name='Strawberry Protein Shake without Powder', short='Creamy, fruity and with about 30 g of protein: a strawberry shake made with quark, milk and frozen strawberries for after training.',
+          extra=['1 squeeze of lemon juice', 'a little vanilla to taste'],
+          steps=['Let the frozen strawberries thaw for 5 minutes so they blend more easily.', 'Put the oats in the blender and briefly blend until fine.', 'Add strawberries, quark, milk, honey, lemon juice and vanilla.', 'Blend for about 30 seconds until smooth and creamy. If it is too thick, add a splash of milk or water.'],
+          when='After training, the shake delivers about 30 g of protein from quark and milk plus carbs from strawberries, oats and honey. At just under 400 kcal it also works as a filling snack when cutting that tastes like dessert.',
+          tips=['Frozen strawberries make the shake cold and thick like a milkshake, no ice cubes needed.', 'When cutting, skip the honey and replace half the milk with water to save about 90 kcal. Greek yogurt works if you can\'t find quark.']),
+  ing=[('strawberry', 200, None), ('quark', 150, None), ('milk', 250, '250 ml'), ('oats', 20, None), ('honey', 10, '2 TL|2 tsp')]),
 ]
 QBY = {q['id']: q for q in Q}
 for q in Q:

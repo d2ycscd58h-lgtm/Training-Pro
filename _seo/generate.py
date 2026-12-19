@@ -252,6 +252,7 @@ IMG = {
  'g_deload': ('/img/ratgeber/g_deload', 'Joachim Schnürle'),
  'g_rest': ('/img/ratgeber/g_rest', 'William Warby'),
  'g_bench': ('https://images.unsplash.com/photo-1793393448086-002623ad08be', 'Aiden Craver'),
+ 'w_erdbeer': ('https://images.unsplash.com/photo-1579954115545-a95591f28bfc', 'Sebastian Coman Photography'),
  'f_bowl': ('/img/ernaehrung/f_bowl', 'MealPro'),
  'f_chili': ('/img/ernaehrung/f_chili', 'Svitlana'),
  'f_oats': ('/img/ernaehrung/f_oats', 'Alisha Hieb'),
