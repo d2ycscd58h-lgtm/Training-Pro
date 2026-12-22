@@ -428,12 +428,15 @@
   .sets input{width:100%;height:52px;text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;outline:none;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
   .sets input:focus{border-color:var(--accent)}
   .sets .prev{font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-  .sets tr.up input{border-color:var(--good)}
+  /* offen/vorbereitet = gestrichelt und blass · erledigt = Rahmen in deiner Farbe · Ziel geschafft = grün */
+  .sets tr.done{--sc:var(--accent)}.sets tr.done.ok{--sc:var(--good)}
+  .sets tr.done input{border:2px solid var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--surface-2))}
+  .sets tr.done .setno:not(.is-wu):not(.is-dr){background:var(--sc);border-color:var(--sc);color:#fff}
+  .sets tr.plan input:not(:focus){background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}
   .sets tr.tgt td{padding-top:6px}
   .sets tr.tgt + tr td{padding-top:0}
   .goal{font-size:12px;font-weight:600;color:var(--accent-strong);text-align:left;padding:0 2px;margin-bottom:-4px}
   .goal.wu{color:var(--muted);font-weight:500}
-  .sets tr.wu input{opacity:.7;border-style:dashed}
   .setno{width:30px;height:30px;border-radius:9px;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
   .setno.is-wu{background:#c98500;border-color:#c98500;color:#fff}
   .swapchip{display:block;width:100%;margin:0 0 12px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--text-2);font-size:13.5px;font-weight:600;text-align:left}
@@ -445,6 +448,9 @@
   .gymrow{gap:8px;padding:10px 12px;margin-bottom:8px}
   .ss-banner{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
   .ss-banner .grow{min-width:0}
+  #ss-prog{display:grid;gap:5px;margin-top:9px}.ssp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}.ssp.cur{color:var(--text);font-weight:600}
+  .ssp .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssp b{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+  .ssp .dots{display:flex;gap:4px}.ssp .dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box}.ssp .dots i.on{background:var(--accent);border-color:var(--accent)}
   .ss-banner .btn{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ss-lab{font-size:12px;font-weight:700;color:var(--accent-strong);margin:8px 2px 2px}
   .rrow.ssrow{border-left:3px solid var(--accent);padding-left:9px}
@@ -2529,7 +2535,7 @@ function routinesHTML(k) {
       <div class="rbar"><i style="width:${exs.length ? done / exs.length * 100 : 0}%"></i></div>
       ${exs.map((x, i) => { const e = getEntry(k, x.id), n = e ? validSets(e.sets).length : 0, run = runOf(k) && runOf(k).exId === x.id, sg = ssGroup(k, x.id), first = sg && sg.ids.indexOf(x.id) === 0;
         return `${first ? `<div class="ss-lab">🔗 ${tx('Supersatz · abwechselnd', 'Superset · alternate')}</div>` : ''}<button class="rrow ${n ? 'done' : ''} ${sg ? 'ssrow' : ''}" data-act="open-ex" data-id="${x.id}"><span class="rnum">${n ? '✓' : i + 1}</span>${icon(x.icon, 'ic')}<span class="grow"><span class="nm">${esc(x.name)}</span>${lastLine(x.id, k)}</span>
-          <span class="rst">${run ? '▶ läuft' : n ? (x.kind === 'cardio' ? fmtNum(validSets(e.sets).reduce((a, s) => a + (s.m || 0), 0)) + ' min' : n + ' ' + (n === 1 ? 'Satz' : 'Sätze')) : ''}</span></button>`; }).join('')}
+          <span class="rst">${run ? '▶ läuft' : n ? (x.kind === 'cardio' ? fmtNum(validSets(e.sets).reduce((a, s) => a + (s.m || 0), 0)) + ' min' : e.sets.some(q => q.plan) ? n + '/' + e.sets.length + ' Sätze' : n + ' ' + (n === 1 ? 'Satz' : 'Sätze')) : ''}</span></button>`; }).join('')}
       <div class="row" style="margin-top:10px"><button class="btn sm grow" data-act="routine-edit" data-id="${active.id}">Routine bearbeiten</button><button class="btn sm grow" data-act="routine-stop">Andere Routine</button></div></div>`;
   }
   if (!S.routines.filter(r => !r.auto).length) return `<div class="card rpromo"><div class="title">Deine Trainingspläne</div><div class="small t2" style="margin:4px 0 10px">Lege Routinen an, z. B. „Brust-Tag“, „Rücken-Tag“ und „Bein-Tag“. Dann hast du beim Training nur deine Übungen in der richtigen Reihenfolge vor dir.</div>
@@ -2598,11 +2604,16 @@ function viewToday() {
 
 const doneSets = (k, id) => { const e = getEntry(k, id); return e ? validSets(e.sets).length : 0; };
 function ssNext(k, exId) { const g = ssGroup(k, exId); if (!g) return null; return exById(g.ids[(g.ids.indexOf(exId) + 1) % g.ids.length]); }
+// Wie viele Sätze sind bei jeder Übung des Supersatzes schon erledigt?
+function setCount(k, id) { const e = getEntry(k, id), n = e ? e.sets.filter(q => !q.plan && q.r != null).length : 0; let all = e ? e.sets.length : 0; if (!all) { const p = previous(id, k); all = p ? validSets(p.sets).length : 0; } return [n, Math.max(n, all)]; }
+function ssProg(k, exId) { const g = ssGroup(k, exId); if (!g) return '';
+  return g.ids.map(exById).filter(Boolean).map(x => { const [n, all] = setCount(k, x.id);
+    return `<div class="ssp ${x.id === exId ? 'cur' : ''}"><span class="nm">${esc(x.name)}</span><span class="dots">${Array.from({ length: Math.min(all, 10) }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><b>${n}${all ? '/' + all : ''}</b></div>`; }).join(''); }
 function ssBanner(k, exId) {
   const g = ssGroup(k, exId); if (!g) return '';
   const others = g.ids.filter(id => id !== exId).map(exById).filter(Boolean), nx = ssNext(k, exId);
   return `<div class="ss-banner"><div class="grow"><b>🔗 ${tx('Supersatz', 'Superset')}</b> ${tx('mit', 'with')} ${others.map(o => esc(o.name)).join(', ')}
-    <div class="small t2">${tx('Mach abwechselnd je einen Satz pro Übung, Pause erst nach der Runde.', 'Alternate one set per exercise, rest after each round.')}</div></div>
+    <div class="small t2">${tx('Mach abwechselnd je einen Satz pro Übung, Pause erst nach der Runde.', 'Alternate one set per exercise, rest after each round.')}</div><div id="ss-prog">${ssProg(k, exId)}</div></div>
     ${nx ? `<button class="btn sm primary" data-act="open-ex" data-id="${nx.id}">${esc(nx.name)} →</button>` : ''}</div>`;
 }
 function nextExButton(k, exId) {
@@ -2816,7 +2827,8 @@ function setRow(exId, s, i, prev, best, all) {
     : inp('w', s.w, wPh, 'decimal') + prW;
   const cellR = lr ? `<div class="lr">${inp('r', s.r, rPh, 'numeric')}</div><div class="lr">${inp('r2', s.r2 ?? s.r, rPh, 'numeric', s.r2 == null ? 'linked' : '')}</div>${prR}`
     : inp('r', s.r, rPh, 'numeric') + prR + (isTime(exId) ? swBtn(exId, i) : '');
-  return goal + `<tr class="${up ? 'up' : ''} ${kind !== 'w' ? 'wu' : ''} ${s.plan ? 'plan' : ''} ${lr ? 'lrrow' : ''}"><td class="n"><button class="setno ${kind === 'wu' ? 'is-wu' : kind === 'dr' ? 'is-dr' : ''}" data-act="set-menu" data-i="${i}" aria-label="${esc(lab)} – ${tx('tippen für Satzart und Anstrengung', 'tap for set type and effort')}">${no}</button>${s.rpe != null ? `<div class="rpe-tag">RPE ${fmtNum(s.rpe)}</div>` : ''}</td>
+  const done = !s.plan && s.r != null, ok = done && (hit || (!t && up));
+  return goal + `<tr class="${done ? 'done' : ''} ${ok ? 'ok' : ''} ${kind !== 'w' ? 'wu' : ''} ${s.plan ? 'plan' : ''} ${lr ? 'lrrow' : ''}"><td class="n"><button class="setno ${kind === 'wu' ? 'is-wu' : kind === 'dr' ? 'is-dr' : ''}" data-act="set-menu" data-i="${i}" aria-label="${esc(lab)} – ${tx('tippen für Satzart und Anstrengung', 'tap for set type and effort')}">${no}</button>${s.rpe != null ? `<div class="rpe-tag">RPE ${fmtNum(s.rpe)}</div>` : ''}</td>
     <td>${cellW}</td>
     <td>${cellR}</td>
     <td style="width:40px">${s.plan ? `<button class="icon-btn okset" data-act="ok-set" data-i="${i}" aria-label="${tx('Satz so geschafft', 'Set done as shown')}" style="width:34px">✓</button>` : `<button class="icon-btn" data-act="del-set" data-i="${i}" aria-label="Satz löschen" style="width:34px">${SV.x}</button>`}</td></tr>`;
@@ -5174,9 +5186,11 @@ document.addEventListener('input', ev => {
   if (v != null) touchDay(S.day);
   Store.saveDay(S.day);
   Rest.typed(f, s, fresh);
+  { const row = el.closest('tr'); if (row) row.classList.toggle('done', s.r != null); const sp = document.getElementById('ss-prog'); if (sp) sp.innerHTML = ssProg(S.day, S.ex); }
   const g = document.getElementById('goal-' + el.dataset.i);
   if (g) { const tw = g.dataset.tw === '' ? null : +g.dataset.tw, tr = +g.dataset.tr, s = lrNorm(s0);
     const hit = s.r != null && ((s.r >= tr && (tw == null || (s.w != null && s.w >= tw - 1e-9))) || (tw != null && s.w != null && e1rm(s.w, s.r) >= e1rm(tw, tr) - 1e-9));
+    const row = el.closest('tr'); if (row) row.classList.toggle('ok', hit);
     g.classList.toggle('hit', hit); g.textContent = (hit ? '✓ Ziel erreicht: ' : '🎯 Ziel: ') + g.dataset.txt; }
 });
 // Gewicht 0–999 kg, Wiederholungen ganze Zahl 0–999, Minuten 0–999
