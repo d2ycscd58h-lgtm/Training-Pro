@@ -2780,7 +2780,7 @@ function swStop(save) {
   const w = S.sw; if (!w) return; S.sw = null; lsSet('tt_sw', null);
   if (!save) return;
   const d = S.days[w.day], e = d && d.entries.find(x => x.exId === w.ex), st = e && e.sets[w.i]; if (!st) return;
-  st.r = Math.min(999, Math.max(1, Math.round((Date.now() - w.t0) / 1000))); touchDay(w.day); Store.saveDay(w.day);
+  st.r = Math.min(999, Math.max(1, Math.round((Date.now() - w.t0) / 1000))); touchDay(w.day); Store.saveDay(w.day); Rest.setDone(st);
 }
 setInterval(() => { if (!S.sw) return; const el = document.querySelector('[data-sw]'); if (el) { const sec = (Date.now() - S.sw.t0) / 1000; el.textContent = clock(sec); const inp = document.querySelector(`[data-in="r"][data-i="${S.sw.i}"]`); if (inp && document.activeElement !== inp) inp.value = Math.floor(sec); } }, 250);
 const fmtIn = v => v == null ? '' : String(v).replace('.', DEC);
@@ -4926,7 +4926,7 @@ document.addEventListener('click', async ev => {
       if (S.sw) swStop(true);
       const e = getEntry(S.day, S.ex, true); if (!e.sets[i]) return;
       S.sw = { day: S.day, ex: S.ex, i, t0: Date.now() }; lsSet('tt_sw', S.sw); touchDay(S.day); Store.saveDay(S.day); render(); break; }
-    case 'ok-set': { const e = getEntry(S.day, S.ex); const st = e && e.sets[+el.dataset.i]; if (!st) return; delete st.plan; touchDay(S.day); Store.saveDay(S.day); render(); Rest.afterSet(+el.dataset.i); break; }
+    case 'ok-set': { const e = getEntry(S.day, S.ex); const st = e && e.sets[+el.dataset.i]; if (!st) return; delete st.plan; touchDay(S.day); Store.saveDay(S.day); render(); if (!isCardio(S.ex)) Rest.setDone(st); break; }
     case 'del-set': { const e = getEntry(S.day, S.ex); if (!e) return; if (S.sw && S.sw.ex === S.ex && S.sw.day === S.day) { if (S.sw.i === +el.dataset.i) swStop(false); else if (S.sw.i > +el.dataset.i) { S.sw.i--; lsSet('tt_sw', S.sw); } } e.sets.splice(+el.dataset.i, 1); Store.saveDay(S.day); render(); break; }
     case 'new-ex': { const r = await exerciseDialog(S.q ? { name: S.q.trim(), icon: 'generic', _new: true } : undefined); if (!r) return; const x = { id: 'c_' + uid(), name: r.name, icon: r.icon, cat: 'Eigene' }; if (r.img) { x.img = r.img; x.icon = 'img:' + x.id; } S.custom.push(x); Store.saveSettings(); render(); toast('Übung hinzugefügt'); break; }
     case 'ex-menu': {
@@ -5032,7 +5032,7 @@ function addSet(focus) {
   if (focus !== false) setTimeout(() => { const inp = document.querySelector(`[data-in="r"][data-i="${e.sets.length - 1}"]`); inp && inp.focus(); }, 30);
 }
 /* ================= Pausen-Timer =================
-   Startet, sobald bei einem Satz die Wiederholungen eingetragen sind (Feld verlassen) oder ein vorbereiteter Satz bestätigt wird.
+   Startet, sobald bei einem Satz die Wiederholungen eingetragen sind (kurz nach der letzten Ziffer oder beim Verlassen des Felds) oder ein vorbereiteter Satz bestätigt wird.
    Dauer und Signal in den Einstellungen. Ton über Web Audio (nur solange die App geöffnet ist), Vibration über navigator.vibrate
    (Android; iPhone-Browser unterstützen keine Vibration). Das Ende wird als Zeitpunkt gespeichert, damit der Timer nach dem
    Wechsel in eine andere App richtig weiterläuft. */
@@ -5068,12 +5068,24 @@ const Rest = {
   signal(test) { const sig = PREF.restSig || 'both';
     if (sig === 'both' || sig === 'sound') this.beep();
     if ((sig === 'both' || sig === 'vib') && 'vibrate' in navigator) try { navigator.vibrate(test ? [200] : [300, 150, 300, 150, 500]); } catch (e) {} },
-  afterSet(i) { // nur für den zuletzt eingetragenen Satz, nicht beim Korrigieren älterer Sätze; kein Timer bei Cardio
-    if (!restOn() || !S.ex || isCardio(S.ex)) return; const e = getEntry(S.day, S.ex); if (!e || i !== e.sets.length - 1) return;
-    const s = e.sets[i]; if (!s || s.r == null || s.plan) return; this.start(); },
+  // Jeder neu eingetragene Satz startet den Timer genau einmal (auch wenn darunter noch vorbereitete Sätze stehen);
+  // spätere Korrekturen starten ihn nicht neu. Kein Timer bei Cardio.
+  pend: null, pendT: null, seen: new WeakSet(), wOnly: new WeakSet(),
+  setDone(s) { if (this.pend === s) { clearTimeout(this.pendT); this.pend = null; } this.wOnly.delete(s); this.seen.add(s); if (restOn()) this.start(); },
+  typed(f, s, fresh) { if (!restOn() || isCardio(S.ex)) return;
+    if (f[0] === 'w') { if (fresh && s.r != null) this.wOnly.add(s); return; }
+    if (s.r == null) { if (this.pend === s) { clearTimeout(this.pendT); this.pend = null; } return; }
+    if ((fresh || this.wOnly.has(s)) && !this.seen.has(s)) { this.pend = s; if (this.ac && this.ac.state !== 'running') this.unlock(); }
+    if (this.pend === s) { clearTimeout(this.pendT); this.pendT = setTimeout(() => this.setDone(s), 900); } }, // kurz warten, falls noch eine Ziffer folgt
+  left(f, s, i) { if (this.pend === s) return this.setDone(s);
+    // nur das Gewicht eines vorbereiteten Satzes geändert: starten, wenn die Zeile verlassen wird
+    if (f[0] === 'w' && this.wOnly.has(s)) setTimeout(() => { const a = document.activeElement; if (a && a.dataset && a.dataset.in && a.dataset.i === i) return;
+      if (this.wOnly.has(s) && !this.seen.has(s) && restOn()) { this.start(); } }, 80); },
+  // über der Bildschirmtastatur anzeigen, sonst ist der laufende Timer verdeckt
+  place() { const v = window.visualViewport, d = document.getElementById('rest'); if (!v || !d) return; const kb = window.innerHeight - v.height - v.offsetTop; d.style.bottom = kb > 100 && v.scale < 1.05 ? Math.round(kb + 8) + 'px' : ''; },
   start() { this.unlock(); const dur = restSec(); this.st = { end: Date.now() + dur * 1000, dur }; lsSet('tt_rest', this.st); clearTimeout(this.doneT); this.run(); },
   stop() { this.st = null; lsSet('tt_rest', null); clearInterval(this.iv); this.iv = null; clearTimeout(this.doneT); document.body.classList.remove('rest-on'); const d = document.getElementById('rest'); if (d) d.className = ''; },
-  run() { clearInterval(this.iv); this.tick(); this.iv = setInterval(() => this.tick(), 250); },
+  run() { clearInterval(this.iv); this.tick(); this.place(); this.iv = setInterval(() => this.tick(), 250); },
   tick() { const st = this.st, d = this.el(); document.body.classList.toggle('rest-on', !!st); if (!st) { d.className = ''; return; }
     const left = (st.end - Date.now()) / 1000;
     if (left <= 0) { clearInterval(this.iv); this.iv = null; const late = -left > 10; this.st = null; lsSet('tt_rest', null);
@@ -5083,7 +5095,7 @@ const Rest = {
     if (!d.querySelector('.rt') || d.classList.contains('done')) d.innerHTML = `<div class="rrow"><span class="rt"></span><span class="rl">${tx('Pause', 'Rest')}</span><button class="rb" data-rest="-15">−15</button><button class="rb" data-rest="15">+15</button><button class="rb" data-rest="x" aria-label="${tx('Pause beenden', 'End rest')}">✕</button></div><div class="rbar"><i></i></div>`;
     d.querySelector('.rt').textContent = fmtRest(left); d.querySelector('.rbar i').style.width = pct + '%'; },
 };
-document.addEventListener('change', ev => { const el = ev.target; if (el.dataset && el.dataset.in === 'r' && S.ex) Rest.afterSet(+el.dataset.i); });
+if (window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, () => Rest.place()));
 document.addEventListener('touchstart', () => { if (restOn() && !Rest.ac) Rest.unlock(); }, { once: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Rest.st) Rest.run(); });
 if (Rest.st) setTimeout(() => Rest.run(), 0);
@@ -5095,6 +5107,7 @@ document.addEventListener('input', ev => {
   if (ev.target.dataset.rin === 'name') { const r = routineById(S.redit); if (r) { r.name = ev.target.value; saveRoutinesSoon(); } return; }
   const el = ev.target; if (!el.dataset.in || !S.ex) return;
   const e = getEntry(S.day, S.ex, true), s = e.sets[+el.dataset.i], s0 = s; if (!s) return;
+  const fresh = !!s.plan || s.r == null;
   if (s.plan) { delete s.plan; const tr = el.closest('tr'); if (tr) { tr.classList.remove('plan'); const b = tr.querySelector('[data-act="ok-set"]'); if (b) { b.dataset.act = 'del-set'; b.classList.remove('okset'); b.setAttribute('aria-label', 'Satz löschen'); b.innerHTML = SV.x; } } }
   const f = el.dataset.in, v = cleanIn(f, el.value), i = el.dataset.i;
   if (f === 'w2' || f === 'r2') {
@@ -5114,6 +5127,7 @@ document.addEventListener('input', ev => {
   }
   if (v != null) touchDay(S.day);
   Store.saveDay(S.day);
+  Rest.typed(f, s, fresh);
   const g = document.getElementById('goal-' + el.dataset.i);
   if (g) { const tw = g.dataset.tw === '' ? null : +g.dataset.tw, tr = +g.dataset.tr, s = lrNorm(s0);
     const hit = s.r != null && ((s.r >= tr && (tw == null || (s.w != null && s.w >= tw - 1e-9))) || (tw != null && s.w != null && e1rm(s.w, s.r) >= e1rm(tw, tr) - 1e-9));
@@ -5126,6 +5140,7 @@ document.addEventListener('focusout', ev => {
   const e = getEntry(S.day, S.ex), s = e && e.sets[+el.dataset.i]; if (!s) return;
   const f = el.dataset.in, v = f === 'w2' || f === 'r2' ? (s[f] ?? s[f[0]]) : s[f], txt = v == null ? '' : String(v).replace('.', DEC);
   if (el.value !== txt) el.value = txt;
+  Rest.left(f, s, el.dataset.i);
 });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || !ev.target.dataset.in) return;
