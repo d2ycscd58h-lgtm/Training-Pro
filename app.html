@@ -5067,7 +5067,7 @@ function restSettingsHTML() {
     <label class="lab" style="margin-top:12px">${tx('Wie oft', 'Repeat')}</label>
     <div class="seg">${[1, 2, 3].map(v => `<button data-act="rest-rep" data-v="${v}" class="${restRep() === v ? 'on' : ''}">${v}×</button>`).join('')}</div>
     <button class="btn block" data-act="rest-test" style="margin-top:12px">▶ ${tx('Signal testen', 'Test signal')}</button>` : ''}
-    <div class="small muted" style="margin-top:6px">${canVib ? tx('Tippen spielt das Signal zur Probe ab.', 'Tap to test the signal.') : tx('Dein Browser unterstützt keine Vibration (auf dem iPhone erlaubt Apple das für Web-Apps nicht). Der Ton kommt, solange die App geöffnet ist – bei Stummschaltung des Handys bleibt er aus.', 'Your browser does not support vibration (Apple does not allow it for web apps on iPhone). The sound plays while the app is open – not when your phone is on silent.')}</div>` : ''}`;
+    <div class="small muted" style="margin-top:6px">${canVib ? tx('Tippen spielt das Signal zur Probe ab.', 'Tap to test the signal.') : tx('Dein Browser unterstützt keine Vibration (auf dem iPhone erlaubt Apple das für Web-Apps nicht). Der Ton kommt nur, solange die App im Vordergrund ist. Das Display bleibt dafür während der Pause an. Ist dein iPhone auf „Lautlos“ gestellt, bleibt der Ton aus.', 'Your browser does not support vibration (Apple does not allow it for web apps on iPhone). The sound only plays while the app is in the foreground, so the screen stays on during the rest. If your iPhone is on silent, there is no sound.')}</div>` : ''}`;
 }
 const Rest = {
   st: lsGet('tt_rest') || null, iv: null, ac: null, doneT: null,
@@ -5075,10 +5075,25 @@ const Rest = {
       d.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const a = b.dataset.rest;
         if (a === 'x') this.stop(); else if (this.st) { this.st.end += +a * 1000; this.st.dur = Math.max(15, this.st.dur + +a); lsSet('tt_rest', this.st); this.tick(); } }); }
     return d; },
-  unlock() { // Web Audio muss durch eine Berührung freigeschaltet werden (iPhone)
-    try { if (!this.ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = new C(); }
-      if (this.ac.state === 'suspended') this.ac.resume();
+  // Web Audio muss durch eine Berührung freigeschaltet werden (iPhone). Nach Sperre, Anruf oder App-Wechsel steht es auf
+  // „suspended“ oder „interrupted“ und wird bei der nächsten Berührung wieder geweckt, notfalls neu angelegt.
+  fresh() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; const old = this.ac; this.ac = new C(); this.dead = false; this.out = null; if (old) try { old.close().catch(() => {}); } catch (e) {} return this.ac; },
+  unlock() {
+    try { if (!this.ac || this.dead || this.ac.state === 'closed') { if (!this.fresh()) return; }
+      if (this.ac.state !== 'running') { const r = this.ac.resume(); if (r && r.catch) r.catch(() => {}); }
       const b = this.ac.createBuffer(1, 1, 22050), s = this.ac.createBufferSource(); s.buffer = b; s.connect(this.ac.destination); s.start(0); } catch (e) {} },
+  // Läuft die Audio-Uhr wirklich? (iOS meldet nach Unterbrechungen manchmal „running“, bleibt aber stumm)
+  async alive(ms) { const ac = this.ac; if (!ac) return false; if (ac.state !== 'running') try { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    const t = ac.currentTime, end = Date.now() + ms; while (Date.now() < end) { await new Promise(r => setTimeout(r, 40)); if (ac.state === 'running' && ac.currentTime > t) return true; } return false; },
+  // Kurz vor Ablauf wecken und ein unhörbares Signal senden, damit Bluetooth-Kopfhörer den Anfang des Tons nicht verschlucken
+  async prime() { const sig = PREF.restSig || 'both'; if (sig !== 'both' && sig !== 'sound') return;
+    if (!this.ac) this.unlock(); if (!await this.alive(700)) { this.dead = true; this.unlock(); if (!await this.alive(700)) { this.dead = true; return; } }
+    try { const ac = this.ac, o = ac.createOscillator(), g = ac.createGain(); g.gain.value = 0.0008; o.frequency.value = 60; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 4); } catch (e) {} },
+  // Display während der Pause anlassen: Ist es gesperrt, darf eine Web-App keinen Ton abspielen
+  wl: null, wlBusy: false,
+  async awake(on) { try { if (!on) { const w = this.wl; this.wl = null; if (w) await w.release(); return; }
+      if (this.wl || this.wlBusy || !('wakeLock' in navigator) || document.hidden) return; this.wlBusy = true; const w = await navigator.wakeLock.request('screen'); this.wlBusy = false;
+      if (!this.st) { w.release(); return; } this.wl = w; w.addEventListener('release', () => { if (this.wl === w) this.wl = null; }); } catch (e) { this.wlBusy = false; } },
   // Einen Durchgang des gewählten Tons ab Zeitpunkt t0 erzeugen (Spitze höchstens 1), Rückgabe: Länge in Sekunden
   tone(ac, out, id, t0) {
     const n = (type, f, at, len, vol, f2) => { const o = ac.createOscillator(), g = ac.createGain(), t = t0 + at; o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len);
@@ -5087,10 +5102,12 @@ const Rest = {
     if (id === 'bell') { [0, 0.24, 0.48].forEach(d => [[1245, 0.45, 0.7], [2490, 0.25, 0.4], [3361, 0.15, 0.25]].forEach(([f, v, l]) => n('sine', f, d, l * (d === 0.48 ? 1.3 : 0.45), v))); return 1.5; }
     if (id === 'alarm') { [0, 0.16, 0.32, 0.6, 0.76, 0.92].forEach((d, k) => n('square', k % 3 === 2 ? 1319 : 988, d, 0.14, 0.75)); return 1.25; }
     [0, 0.28, 0.56].forEach((d, k) => n('sine', k === 2 ? 1175 : 880, d, k === 2 ? 0.45 : 0.2, 1)); return 1.2; },
-  beep(once) { try { this.unlock(); const ac = this.ac; if (!ac) return; this.hush();
-      const g = ac.createGain(); g.gain.value = Math.pow(restVol() / 100, 2); g.connect(ac.destination); this.out = g;
+  async beep(once) { this.hush(); const my = this.job = {}; this.unlock();
+    if (!this.ac) return; if (this.ac.state !== 'running' && !await this.alive(500)) { this.dead = true; this.unlock(); await this.alive(700); }
+    if (this.job !== my) return; // inzwischen abgebrochen oder neu gestartet
+    try { const ac = this.ac, g = ac.createGain(); g.gain.value = Math.pow(restVol() / 100, 2); g.connect(ac.destination); this.out = g;
       let t = ac.currentTime + 0.05; for (let k = 0; k < (once ? 1 : restRep()); k++) t += this.tone(ac, g, restTone(), t); } catch (e) {} },
-  hush() { if (this.out) { try { this.out.disconnect(); } catch (e) {} this.out = null; } }, // laufendes Signal abbrechen
+  hush() { this.job = null; if (this.out) { try { this.out.disconnect(); } catch (e) {} this.out = null; } }, // laufendes Signal abbrechen
   signal(test) { const sig = PREF.restSig || 'both';
     if (sig === 'both' || sig === 'sound') this.beep();
     if ((sig === 'both' || sig === 'vib') && 'vibrate' in navigator) try { navigator.vibrate(test ? [200] : [300, 150, 300, 150, 500]); } catch (e) {} },
@@ -5109,12 +5126,13 @@ const Rest = {
       if (this.wOnly.has(s) && !this.seen.has(s) && restOn()) { this.start(); } }, 80); },
   // über der Bildschirmtastatur anzeigen, sonst ist der laufende Timer verdeckt
   place() { const v = window.visualViewport, d = document.getElementById('rest'); if (!v || !d) return; const kb = window.innerHeight - v.height - v.offsetTop; d.style.bottom = kb > 100 && v.scale < 1.05 ? Math.round(kb + 8) + 'px' : ''; },
-  start() { this.hush(); this.unlock(); const dur = restSec(); this.st = { end: Date.now() + dur * 1000, dur }; lsSet('tt_rest', this.st); clearTimeout(this.doneT); this.run(); },
-  stop() { this.hush(); this.st = null; lsSet('tt_rest', null); clearInterval(this.iv); this.iv = null; clearTimeout(this.doneT); document.body.classList.remove('rest-on'); const d = document.getElementById('rest'); if (d) d.className = ''; },
-  run() { clearInterval(this.iv); this.tick(); this.place(); this.iv = setInterval(() => this.tick(), 250); },
+  start() { this.hush(); this.unlock(); const dur = restSec(); this.st = { end: Date.now() + dur * 1000, dur }; lsSet('tt_rest', this.st); this.primed = false; clearTimeout(this.doneT); this.run(); },
+  stop() { this.hush(); this.awake(false); this.st = null; lsSet('tt_rest', null); clearInterval(this.iv); this.iv = null; clearTimeout(this.doneT); document.body.classList.remove('rest-on'); const d = document.getElementById('rest'); if (d) d.className = ''; },
+  run() { this.awake(true); clearInterval(this.iv); this.tick(); this.place(); this.iv = setInterval(() => this.tick(), 250); },
   tick() { const st = this.st, d = this.el(); document.body.classList.toggle('rest-on', !!st); if (!st) { d.className = ''; return; }
     const left = (st.end - Date.now()) / 1000;
-    if (left <= 0) { clearInterval(this.iv); this.iv = null; const late = -left > 10; this.st = null; lsSet('tt_rest', null);
+    if (left > 4) this.primed = false; else if (left > 0 && !this.primed && !document.hidden) { this.primed = true; this.prime(); }
+    if (left <= 0) { clearInterval(this.iv); this.iv = null; const late = -left > 10; this.st = null; lsSet('tt_rest', null); setTimeout(() => { if (!this.st) this.awake(false); }, 8000);
       d.className = 'show done'; d.innerHTML = `<div class="rrow"><span class="rt">0:00</span><span class="rl"><b>${tx('Pause vorbei', 'Rest over')}</b><br>${tx('Weiter mit dem nächsten Satz 💪', 'On to the next set 💪')}</span><button class="rb" data-rest="x">OK</button></div>`;
       if (!late && !document.hidden) this.signal(); this.doneT = setTimeout(() => { if (!this.st) { d.className = ''; document.body.classList.remove('rest-on'); } }, 6000); return; }
     d.className = 'show'; const pct = Math.max(0, Math.min(100, left / st.dur * 100));
@@ -5123,8 +5141,8 @@ const Rest = {
 };
 document.addEventListener('change', ev => { if (ev.target.id === 'rest-vol') Rest.beep(true); });
 if (window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, () => Rest.place()));
-document.addEventListener('touchstart', () => { if (restOn() && !Rest.ac) Rest.unlock(); }, { once: true, passive: true });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && Rest.st) Rest.run(); });
+['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, () => { if (restOn() && (!Rest.ac || Rest.dead || Rest.ac.state !== 'running')) Rest.unlock(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Rest.ac) Rest.alive(600).then(ok => { if (!ok) Rest.dead = true; }); if (Rest.st) Rest.run(); });
 if (Rest.st) setTimeout(() => Rest.run(), 0);
 document.addEventListener('input', ev => {
   if (ev.target.id === 'rest-vol') { PREF.restVol = +ev.target.value; savePrefs(); const l = document.getElementById('rest-vol-v'); if (l) l.textContent = PREF.restVol + ' %'; return; }
