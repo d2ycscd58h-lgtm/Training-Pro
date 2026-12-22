@@ -609,6 +609,14 @@
   .lic-bar{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;
     background:color-mix(in srgb, var(--accent) 14%, var(--surface));border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line));font-size:14px;color:var(--text)}
   .lic-bar b{color:var(--accent-strong)}
+  .pro-list{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:7px;text-align:left;font-size:14px}
+  .pro-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.pro-list li span{width:20px;flex:none;text-align:center}
+  .pro-wall{text-align:center;padding:22px 18px}.pro-wall h3{margin:6px 0 0}
+  .pro-badge{display:inline-block;font-weight:800;font-size:12px;letter-spacing:1px;padding:4px 10px;border-radius:99px;background:var(--accent);color:#fff}
+  .rev-stars{display:flex;justify-content:center;gap:6px;margin:14px 0 10px}
+  .rev-stars button{font-size:34px;line-height:1;background:none;border:0;color:var(--line,#555);cursor:pointer;padding:2px}
+  .rev-stars button.on{color:#f5b301}
+  #rev-t{font:inherit}
 
 </style>
 </head>
@@ -2362,8 +2370,9 @@ function render() {
   $('#hdr').innerHTML = S.tab === 'today' && S.ex ? `<button class="btn sm" data-act="close-ex" style="padding-left:6px">${SV.back} Übungen</button>` : esc(hdr);
   if (S.tab === 'today' && !S.ex && S.day === todayKey()) $('#hdr').innerHTML = greetingHTML();
   if (S.tab === 'food' && S.food) $('#hdr').innerHTML = `<button class="btn sm" data-act="fd-back" style="padding-left:6px">${SV.back} ${tx('Ernährung', 'Nutrition')}</button>`;
-  $('#main').innerHTML = S.tab === 'today' ? (S.ex ? viewExercise() : viewToday()) : S.tab === 'history' ? viewHistory() : S.tab === 'friends' ? viewFriends() : S.tab === 'food' ? viewFood() : viewProgress();
-  if (S.tab === 'progress') wireChart();
+  const locked = !isPro() && PRO_TABS[S.tab];
+  $('#main').innerHTML = locked ? proWall(S.tab) : S.tab === 'today' ? (S.ex ? viewExercise() : viewToday()) : S.tab === 'history' ? viewHistory() : S.tab === 'friends' ? viewFriends() : S.tab === 'food' ? viewFood() : viewProgress();
+  if (S.tab === 'progress' && !locked) wireChart();
 }
 
 /* ================= Ernährung: Rezepte mit Personenzahl (Daten aus _seo/app_food.py) ================= */
@@ -4905,7 +4914,7 @@ document.addEventListener('click', async ev => {
       if (!await modal({ title: 'Training beenden?', body: `Dauer: <b>${dur}</b><br>${ents.length} ${ents.length === 1 ? 'Übung' : 'Übungen'} · ${sets} ${sets === 1 ? 'Satz' : 'Sätze'}`, ok: 'Beenden' })) return;
       if (d.run) stopRun(k);
       d.end = Date.now(); d.finished = d.end; Store.saveDay(k, true); S.ex = null; render(); window.scrollTo(0, 0);
-      toast('Training beendet – stark! 💪');
+      toast('Training beendet – stark! 💪'); setTimeout(revAsk, 1600);
       break;
     }
     case 'run-start': unlockAudioSafe(); startRun(S.day, S.ex); render(); break;
@@ -5545,6 +5554,63 @@ function gcEvent(step) {
     DB.call('POST', 'feedback', { body: { message: 'Zählung: ' + step, name: 'anonym', appVersion: 'web', lang: LANG } }).catch(() => {});
   } catch (e) {}
 }
+/* ================= Kostenlos + Pro ================= */
+const PRO_TABS = { progress: 1, friends: 1, food: 1 };
+const FREE_ROUTINES = 5; // eigene Routinen in der kostenlosen Version
+const ownRoutines = () => S.routines.filter(r => r && !r.prog && !r.auto).length;
+const isPro = () => { try { return Lic.pro(); } catch (e) { return true; } };
+const PRO_FEATS = () => [
+  ['📈', T('Fortschritt: Diagramme, Rekorde, Muskelkarte, Abzeichen', 'Progress: charts, records, muscle map, badges')],
+  ['🎉', T('Jahresrückblick zum Teilen', 'Shareable year in review')],
+  ['📋', T('Fertige Trainingspläne', 'Ready-made workout plans')],
+  ['♾️', T('Unbegrenzt eigene Routinen (gratis: 5)', 'Unlimited own routines (free: 5)')],
+  ['✨', T('„Was trainiere ich heute?“', '“What should I train today?”')],
+  ['👥', T('Freunde & Gruppen', 'Friends & groups')],
+  ['🥗', T('Ernährung & Rezepte', 'Nutrition & recipes')],
+  ['📲', T('Trainings in den Handy-Kalender', 'Workouts to your phone calendar')]];
+function proList() { return `<ul class="pro-list">${PRO_FEATS().map(([i, t]) => `<li><span>${i}</span>${t}</li>`).join('')}</ul>`; }
+function proWall(tab) {
+  const name = { progress: T('Fortschritt', 'Progress'), friends: T('Freunde', 'Friends'), food: T('Ernährung', 'Nutrition') }[tab];
+  return `<div class="card pro-wall"><div class="pro-badge">PRO</div><h3>${name}</h3>
+    <div class="t2 small" style="margin:4px 0 12px">${T(`Schalte Pro einmalig für ${LIC_CFG.price} frei – kein Abo, für immer.`, `Unlock Pro once for ${LIC_CFG.price} – no subscription, forever.`)}</div>
+    ${proList()}<button class="btn primary block" data-licopen="1">${T(`Pro freischalten – ${LIC_CFG.price}`, `Unlock Pro – ${LIC_CFG.price}`)}</button>
+    <div class="small muted" style="margin-top:10px;text-align:center">${T('Eintragen, Verlauf, Kalender und Übungen bleiben kostenlos.', 'Logging, history, calendar and exercises stay free.')}</div></div>`;
+}
+const PRO_ACTS = { 'pgm-list': () => T('Trainingspläne', 'Workout plans'), 'wt-open': () => T('Was trainiere ich heute?', 'What should I train today?'), 'wr-open': () => T('Jahresrückblick', 'Year in review'), 'ics-all': () => T('Handy-Kalender', 'Phone calendar') };
+window.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  const f = PRO_ACTS[a] || (a === 'routine-new' && ownRoutines() >= FREE_ROUTINES ? () => T(`Mehr als ${FREE_ROUTINES} Routinen`, `More than ${FREE_ROUTINES} routines`) : null);
+  if (!f || isPro()) return;
+  e.stopImmediatePropagation(); e.preventDefault(); document.querySelector('.modal-bg')?.remove(); Lic.overlay('unlock', false, f());
+}, true);
+// Nach dem 3. beendeten Training einmal um eine Bewertung bitten
+function revAsk() {
+  const H = lsGet('tt_hints') || {}; if (H.rev) return;
+  if (Object.values(S.days).filter(d => d && d.finished).length < 3) return;
+  H.rev = Date.now(); lsSet('tt_hints', H);
+  let st = 0;
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal"><h3>${T('Wie gefällt dir die App?', 'Enjoying the app?')}</h3>
+    <div class="t2 small">${T('Du hast schon 3 Trainings beendet 💪 Eine kurze Bewertung hilft mir als kleinem Entwickler enorm.', 'You’ve finished 3 workouts 💪 A quick rating helps me as a small developer a lot.')}</div>
+    <div class="rev-stars">${[1, 2, 3, 4, 5].map(i => `<button data-st="${i}">★</button>`).join('')}</div>
+    <textarea class="f" id="rev-t" maxlength="600" placeholder="${T('Was gefällt dir? Was fehlt? (optional)', 'What do you like? What’s missing? (optional)')}" style="min-height:80px"></textarea>
+    <input class="f" id="rev-n" maxlength="30" placeholder="${T('Vorname (optional)', 'First name (optional)')}" value="${esc(PREF.name || '')}" style="margin-top:8px">
+    <div class="small muted" style="margin-top:6px">${T('Mit Vornamen kann die Bewertung auf der Website erscheinen.', 'With a first name, your review may appear on the website.')}</div>
+    <div class="acts"><button class="btn" data-r="0">${T('Später', 'Later')}</button><button class="btn primary" data-r="1" disabled>${T('Senden', 'Send')}</button></div></div>`;
+  bg.addEventListener('click', e => {
+    const s1 = e.target.closest('[data-st]');
+    if (s1) { st = +s1.dataset.st; bg.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', +b.dataset.st <= st)); bg.querySelector('[data-r="1"]').disabled = false; return; }
+    const b = e.target.closest('[data-r]'); if (!b && e.target !== bg) return;
+    if (b && b.dataset.r === '1' && st) {
+      const t = bg.querySelector('#rev-t').value.trim(), n = bg.querySelector('#rev-n').value.trim();
+      fetch('/_data/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Bewertung ' + st + '/5: ' + t, name: n || null, appVersion: 'app', lang: LANG }) }).catch(() => {});
+      toast(T('Danke für deine Bewertung! 🙏', 'Thanks for your rating! 🙏'));
+    }
+    bg.remove();
+  });
+  document.body.appendChild(bg);
+}
 /* ================= Verkauf: Testphase + Lizenz (Polar) ================= */
 // >>> Diese Werte aus dem Polar-Dashboard eintragen <<<
 const LIC_CFG = {
@@ -5563,6 +5629,7 @@ const Lic = {
   unlocked() { return !!(this.st.key && this.st.ok); },
   left() { return this.st.trialStart + LIC_CFG.trialHours * 3600e3 - Date.now(); },
   inTrial() { return !this.unlocked() && this.left() > 0; },
+  pro() { return this.unlocked() || this.inTrial(); },
   // Polar-API-Version fest einstellen (Polar wechselt die Standardversion am 11.01.2027).
   // Sicherheitsnetz: Lehnt der Browser (CORS) oder Polar die Versionsangabe ab, wird ohne sie wiederholt,
   // damit niemand wegen der Versionsangabe ausgesperrt wird.
@@ -5616,13 +5683,13 @@ const Lic = {
     return h >= 1 ? T(`noch ${Math.ceil(h)} Std.`, `${Math.ceil(h)} h left`) : T(`noch ${Math.max(1, Math.ceil(h * 60))} Min.`, `${Math.max(1, Math.ceil(h * 60))} min left`);
   },
   buy() { gcEvent('kaufen-geklickt'); window.open(LIC_CFG.checkout, '_blank'); },
-  overlay(kind, haveKey) {
+  overlay(kind, haveKey, feat) {
     document.getElementById('lic-ov')?.remove();
     const ov = document.createElement('div'); ov.id = 'lic-ov'; ov.className = 'lic-ov';
     const keyForm = `<div class="lic-key"><input class="f" id="lic-in" placeholder="${T('Lizenzcode aus der Kauf-Mail', 'License key from your purchase email')}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn block" data-lic="act">${T('Freischalten', 'Unlock')}</button><div class="lic-err" id="lic-err"></div></div>`;
     const logo = `<div class="sp-logo">${icon('benchbb')}</div>`;
-    gcEvent(kind === 'locked' ? 'test-vorbei' : kind === 'welcome' || kind === 'invite' ? 'app-geoeffnet' : 'kaufen-angesehen');
+    gcEvent(kind === 'ended' ? 'test-vorbei' : kind === 'welcome' || kind === 'invite' ? 'app-geoeffnet' : 'kaufen-angesehen');
     if (kind === 'invite') {
       const n = Fr.st().pendingName;
       ov.innerHTML = `<div class="lic-box">${logo}
@@ -5637,20 +5704,21 @@ const Lic = {
       <div class="lic-h">${T('Willkommen!', 'Welcome!')}</div>
       <div class="lic-p">${T('Wie dürfen wir dich nennen?', 'What should we call you?')}</div>
       <input class="f" id="lic-name" placeholder="${T('Dein Vorname', 'Your first name')}" autocomplete="given-name" maxlength="30">
-      <div class="lic-p small">${T(`Du kannst die App ${LIC_CFG.trialHours / 24} Tage lang kostenlos und ohne Einschränkungen testen. Danach schaltest du sie mit einem Einmalkauf für ${LIC_CFG.price} dauerhaft frei – kein Abo.`, `You can try the app free with no limits for ${LIC_CFG.trialHours / 24} days. Then unlock it for good with a one-time purchase of ${LIC_CFG.price} – no subscription.`)}</div>
-      <button class="btn primary block" data-lic="start">${T('Test starten', 'Start trial')}</button>
+      <div class="lic-p small">${T(`Die App ist kostenlos. Die ersten ${LIC_CFG.trialHours / 24} Tage bekommst du zusätzlich alle Pro-Funktionen gratis. Danach trainierst du kostenlos weiter oder schaltest Pro einmalig für ${LIC_CFG.price} frei – kein Abo.`, `The app is free. For the first ${LIC_CFG.trialHours / 24} days you also get all Pro features for free. After that, keep training for free or unlock Pro once for ${LIC_CFG.price} – no subscription.`)}</div>
+      <button class="btn primary block" data-lic="start">${T('Los geht’s', 'Let’s go')}</button>
       <details class="lic-have"${haveKey ? ' open' : ''}><summary>${T('Ich habe schon einen Lizenzcode', 'I already have a license key')}</summary>${keyForm}</details></div>`;
-    else if (kind === 'locked') ov.innerHTML = `<div class="lic-box">${logo}
-      <div class="lic-h">${T('Deine Testphase ist vorbei', 'Your trial has ended')}</div>
-      <div class="lic-p">${T(`Schalte die App mit einem Einmalkauf für ${LIC_CFG.price} dauerhaft frei. Alle deine Einträge bleiben erhalten.`, `Unlock the app for good with a one-time purchase of ${LIC_CFG.price}. All your entries are kept.`)}</div>
-      <button class="btn primary block" data-lic="buy">${T(`Jetzt kaufen – ${LIC_CFG.price}`, `Buy now – ${LIC_CFG.price}`)}</button>
-      <div class="lic-p small">${T('Nach dem Kauf bekommst du einen Lizenzcode per E-Mail:', 'After purchase you get a license key by email:')}</div>
-      ${keyForm}
-      <button class="linkbtn small" data-act="backup-file" style="margin-top:14px">${T('Backup meiner Daten sichern', 'Back up my data')}</button></div>`;
+    else if (kind === 'ended') ov.innerHTML = `<div class="lic-box">${logo}
+      <div class="lic-h">${T('Deine Pro-Testphase ist vorbei', 'Your Pro trial has ended')}</div>
+      <div class="lic-p">${T('Die App bleibt für dich <b>kostenlos</b>: Sätze eintragen, letztes Mal &amp; Ziel, Verlauf, Kalender, bis zu 5 eigene Routinen und alle Übungen mit Animation.', 'The app stays <b>free</b> for you: log sets, last time &amp; target, history, calendar, up to 5 own routines and all exercises with animation.')}</div>
+      ${proList()}
+      <button class="btn primary block" data-lic="buy">${T(`Pro freischalten – ${LIC_CFG.price}`, `Unlock Pro – ${LIC_CFG.price}`)}</button>
+      <button class="btn block" data-lic="free" style="margin-top:10px">${T('Kostenlos weiter trainieren', 'Keep training for free')}</button>
+      <details class="lic-have"><summary>${T('Ich habe schon einen Lizenzcode', 'I already have a license key')}</summary>${keyForm}</details></div>`;
     else ov.innerHTML = `<div class="lic-box">${logo}
-      <div class="lic-h">${T('App freischalten', 'Unlock the app')}</div>
-      <div class="lic-p">${this.inTrial() ? T(`Testphase: ${this.fmtLeft()}.`, `Trial: ${this.fmtLeft()}.`) + ' ' : ''}${T(`Einmalkauf für ${LIC_CFG.price}, kein Abo.`, `One-time purchase of ${LIC_CFG.price}, no subscription.`)}</div>
-      <button class="btn primary block" data-lic="buy">${T(`Jetzt kaufen – ${LIC_CFG.price}`, `Buy now – ${LIC_CFG.price}`)}</button>
+      <div class="lic-h">${feat ? '🔒 ' + feat : T('Pro freischalten', 'Unlock Pro')}</div>
+      <div class="lic-p">${feat ? T('Das ist eine Pro-Funktion. ', 'This is a Pro feature. ') : ''}${this.inTrial() ? T(`Pro-Test: ${this.fmtLeft()}.`, `Pro trial: ${this.fmtLeft()}.`) + ' ' : ''}${T(`Einmalkauf für ${LIC_CFG.price}, kein Abo.`, `One-time purchase of ${LIC_CFG.price}, no subscription.`)}</div>
+      ${proList()}
+      <button class="btn primary block" data-lic="buy">${T(`Pro freischalten – ${LIC_CFG.price}`, `Unlock Pro – ${LIC_CFG.price}`)}</button>
       ${keyForm}
       <button class="btn block" data-lic="close" style="margin-top:10px">${T('Später', 'Later')}</button></div>`;
     ov.addEventListener('click', async e => {
@@ -5665,6 +5733,7 @@ const Lic = {
       }
       if (a === 'invnew') { this._inv = true; ov.remove(); return this.gate(); }
       if (a === 'close') return ov.remove();
+      if (a === 'free') { this.st.endSeen = 1; this.save(); ov.remove(); render(); return; }
       if (a === 'start') {
         const n = (ov.querySelector('#lic-name').value || '').trim().slice(0, 30);
         if (n) { PREF.name = n; savePrefs(); }
@@ -5689,16 +5758,18 @@ const Lic = {
     if (this.unlocked()) return;
     // Einladungslink im Browser geöffnet: Kunden mit installierter App zum Home-Bildschirm schicken statt zum Kauf
     if (!this._inv && !IS_INSTALLED && Fr.st().pending) return this.overlay('invite');
-    if (want) return this.overlay(!this.st.trialStart ? 'welcome' : this.left() <= 0 ? 'locked' : 'unlock', true);
+    if (want) return this.overlay(!this.st.trialStart ? 'welcome' : 'unlock', true);
     if (!this.st.trialStart) return this.overlay('welcome');
-    if (this.left() <= 0) return this.overlay('locked');
+    if (this.left() <= 0) { if (!this.st.endSeen && !document.getElementById('lic-ov')) { this.overlay('ended'); render(); } return; }
     clearTimeout(this._t); this._t = setTimeout(() => this.gate(), Math.min(this.left() + 500, 2 ** 31 - 1));
   },
   banner() {
-    if (!this.inTrial()) return;
+    if (this.unlocked() || !this.st.trialStart) return;
     const m = document.getElementById('main'); if (!m) return;
+    if (!this.inTrial() && PRO_TABS[S.tab]) return;
     const d = document.createElement('button'); d.className = 'lic-bar'; d.dataset.licopen = '1';
-    d.innerHTML = `<span>⏳ ${T('Testphase', 'Trial')} · ${this.fmtLeft()}</span><b>${T('Freischalten', 'Unlock')}</b>`;
+    d.innerHTML = this.inTrial() ? `<span>⏳ ${T('Pro-Test', 'Pro trial')} · ${this.fmtLeft()}</span><b>${T('Pro sichern', 'Get Pro')}</b>`
+      : `<span>${T('Kostenlose Version', 'Free version')}</span><b>${T('Pro freischalten', 'Unlock Pro')}</b>`;
     m.prepend(d);
   },
   settingsHTML() {
@@ -5706,7 +5777,7 @@ const Lic = {
       ? `<label class="lab">${T('Lizenz', 'License')}</label><div class="small muted">✅ ${T('Freigeschaltet', 'Unlocked')} · ${esc(this.st.key.slice(0, 8))}…</div>
         <button class="btn block" data-licoff="1" style="margin-top:8px">${T('Dieses Gerät abmelden', 'Sign out this device')}</button>
         <div class="small muted" style="margin-top:6px">${T('Gibt eine deiner 3 Aktivierungen frei, z. B. vor einem Handywechsel. Deine Einträge bleiben erhalten.', 'Frees one of your 3 activations, e.g. before switching phones. Your entries are kept.')}</div>`
-      : `<label class="lab">${T('Lizenz', 'License')}</label><button class="btn block" data-licopen="1">${T('App freischalten', 'Unlock the app')}${this.inTrial() ? ' · ' + this.fmtLeft() : ''}</button>`;
+      : `<label class="lab">${T('Lizenz', 'License')}</label><button class="btn block" data-licopen="1">${T('Pro freischalten', 'Unlock Pro')}${this.inTrial() ? ' · ' + T('Test ', 'trial ') + this.fmtLeft() : ''}</button>`;
   }
 };
 document.addEventListener('click', async e => {
