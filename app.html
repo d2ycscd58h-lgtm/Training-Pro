@@ -5092,7 +5092,7 @@ const Rest = {
       d.className = 'show done'; d.innerHTML = `<div class="rrow"><span class="rt">0:00</span><span class="rl"><b>${tx('Pause vorbei', 'Rest over')}</b><br>${tx('Weiter mit dem nächsten Satz 💪', 'On to the next set 💪')}</span><button class="rb" data-rest="x">OK</button></div>`;
       if (!late && !document.hidden) this.signal(); this.doneT = setTimeout(() => { if (!this.st) { d.className = ''; document.body.classList.remove('rest-on'); } }, 6000); return; }
     d.className = 'show'; const pct = Math.max(0, Math.min(100, left / st.dur * 100));
-    if (!d.querySelector('.rt') || d.classList.contains('done')) d.innerHTML = `<div class="rrow"><span class="rt"></span><span class="rl">${tx('Pause', 'Rest')}</span><button class="rb" data-rest="-15">−15</button><button class="rb" data-rest="15">+15</button><button class="rb" data-rest="x" aria-label="${tx('Pause beenden', 'End rest')}">✕</button></div><div class="rbar"><i></i></div>`;
+    if (!d.querySelector('.rbar')) d.innerHTML = `<div class="rrow"><span class="rt"></span><span class="rl">${tx('Pause', 'Rest')}</span><button class="rb" data-rest="-15">−15</button><button class="rb" data-rest="15">+15</button><button class="rb" data-rest="x" aria-label="${tx('Pause beenden', 'End rest')}">✕</button></div><div class="rbar"><i></i></div>`;
     d.querySelector('.rt').textContent = fmtRest(left); d.querySelector('.rbar i').style.width = pct + '%'; },
 };
 if (window.visualViewport) ['resize', 'scroll'].forEach(t => visualViewport.addEventListener(t, () => Rest.place()));
