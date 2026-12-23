@@ -288,7 +288,8 @@
   .xa-cue b,.xa-ol li::marker{color:#ff9f0a}
   .xa-cue b{flex:none;width:21px;height:21px;border-radius:50%;background:#ff9f0a;color:#000 !important;display:grid;place-items:center;font-size:12px}
   .xa-bar{height:3px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
-  .xa-bar i{display:block;height:100%;background:var(--accent);width:0}
+  .xa-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+  .xsv .xm>*{animation:fadein .25s ease}
   .xa-ctl{display:flex;gap:6px;margin-top:8px}
   .xa-ctl button{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:600;font-size:13px}
   .xa-ctl button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -298,6 +299,10 @@
   .info-h{font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--muted);margin:10px 0 4px}
 
   @keyframes fadein{from{opacity:0}to{opacity:1}}
+  @keyframes sheetin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .modal-bg{animation:fadein .16s ease}.modal-bg>.modal{animation:sheetin .22s cubic-bezier(.2,.8,.2,1)}
+  .hday{content-visibility:auto;contain-intrinsic-size:auto 74px}
+  @media (prefers-reduced-motion:reduce){.modal-bg,.modal-bg>.modal,.info-bg{animation:none}}
   .tile.add{justify-content:center;color:var(--muted);border-style:dashed}
   .tile.add .plus{font-size:30px;line-height:1}
 
@@ -485,7 +490,7 @@
   .delta.up{color:var(--good-text)} .delta.down{color:var(--critical)}
 
   /* tabs */
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-bottom);z-index:20}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--safe-bottom);z-index:20}
   nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
   nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:11px;font-weight:500;color:var(--muted)}
   nav.tabs button.on{color:var(--accent)}
@@ -649,7 +654,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
-const fmtNum = n => n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString(LOC);
+let NFM = null, NFL = ''; // Zahlenformat wiederverwenden
+const fmtNum = n => { if (n == null) return '–'; if (NFL !== LOC) { NFM = new Intl.NumberFormat(LOC); NFL = LOC; } return NFM.format(Math.round(n * 10) / 10); };
 const norm = s => String(s || '').trim().toLowerCase();
 const e1rm = (w, r) => (r == null || r <= 0) ? null : (w == null || w <= 0 ? null : (r === 1 ? w : w * (1 + r / 30)));
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
@@ -664,7 +670,9 @@ const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate
 const keyDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const todayKey = () => dayKey(new Date());
 const shiftKey = (k, n) => { const d = keyDate(k); d.setDate(d.getDate() + n); return dayKey(d); };
-const fmtKey = (k, o) => keyDate(k).toLocaleDateString(LOC, o || { weekday: 'short', day: '2-digit', month: '2-digit', year: '2-digit' });
+const DTF = {}; // Datumsformate wiederverwenden (das Anlegen ist langsam)
+const fmtDate = (d, o) => { const q = LOC + JSON.stringify(o); return (DTF[q] || (DTF[q] = new Intl.DateTimeFormat(LOC, o))).format(d); };
+const fmtKey = (k, o) => fmtDate(keyDate(k), o || { weekday: 'short', day: '2-digit', month: '2-digit', year: '2-digit' });
 const relDay = k => { const t = todayKey(); if (k === t) return 'Heute'; if (k === shiftKey(t, -1)) return 'Gestern'; return fmtKey(k, { weekday: 'long' }); };
 const startOfWeekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dayKey(d); };
 const SV = {
@@ -2366,7 +2374,17 @@ const TABS = [
   ['friends', tx('Freunde', 'Friends'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2c2.3.1 4 1.6 4.7 4.3"/></svg>'],
   ['food', tx('Ernährung', 'Nutrition'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17.5 21V3c-2.2.9-3.5 3.6-3.5 7.5V14h3.5"/></svg>'],
 ];
+// Beim Neuzeichnen seitlich gescrollte Leisten stehen lassen und neue Ansichten kurz einblenden
+let lastView = null;
 function render() {
+  const v = [!!S.settings, S.tab, S.ex, !!S.redit, !!S.pick, !!S.cal, S.food || ''].join('|'), same = v === lastView, m = $('#main');
+  const keep = same ? [...m.querySelectorAll('.chips,.fd-pills,.rcards')].map(c => c.scrollLeft) : null;
+  render0();
+  if (same) m.querySelectorAll('.chips,.fd-pills,.rcards').forEach((c, i) => { if (keep[i]) c.scrollLeft = keep[i]; });
+  else if (lastView && m.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) m.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+  lastView = v;
+}
+function render0() {
   (S.custom || []).forEach(x => { if (x.cat === 'Aufwärmen') x.cat = 'Cardio'; });
   $('#tabs').innerHTML = TABS.map(([k, l, i]) => `<button data-act="tab" data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${i}${l}</button>`).join('');
   if (S.settings) { $('#hdr').innerHTML = `<button class="btn sm" data-act="settings-close" style="padding-left:6px">${SV.back} Einstellungen</button>`; $('#main').innerHTML = viewSettings(); return; }
@@ -2978,11 +2996,11 @@ function viewHistory() {
   if (!keys.length) h += `<div class="empty"><div class="big">${calIcon(todayKey(), 44)}</div>Hier erscheinen deine Trainingstage.</div>`;
   let month = '';
   keys.forEach(k => {
-    const mo = keyDate(k).toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
+    const mo = fmtDate(keyDate(k), { month: 'long', year: 'numeric' });
     if (mo !== month) { month = mo; h += `<h2>${esc(mo)}</h2>`; }
     const entries = S.days[k].entries.filter(e => validSets(e.sets).length);
     const open = S.openDay === k;
-    h += `<div class="card"><div class="row" data-act="open-day" data-k="${k}" style="cursor:pointer">
+    h += `<div class="card hday"><div class="row" data-act="open-day" data-k="${k}" style="cursor:pointer">
       <div class="grow"><div class="title">${esc(relDay(k))}${relDay(k).length > 10 ? '' : ', ' + fmtKey(k, { day: '2-digit', month: '2-digit' })}</div>
       <div class="small muted ellipsis">${(S.gyms || []).length > 1 ? '📍 ' + esc((gymById(dayGymId(k)) || {}).name || '') + ' · ' : ''}${(() => { const d = S.days[k]; return d.start && d.end && d.end > d.start ? '⏱ ' + fmtDur(d.end - d.start) + ' · ' : ''; })()}${entries.map(e => esc(dispName(e))).join(' · ')}</div></div><span class="muted">${open ? SV.up : SV.down}</span></div>`;
     if (open) {
@@ -3951,22 +3969,22 @@ const XA = (() => {
   }
   // Ablauf: s Start · 1 Bewegung A→B · u Umkehrpunkt · 2 zurück · z Pause
   function seg(X) { const c = X.o ? [1.4, 1, 2.8] : [2.8, 1, 1.6]; return [['s', 1.1], ['1', c[0]], ['u', c[1]], ['2', c[2]], ['z', .6]]; }
-  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const ease = x => .5 - Math.cos(Math.PI * x) / 2; // weicher Anlauf und Auslauf
   function at(X, t) {
     let acc = 0; const S = seg(X);
     for (const [ph, d] of S) { if (t < acc + d) { const u = (t - acc) / d; const v = ph === '1' ? ease(u) : ph === 'u' ? 1 : ph === '2' ? 1 - ease(u) : 0; return { ph, u, v }; } acc += d; }
     return { ph: 'z', u: 1, v: 0 };
   }
   const total = X => seg(X).reduce((a, s) => a + s[1], 0);
-  const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
   function mark(m, P, X) {
     if (!m) return '';
     const c = m[0], k = m.slice(1);
     if (c === '-') { const [a, b] = k.split(''), A = P[a], B = P[b], dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 4.5, ny = dx / l * 4.5;
-      const L = s => `<line class="xd" style="stroke-dasharray:none;stroke-width:1.8" x1="${(A[0] + s * nx).toFixed(1)}" y1="${(A[1] + s * ny).toFixed(1)}" x2="${(B[0] + s * nx).toFixed(1)}" y2="${(B[1] + s * ny).toFixed(1)}"/>`; return L(1) + L(-1); }
-    if (c === '=') { const [a, b] = k.split(''); return `<line class="xd" x1="4" x2="60" y1="${P[b][1].toFixed(1)}" y2="${P[b][1].toFixed(1)}"/><circle class="xh" cx="${P[a][0].toFixed(1)}" cy="${P[a][1].toFixed(1)}" r="5"/>`; }
-    if (c === '~') { const A = ends(X)[0][k], B = ends(X)[1][k]; return `<line class="xd" x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}"/><circle class="xh" cx="${P[k][0].toFixed(1)}" cy="${P[k][1].toFixed(1)}" r="5.5"/>`; }
-    if (P[m]) return `<circle class="xh" cx="${P[m][0].toFixed(1)}" cy="${P[m][1].toFixed(1)}" r="5.5"/><circle class="xhf" cx="${P[m][0].toFixed(1)}" cy="${P[m][1].toFixed(1)}" r="1.5"/>`;
+      const L = s => `<line class="xd" style="stroke-dasharray:none;stroke-width:1.8" x1="${(A[0] + s * nx).toFixed(2)}" y1="${(A[1] + s * ny).toFixed(2)}" x2="${(B[0] + s * nx).toFixed(2)}" y2="${(B[1] + s * ny).toFixed(2)}"/>`; return L(1) + L(-1); }
+    if (c === '=') { const [a, b] = k.split(''); return `<line class="xd" x1="4" x2="60" y1="${P[b][1].toFixed(2)}" y2="${P[b][1].toFixed(2)}"/><circle class="xh" cx="${P[a][0].toFixed(2)}" cy="${P[a][1].toFixed(2)}" r="5"/>`; }
+    if (c === '~') { const A = ends(X)[0][k], B = ends(X)[1][k]; return `<line class="xd" x1="${A[0].toFixed(2)}" y1="${A[1].toFixed(2)}" x2="${B[0].toFixed(2)}" y2="${B[1].toFixed(2)}"/><circle class="xh" cx="${P[k][0].toFixed(2)}" cy="${P[k][1].toFixed(2)}" r="5.5"/>`; }
+    if (P[m]) return `<circle class="xh" cx="${P[m][0].toFixed(2)}" cy="${P[m][1].toFixed(2)}" r="5.5"/><circle class="xhf" cx="${P[m][0].toFixed(2)}" cy="${P[m][1].toFixed(2)}" r="1.5"/>`;
     return '';
   }
   // Zwei-Gelenk-IK: Hand/Fuß folgt einer geraden Linie (z. B. Hantelweg), Ellbogen/Knie wird berechnet
@@ -3980,7 +3998,25 @@ const XA = (() => {
   const CH = { w: ['s', 'e', 'w', 'U', 'F'], f: ['p', 'k', 'f', 'Th', 'Sh'] };
   function ends(X) { return X._e || (X._e = [X.A, X.B].map(o => { const P = solve(o);
     if (o.hw) { const q = ik2(P.s, o.hw, LEN.U, LEN.F, cross(P.s, P.e, P.w) > 0 ? 1 : -1); P.e = q[0]; P.w = q[1]; } return P; })); }
-  function pose(X, v) {
+  // Gleichmäßiges Tempo: Kurz vor gestrecktem Arm/Bein klappt das Gelenk sonst ruckartig um. Der Weg wird deshalb
+  // nach der größten Gelenkbewegung abgetastet und so verteilt, dass kein Gelenk springt.
+  const JN = ['p', 's', 'h', 'k', 'f', 'e', 'w', 'k2', 'f2', 'e2', 'w2'], WN = 240;
+  function warp(X, v) {
+    if (X.st || v <= 0 || v >= 1) return v;
+    if (!X._w) { const W = [0]; let a = raw(X, 0);
+      for (let i = 1; i <= WN; i++) { const b = raw(X, i / WN); let m = 1e-5; for (const q of JN) if (a[q] && b[q]) m = Math.max(m, Math.hypot(b[q][0] - a[q][0], b[q][1] - a[q][1])); W.push(W[i - 1] + m); a = b; }
+      X._w = W.map(q => q / W[WN]); }
+    const W = X._w; let lo = 0, hi = WN; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (W[m] <= v) lo = m; else hi = m; }
+    return (lo + (v - W[lo]) / (W[hi] - W[lo] || 1)) / WN;
+  }
+  const pose = (X, v) => raw(X, warp(X, v));
+  // Bildausschnitt erweitern, falls Kopf, Hände oder Füße sonst abgeschnitten würden
+  function vbox(X) {
+    if (X._b) return X._b; const [x, y, w, h] = (X.vb || '0 0 64 62').split(' ').map(Number); let x0 = x, y0 = y, x1 = x + w, y1 = y + h;
+    for (let i = 0; i <= 12; i++) { const P = raw(X, i / 12); for (const q of JN) if (P[q]) { const m = q === 'h' ? 5 : q === 'w' && X.t ? 5 : 3; x0 = Math.min(x0, P[q][0] - m); x1 = Math.max(x1, P[q][0] + m); y0 = Math.min(y0, P[q][1] - m); y1 = Math.max(y1, P[q][1] + m); } }
+    return X._b = [x0, y0, x1 - x0, y1 - y0].map(q => +q.toFixed(1)).join(' ');
+  }
+  function raw(X, v) {
     const P = solve(blend(X.A, X.B, v)); P._v = v;
     const ikc = X.ik || ((X.A.hw || X.B.hw) ? 'w' : '');
     if (ikc && !X.A.fv) { const [PA, PB] = ends(X);
@@ -3988,18 +4024,21 @@ const XA = (() => {
         const cA = cross(PA[s], PA[m], PA[e]), cB = cross(PB[s], PB[m], PB[e]), side = (Math.abs(cB) > Math.abs(cA) ? cB : cA) > 0 ? 1 : -1;
         const tg = [PA[e][0] + (PB[e][0] - PA[e][0]) * v, PA[e][1] + (PB[e][1] - PA[e][1]) * v];
         const r = ik2(P[s], tg, LEN[l1], LEN[l2], side); P[m] = r[0]; P[e] = r[1]; } }
+    if (X.fl) for (const [k, f] of [['k', 'f'], ['k2', 'f2']]) if (P[k]) { // Füße und Knie bleiben über dem Boden
+      P[k][1] = Math.min(P[k][1], X.fl - 1.5); if (P[f][1] > X.fl) { const dy = X.fl - P[k][1]; P[f] = [P[k][0] + Math.sqrt(LEN.Sh * LEN.Sh - dy * dy), X.fl]; } }
     return P;
   }
-  const seg2 = (a, b, w, cls) => `<line class="fg${cls || ''}" style="stroke-width:${w}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
-  const dot = (p, r) => `<circle class="hd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`;
+  const seg2 = (a, b, w, cls) => `<line class="fg${cls || ''}" style="stroke-width:${w}" x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}"/>`;
+  const dot = (p, r) => `<circle class="hd" cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${r}"/>`;
   function foot(P, k, f, X) {
     if (X.nf || !P[k] || !P[f]) return '';
+    if (X.toe) return seg2(P[f], X.toe, 3); // Zehen bleiben stehen, Ferse hebt sich
     const a = X.ft != null ? rad(X.ft) : Math.atan2(P[f][1] - P[k][1], P[f][0] - P[k][0]) - Math.PI / 2;
     return seg2(P[f], [P[f][0] + Math.cos(a) * 4.2, P[f][1] + Math.sin(a) * 4.2], 3);
   }
   const leg = (P, k, f, X) => P[k] ? seg2(P.p, P[k], 5.2) + seg2(P[k], P[f], 4.2) + foot(P, k, f, X) : '';
   const arm = (P, e, w, S) => P[e] ? seg2(S || P.s, P[e], 5.6, ' ol') + seg2(P[e], P[w], 4.9, ' ol') + seg2(S || P.s, P[e], 4.2) + seg2(P[e], P[w], 3.5) + dot(P[w], 2.1) : '';
-  function svg(X, v, cue) {
+  function parts(X, v, cue) {
     const P = pose(X, v), fv = X.A.fv;
     let tool = X.t ? X.t(P) : '', tb = '', tf = '';
     if (tool && typeof tool === 'object') { tb = tool.b || ''; tf = tool.f || ''; } else if (X.back) tb = tool; else tf = tool || '';
@@ -4014,10 +4053,23 @@ const XA = (() => {
       body = `<g class="b2">${leg(P, 'k2', 'f2', X)}${arm(P, 'e2', 'w2')}</g>` + tb + leg(P, 'k', 'f', X) + seg2(P.p, P.s, 7.2) + head + arm(P, 'e', 'w');
       tb = '';
     }
-    return `<svg viewBox="${X.vb || '0 0 64 62'}" class="xsv">${X.eq || ''}${tb}${body}${tf}${cue ? mark(cue[3], P, X) : ''}</svg>`;
+    return [(X.eq || '') + tb + body + tf, cue ? mark(cue[3], P, X) : ''];
+  }
+  const svg = (X, v, cue) => { const [a, b] = parts(X, v, cue); return `<svg viewBox="${vbox(X)}" class="xsv">${a}${b}</svg>`; };
+  // Nur geänderte Werte ins Bild schreiben, statt es 60-mal pro Sekunde neu aufzubauen
+  function patch(g, html, key) {
+    const tags = html.match(/<[a-z][^>]*>/g) || [], names = tags.map(t => t.slice(1, t.search(/[\s>\/]/))).join();
+    if (g._n !== names || g._k !== key) { g.innerHTML = html; g._e = g.querySelectorAll('*'); g._n = names; g._k = key; g._t = tags; return; }
+    for (let i = 0; i < tags.length; i++) { if (tags[i] === g._t[i]) continue; const e = g._e[i];
+      for (const m of tags[i].matchAll(/([\w-]+)="([^"]*)"/g)) if (e.getAttribute(m[1]) !== m[2]) e.setAttribute(m[1], m[2]); }
+    g._t = tags;
+  }
+  function draw(host, X, v, cue, key) {
+    if (!host._g) { host.innerHTML = `<svg viewBox="${vbox(X)}" class="xsv"><g></g><g class="xm"></g></svg>`; host._g = host.querySelectorAll('g'); }
+    const [a, b] = parts(X, v, cue); patch(host._g[0], a, 0); patch(host._g[1], b, key);
   }
   // ---- Geräte-Bausteine ----
-  const f1 = n => (+n).toFixed(1);
+  const f1 = n => (+n).toFixed(2);
   const G = {
     gr: (y = 58) => `<line class="gr" x1="3" y1="${y}" x2="61" y2="${y}"/>`,
     ln: (...p) => `<polyline class="eq" points="${p.map(q => q.map(f1).join(',')).join(' ')}"/>`,
@@ -4034,7 +4086,7 @@ const XA = (() => {
     pad: (x, y, w, h) => `<rect class="eq" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`,
     post: (x, y1 = 2, y2 = 58) => G.ln([x, y1], [x, y2])
   };
-  return { solve, blend, at, total, svg, G, seg, pose };
+  return { solve, blend, at, total, svg, draw, G, seg, pose };
 })();
 
 const EXA = (() => {
@@ -4176,7 +4228,7 @@ const EXA = {
         ['2', 'Hochdrücken, Hüfte nicht durchhängen', 'Push up, don\'t let the hips sag', 'p']],
     g: ['Hände etwas breiter als schulterbreit, unter den Schultern. Füße hüftbreit.', 'Hands slightly wider than shoulder-width, under the shoulders. Feet hip-width.'] },
   pullover: { eq: XG.gr() + XG.bench(10, 30, 46), t: T_.db,
-    A: { r: 'p', at: [38, 48], T: 175, N: 175, Th: 10, Sh: 95, U: -90, F: -90 }, B: { r: 'p', at: [38, 48], T: 175, N: 175, Th: 10, Sh: 95, U: -195, F: -190 },
+    A: { r: 'p', at: [38, 48], T: 175, N: 175, Th: -14, Sh: 92, U: -90, F: -90 }, B: { r: 'p', at: [38, 48], T: 175, N: 175, Th: -14, Sh: 92, U: -195, F: -190 },
     c: [['s', 'Schultern quer auf der Bank, Hantel über der Brust', 'Shoulders across the bench, dumbbell over the chest', 's'],
         ['1', 'Arme gestreckt hinter den Kopf senken', 'Lower straight arms behind the head', '~w'],
         ['u', 'Hüfte bleibt tief, Dehnung spüren', 'Hips stay low, feel the stretch', 'p'],
@@ -4345,14 +4397,14 @@ Object.assign(EXA, {
         ['2', 'Kein Hohlkreuz', 'Don\'t arch the lower back', '-sp']],
     g: ['Griff knapp breiter als schulterbreit, Unterarme senkrecht. Füße hüftbreit.', 'Grip just wider than shoulder-width, forearms vertical. Feet hip-width.'] },
   ohpdb: { eq: E.seatB, t: T_.db, o: 1,
-    A: SEAT({ U: 100, F: -88 }), B: SEAT({ U: -88, F: -90 }),
+    A: SEAT({ U: 82, F: -78 }), B: SEAT({ U: -88, F: -90 }),
     c: [['s', 'Rücken am Polster, Hanteln auf Schulterhöhe', 'Back on the pad, dumbbells at shoulder height', 'w'],
         ['1', 'Nach oben drücken, ausatmen', 'Press up, breathe out', '~w'],
         ['u', 'Arme fast gestreckt, nicht durchdrücken', 'Arms almost straight, don\'t lock out', 'e'],
         ['2', 'Langsam bis auf Ohrhöhe ablassen', 'Lower slowly to ear height', '~w']],
     g: ['Handflächen nach vorn, Hanteln etwas breiter als schulterbreit. Füße fest am Boden.', 'Palms facing forward, dumbbells slightly wider than shoulders. Feet planted.'] },
   arnold: { eq: E.seatB, t: T_.db, o: 1,
-    A: SEAT({ U: 75, F: -100 }), B: SEAT({ U: -88, F: -90 }),
+    A: SEAT({ U: 75, F: -82 }), B: SEAT({ U: -88, F: -90 }),
     c: [['s', 'Hanteln vor den Schultern, Handflächen zu dir', 'Dumbbells in front of the shoulders, palms facing you', 'w'],
         ['1', 'Beim Hochdrücken nach außen drehen', 'Rotate outwards while pressing up', '~w'],
         ['u', 'Oben Handflächen nach vorn', 'Palms facing forward at the top', 'w'],
@@ -4394,7 +4446,7 @@ Object.assign(EXA, {
         ['2', 'Langsam senken', 'Lower slowly', '~w']],
     g: ['Handflächen zueinander, Arme leicht gebeugt. Füße hüftbreit, Knie gebeugt.', 'Palms facing each other, arms slightly bent. Feet hip-width, knees bent.'] },
   uprightrow: { eq: E.gr, t: T_.barS, o: 1,
-    A: ST({ U: 92, F: 90 }), B: ST({ U: -25, F: 155 }),
+    A: ST({ U: 88, F: 92 }), B: ST({ U: -25, F: 130 }),
     c: [['s', 'Stange dicht vor dem Körper', 'Bar close in front of the body', 'w'],
         ['1', 'Ellbogen führen nach oben', 'Lead upwards with the elbows', 'e'],
         ['u', 'Bis Brusthöhe, nicht höher', 'To chest height, no higher', '~w'],
@@ -4558,8 +4610,8 @@ Object.assign(EXA, {
         ['u', 'Oben aufrecht stehen', 'Stand tall at the top', '-sp'],
         ['2', 'Kontrolliert wieder absteigen', 'Step down under control', 'f2']],
     g: ['Box etwa kniehoch, Fuß komplett drauf. Füße hüftbreit.', 'Box about knee height, whole foot on it. Feet hip-width.'] },
-  calf: { eq: XG.gr() + XG.pad(22, 56, 18, 2), o: 1,
-    A: ST({ at: [30, 56], U: 92, F: 90 }), B: ST({ at: [30, 51], U: 92, F: 90 }),
+  calf: { eq: XG.gr() + XG.pad(31, 55, 12, 3), o: 1, toe: [34.4, 53.6],
+    A: ST({ at: [30, 54.6], U: 92, F: 90 }), B: ST({ at: [30.8, 49], U: 92, F: 90 }),
     c: [['s', 'Fußballen auf der Kante, Fersen tief', 'Balls of the feet on the edge, heels low', 'f'],
         ['1', 'So hoch wie möglich auf die Zehen', 'Rise as high as possible onto the toes', 'f'],
         ['u', 'Oben 1 Sekunde halten', 'Hold for 1 second at the top', 'f'],
@@ -4700,7 +4752,7 @@ Object.assign(EXA, {
         ['u', 'Rücken gerade, kein Hohlkreuz', 'Back straight, no arching', '-sp'],
         ['2', 'Mit dem Bauch zurückziehen', 'Pull back with the abs', 'p']],
     g: ['Knie hüftbreit, Hände schulterbreit an den Griffen.', 'Knees hip-width, hands shoulder-width on the handles.'] },
-  mountain: { eq: E.gr, o: 1,
+  mountain: { eq: E.gr, o: 1, fl: 56,
     A: { r: 'w', at: [16, 56], F: 90, U: 90, T: -153, N: -165, Th: 27, Sh: 27, Th2: 160, Sh2: 40 }, B: { r: 'w', at: [16, 56], F: 90, U: 90, T: -153, N: -165, Th: 160, Sh: 40, Th2: 27, Sh2: 27 },
     c: [['s', 'Liegestützposition, Hände unter den Schultern', 'Push-up position, hands under the shoulders', 'w'],
         ['1', 'Knie zügig zur Brust', 'Drive the knee quickly to the chest', 'k'],
@@ -4772,19 +4824,19 @@ const XA_UI = (() => {
     const el = root.querySelector('[data-xa]'); if (!el) return;
     const X = EXA[el.dataset.xa], TOT = XA.total(X), lis = root.querySelectorAll('.xa-ol li');
     const st = el.querySelector('.xa-st'), ph = el.querySelector('.xa-ph'), cueEl = el.querySelector('.xa-cue'), bar = el.querySelector('.xa-bar i');
-    let t = 0, speed = .6, run = true, last = 0, lastI = -2;
+    let t = .7, speed = .6, run = true, last = 0, lastI = -2, lastT = -1, lastPh = '';
     function draw() {
       const s = XA.at(X, t), cs = X.c.filter(c => c[0] === s.ph);
       const cue = cs.length ? cs[Math.min(cs.length - 1, Math.floor(s.u * cs.length))] : null, i = cue ? X.c.indexOf(cue) : -1;
-      st.innerHTML = XA.svg(X, s.v, cue);
-      ph.textContent = X.st ? HOLD[L] : (X.o ? PHO : PH)[L][s.ph];
+      XA.draw(st, X, s.v, cue, i);
+      if (s.ph !== lastPh) { ph.textContent = X.st ? HOLD[L] : (X.o ? PHO : PH)[L][s.ph]; lastPh = s.ph; }
       if (i !== lastI) { cueEl.innerHTML = cue ? `<b>${i + 1}</b><span>${esc(cue[1 + L])}</span>` : ''; lis.forEach((li, j) => li.classList.toggle('on', j === i)); lastI = i; }
-      bar.style.width = (t / TOT * 100).toFixed(1) + '%';
+      bar.style.transform = `scaleX(${(t / TOT).toFixed(4)})`;
     }
     function loop(ts) {
       if (!el.isConnected) return;
       if (run && last) t = (t + Math.min(.1, (ts - last) / 1000) * speed) % TOT;
-      last = ts; draw(); requestAnimationFrame(loop);
+      last = ts; if (t !== lastT) { lastT = t; draw(); } requestAnimationFrame(loop);
     }
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-x]'); if (!b) return; e.stopPropagation();
