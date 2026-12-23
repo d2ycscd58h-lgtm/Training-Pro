@@ -427,4 +427,67 @@ ARTICLES_EN = [
 <h2>Bottom line</h2>
 <p>A bigger bench press rarely comes from a trick. It comes from many similar, clean sessions. Press twice a week, keep your technique consistent and add reps first, then weight. Write every set down in your workout log, and next time you will know exactly which number to beat.</p>
 '''},
+    {'slug': 'how-to-train-your-back', 'de': 'ruecken-trainieren', 'title': 'How to Train Your Back at the Gym: The Best Exercises for a Strong Back', 'desc': 'Back workout at the gym: which exercises build width and thickness, how many sets make sense, and a ready-made back workout to follow.', 'cat': 'Exercises', 'min': 6, 'date': '2026-12-23', 'body': '''<p>The back is the largest muscle group in your upper body – yet it often gets neglected because you cannot see it in the mirror. A strong back keeps you upright, stabilizes you during squats and bench press and balances out all the pressing. In this guide you will learn which exercises are really worth it and how to put them together into a sensible back workout.</p>
+<h2>Which muscles make up the back?</h2>
+<p>“The back” consists of several muscles with different jobs. For choosing exercises, a rough split is enough:</p>
+<ul>
+<li><b>Lats (latissimus dorsi):</b> pull the arm down and back toward the body. They create the V-shape.</li>
+<li><b>Upper back (traps, rhomboids, rear delts):</b> pull the shoulder blades together and back. They make the back look thick and help your posture.</li>
+<li><b>Lower back (spinal erectors):</b> keep your spine straight when you bend forward or lift heavy.</li>
+</ul>
+<p>A good back workout covers all three areas. The easiest way is two pulling directions: <b>vertical pulls</b> (from above down) and <b>horizontal pulls</b> (from the front toward your body) – plus one exercise for the lower back.</p>
+<h2>The best back exercises</h2>
+<h3>Vertical pulls: for width</h3>
+<ul>
+<li>[[pullup]] – the classic. If you cannot do clean reps yet, start with [[assistpullup]] or a resistance band.</li>
+<li>[[latpull]] – easy to progress in small steps and ideal for beginners. Variations like [[latunder]] or [[latnarrow]] add variety.</li>
+<li>[[straightarm]] – isolates the lats, good as a second exercise at the end.</li>
+</ul>
+<h3>Horizontal pulls: for thickness</h3>
+<ul>
+<li>[[cablerow]] – constant tension through the whole movement and easy to learn.</li>
+<li>[[dbrow]] – trains each side on its own and reveals differences between left and right.</li>
+<li>[[tbarrow]] or [[machinerow]] – let you go heavy without your lower back having to hold much.</li>
+<li>[[facepull]] and [[reversefly]] – for the upper back and rear delts, good for your posture.</li>
+</ul>
+<h3>Lower back</h3>
+<ul>
+<li>[[backext]] – an easy start, controlled and with little weight.</li>
+<li>[[rdl]] and [[deadlift]] – train the lower back together with glutes and hamstrings. Clean technique matters more than the weight here.</li>
+</ul>
+<h2>Technique: feel your back instead of your arms</h2>
+<p>Many people mostly feel their biceps during back training. These cues help:</p>
+<ul>
+<li><b>Pull with your elbows:</b> Imagine your hands are just hooks. The movement comes from the elbows travelling down or back.</li>
+<li><b>Shoulder blades first:</b> At the start, pull your shoulders slightly down and back before your arms bend.</li>
+<li><b>Pause briefly:</b> Hold for one second at the end of each rep instead of just swinging the weight.</li>
+<li><b>Lower slowly:</b> Let the weight return under control and straighten your arms fully so the muscle works through its whole length.</li>
+<li><b>Neutral spine:</b> In bent-over exercises your spine stays neutral. If it rounds, the weight is too heavy.</li>
+</ul>
+<h2>How many sets and reps?</h2>
+<p>For muscle growth, 8–12 reps per set is a good range; for heavy pulls like barbell rows, 6–8 works too. How many sets you need per week depends on your training level – beginners progress well with a few hard sets. Read more in <a href="/en/guides/how-many-sets-per-muscle-per-week.html">How many sets per muscle per week?</a>. Ideally, spread the sets across two sessions per week.</p>
+<h2>Example: a back workout to follow</h2>
+<p>This session works as a back day or as the pulling part of an upper/lower or push pull legs plan:</p>
+<table>
+<tr><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
+<tr><td>[[latpull]] or [[pullup]]</td><td>3</td><td>6–10</td></tr>
+<tr><td>[[cablerow]]</td><td>3</td><td>8–12</td></tr>
+<tr><td>[[dbrow]]</td><td>2</td><td>8–12 per side</td></tr>
+<tr><td>[[facepull]]</td><td>2</td><td>12–15</td></tr>
+<tr><td>[[backext]]</td><td>2</td><td>10–15</td></tr>
+</table>
+<p>Warm up briefly beforehand and do one or two light sets before the first exercise – the guide on <a href="/en/guides/how-to-warm-up-for-lifting.html">how to warm up for lifting</a> explains how.</p>
+<h2>How to get stronger</h2>
+<p>Stick with the same exercises for a few weeks and try to get one more rep or a little more weight each time. Once you reach the top of the rep range in every set, increase the weight. That is <a href="/en/guides/progressive-overload.html">progressive overload</a> – and it only works if you know what you did last time. A workout log does the remembering for you.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Too much momentum:</b> Rocking your torso during rows mostly trains your ego.</li>
+<li><b>Half reps:</b> Not fully straightening your arms at the top or front wastes training stimulus.</li>
+<li><b>Only lat pulldowns:</b> Without a rowing movement your back lacks thickness and your shoulders lack balance.</li>
+<li><b>Forgetting the lower back:</b> One exercise for it belongs in every training week.</li>
+</ul>
+<p>If you have back pain: training is no substitute for seeing a doctor. If pain shows up during training or does not go away, have the cause checked before you continue.</p>
+<h2>Bottom line</h2>
+<p>A strong back does not need ten exercises. One vertical pull, one row, something for the upper back and one exercise for the lower back are plenty. Do them cleanly, train your back twice a week and write down every set – then you will see in black and white how you are getting stronger.</p>
+'''},
 ]

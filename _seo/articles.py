@@ -428,4 +428,67 @@ ARTICLES = [
 <h2>Fazit</h2>
 <p>Mehr Gewicht beim Bankdrücken kommt selten durch einen Trick, sondern durch viele ähnliche, saubere Einheiten. Drücke zweimal pro Woche, halte die Technik gleich und steigere erst die Wiederholungen, dann das Gewicht. Schreib jeden Satz in dein Trainingstagebuch – dann weißt du beim nächsten Mal genau, welche Zahl du schlagen willst.</p>
 '''},
+    {'slug': 'ruecken-trainieren', 'title': 'Rücken trainieren im Fitnessstudio: Die besten Übungen für einen starken Rücken', 'desc': 'Rücken trainieren im Gym: welche Übungen breit und dick machen, wie viele Sätze sinnvoll sind und ein fertiges Rückentraining zum Nachmachen.', 'cat': 'Übungen', 'min': 6, 'date': '2026-12-23', 'body': '''<p>Der Rücken ist die größte Muskelgruppe im Oberkörper – und trotzdem wird er oft stiefmütterlich behandelt, weil man ihn im Spiegel nicht sieht. Dabei sorgt ein kräftiger Rücken für eine aufrechte Haltung, stabilisiert dich bei Kniebeugen und Bankdrücken und gleicht das viele Drücken aus. In diesem Artikel erfährst du, welche Übungen sich wirklich lohnen und wie du sie zu einem sinnvollen Rückentraining zusammenstellst.</p>
+<h2>Welche Muskeln gehören zum Rücken?</h2>
+<p>„Der Rücken“ besteht aus mehreren Muskeln, die unterschiedliche Aufgaben haben. Für die Übungsauswahl reicht eine grobe Einteilung:</p>
+<ul>
+<li><b>Großer Rückenmuskel (Latissimus):</b> zieht den Arm von oben nach unten und nach hinten an den Körper. Er sorgt für die V-Form.</li>
+<li><b>Oberer Rücken (Trapez, Rautenmuskeln, hintere Schulter):</b> zieht die Schulterblätter zusammen und nach hinten. Er macht den Rücken „dick“ und hilft bei der Haltung.</li>
+<li><b>Unterer Rücken (Rückenstrecker):</b> hält die Wirbelsäule gerade, wenn du dich nach vorne beugst oder schwer hebst.</li>
+</ul>
+<p>Ein gutes Rückentraining deckt alle drei Bereiche ab. Das gelingt am einfachsten mit zwei Bewegungsrichtungen: <b>vertikal ziehen</b> (von oben nach unten) und <b>horizontal ziehen</b> (von vorne zum Körper) – plus eine Übung für den unteren Rücken.</p>
+<h2>Die besten Übungen für den Rücken</h2>
+<h3>Vertikal ziehen: für die Breite</h3>
+<ul>
+<li>[[pullup]] – der Klassiker. Wer noch keine sauberen Wiederholungen schafft, startet mit [[assistpullup]] oder einem Gummiband.</li>
+<li>[[latpull]] – lässt sich in kleinen Schritten steigern und ist ideal für Einsteiger. Varianten wie [[latunder]] oder [[latnarrow]] bringen Abwechslung.</li>
+<li>[[straightarm]] – isoliert den Latissimus, gut als zweite Übung am Ende.</li>
+</ul>
+<h3>Horizontal ziehen: für die Dicke</h3>
+<ul>
+<li>[[cablerow]] – gleichmäßiger Widerstand über die ganze Bewegung, leicht zu lernen.</li>
+<li>[[dbrow]] – trainiert jede Seite einzeln und deckt Unterschiede zwischen links und rechts auf.</li>
+<li>[[tbarrow]] oder [[machinerow]] – erlauben schwere Gewichte, ohne dass der untere Rücken viel halten muss.</li>
+<li>[[facepull]] und [[reversefly]] – für den oberen Rücken und die hintere Schulter, gut für die Haltung.</li>
+</ul>
+<h3>Unterer Rücken</h3>
+<ul>
+<li>[[backext]] – einfacher Einstieg, kontrolliert und mit wenig Gewicht.</li>
+<li>[[rdl]] und [[deadlift]] – trainieren den unteren Rücken zusammen mit Po und Beinbeuger. Hier ist saubere Technik wichtiger als das Gewicht.</li>
+</ul>
+<h2>Technik: So spürst du den Rücken statt der Arme</h2>
+<p>Viele merken beim Rückentraining vor allem den Bizeps. Diese Hinweise helfen:</p>
+<ul>
+<li><b>Mit den Ellbogen ziehen:</b> Stell dir vor, deine Hände sind nur Haken. Die Bewegung kommt aus den Ellbogen, die nach unten bzw. nach hinten wandern.</li>
+<li><b>Schulterblätter zuerst:</b> Ziehe die Schultern zu Beginn leicht nach unten und hinten, bevor die Arme beugen.</li>
+<li><b>Kurz halten:</b> Halte am Ende jeder Wiederholung eine Sekunde, statt das Gewicht nur mit Schwung zu bewegen.</li>
+<li><b>Langsam zurück:</b> Lass das Gewicht kontrolliert zurück und streck die Arme vollständig, damit der Muskel über die ganze Länge arbeitet.</li>
+<li><b>Gerader Rücken:</b> Bei vorgebeugten Übungen bleibt die Wirbelsäule neutral. Rundet sie sich, ist das Gewicht zu schwer.</li>
+</ul>
+<h2>Wie viele Sätze und Wiederholungen?</h2>
+<p>Für Muskelaufbau sind 8–12 Wiederholungen pro Satz ein guter Bereich, bei schweren Zugübungen wie Rudern mit der Langhantel auch 6–8. Wie viele Sätze du pro Woche brauchst, hängt von deinem Trainingsstand ab – Einsteiger kommen mit wenigen harten Sätzen gut voran. Mehr dazu liest du im Artikel <a href="saetze-pro-muskel-pro-woche.html">Wie viele Sätze pro Muskel pro Woche?</a>. Verteile die Sätze am besten auf zwei Einheiten pro Woche.</p>
+<h2>Beispiel: Rückentraining zum Nachmachen</h2>
+<p>Diese Einheit passt als Rückentag oder als Zug-Teil in einem Oberkörper- bzw. Push-Pull-Beine-Plan:</p>
+<table>
+<tr><th>Übung</th><th>Sätze</th><th>Wiederholungen</th></tr>
+<tr><td>[[latpull]] oder [[pullup]]</td><td>3</td><td>6–10</td></tr>
+<tr><td>[[cablerow]]</td><td>3</td><td>8–12</td></tr>
+<tr><td>[[dbrow]]</td><td>2</td><td>8–12 pro Seite</td></tr>
+<tr><td>[[facepull]]</td><td>2</td><td>12–15</td></tr>
+<tr><td>[[backext]]</td><td>2</td><td>10–15</td></tr>
+</table>
+<p>Wärm dich vorher kurz auf und mach vor der ersten Übung ein bis zwei leichte Sätze – wie das genau geht, steht im Artikel zum <a href="aufwaermen-krafttraining.html">Aufwärmen im Krafttraining</a>.</p>
+<h2>So wirst du stärker</h2>
+<p>Bleib ein paar Wochen bei denselben Übungen und versuche, jedes Mal eine Wiederholung oder ein kleines Gewicht mehr zu schaffen. Erreichst du bei allen Sätzen das obere Ende des Wiederholungsbereichs, erhöhst du das Gewicht. Das ist <a href="progressive-ueberlastung.html">progressive Überlastung</a> – und sie funktioniert nur, wenn du weißt, was du letztes Mal geschafft hast. Ein Trainingstagebuch nimmt dir das Merken ab.</p>
+<h2>Häufige Fehler</h2>
+<ul>
+<li><b>Zu viel Schwung:</b> Wer beim Rudern mit dem Oberkörper wippt, trainiert vor allem den Ehrgeiz.</li>
+<li><b>Halbe Wiederholungen:</b> Arme oben bzw. vorne nicht ganz strecken verschenkt Trainingsreiz.</li>
+<li><b>Nur Latziehen:</b> Ohne Ruderbewegung fehlt dem Rücken die Dicke und den Schultern der Ausgleich.</li>
+<li><b>Unterer Rücken vergessen:</b> Eine Übung dafür gehört in jede Trainingswoche.</li>
+</ul>
+<p>Bei Rückenschmerzen gilt: Training ist kein Ersatz für eine ärztliche Abklärung. Treten Schmerzen beim Training auf oder halten sie an, lass die Ursache untersuchen, bevor du weitermachst.</p>
+<h2>Fazit</h2>
+<p>Ein starker Rücken braucht keine zehn Übungen. Eine vertikale Zugübung, eine Ruderbewegung, etwas für den oberen Rücken und eine Übung für den unteren Rücken reichen völlig. Führe sie sauber aus, trainiere den Rücken zweimal pro Woche und notiere jeden Satz – dann siehst du schwarz auf weiß, wie du stärker wirst.</p>
+'''},
 ]
