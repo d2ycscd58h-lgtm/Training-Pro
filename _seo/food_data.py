@@ -485,7 +485,7 @@ Q += [
   ing=[('milk', 300, '300 ml'), ('semolina', 40, None), ('honey', 10, '2 TL|2 tsp'), ('berries', 100, None)]),
 ]
 Q += [
- dict(id='erdbeer', img='w_erdbeer', imgurl='https://images.unsplash.com/photo-1579954115545-a95591f28bfc', serv=1, time=5, phases=('post', 'cut'),
+ dict(id='erdbeer', img='w_erdbeer', serv=1, time=5, phases=('post', 'cut'),
   de=dict(slug='erdbeer-quark-shake', name='Erdbeer-Quark-Shake ohne Proteinpulver', short='Cremig, fruchtig und mit rund 30 g Eiweiß: der Erdbeershake aus Magerquark, Milch und TK-Erdbeeren für nach dem Training.',
           extra=['1 Spritzer Zitronensaft', 'etwas Vanille nach Geschmack'],
           steps=['Gefrorene Erdbeeren 5 Minuten antauen lassen, dann lassen sie sich leichter mixen.', 'Haferflocken in den Mixer geben und kurz fein mahlen.', 'Erdbeeren, Magerquark, Milch, Honig, Zitronensaft und Vanille dazugeben.', 'Etwa 30 Sekunden mixen, bis der Shake glatt und cremig ist. Ist er zu dick, noch einen Schuss Milch oder Wasser dazugeben.'],
