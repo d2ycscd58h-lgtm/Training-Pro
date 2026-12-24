@@ -20,6 +20,7 @@ ARTICLES = [
 <p>Mehr braucht es nicht. Wer zu viel notiert, hört nach zwei Wochen wieder auf.</p>
 <h2>Papier, Excel oder App?</h2>
 <p>Ein Notizbuch funktioniert, ist aber unübersichtlich, sobald du nach dem letzten Bestwert suchst. Excel ist am Handy im Gym umständlich. Eine Trainings-App hat den Vorteil, dass sie dir beim Öffnen einer Übung sofort zeigt, was du letztes Mal geschafft hast – und dir ein Ziel für heute vorschlägt.</p>
+<p>Beides kannst du kostenlos ausprobieren: die <a href="/trainingstagebuch-vorlage.html">Trainingstagebuch-Vorlage als PDF</a> zum Ausdrucken und die <a href="/fitness-app/trainingstagebuch-app.html">Trainingstagebuch-App</a> fürs Handy.</p>
 <h2>So bleibst du dran</h2>
 <ul>
 <li><b>Direkt nach jedem Satz eintragen</b>, nicht erst zu Hause.</li>

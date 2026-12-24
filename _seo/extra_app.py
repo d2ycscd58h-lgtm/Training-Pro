@@ -12,6 +12,9 @@ FEAT = {
   'offline': ('📶', 'Funktioniert offline', 'Einmal installiert, läuft die App auch im Keller-Gym ohne Empfang.'),
   'import': ('⬇️', 'Umzug aus Strong & Hevy', 'Deine bisherigen Trainings per CSV-Datei übernehmen. Ziele und Rekorde rechnen dann gleich mit deiner ganzen Historie.'),
   'price': ('💶', 'Einmal zahlen, fertig', '7 Tage kostenlos testen, danach einmalig 4,99 €. Kein Abo, keine Verlängerung, keine versteckten Kosten.'),
+  'free': ('🎁', 'Kostenlos ohne Zeitlimit', 'Sätze eintragen, Verlauf, Kalender, Pausen-Timer, alle Übungen und bis zu 5 eigene Routinen kosten nichts. Pro gibt es einmalig für 4,99 €.'),
+  'timer': ('⏲️', 'Pausen-Timer', 'Startet von selbst, sobald du einen Satz einträgst. Dauer, Ton und Lautstärke stellst du ein.'),
+  'cal': ('📅', 'Kalender', 'Sieh auf einen Blick, wann du was trainiert hast, und plane die nächsten Trainings.'),
   'lang': ('🌍', 'Deutsch & Englisch', 'Die ganze App gibt es auf Deutsch und Englisch.'),
   'today': ('✨', 'Was trainiere ich heute?', 'Ein Tipp, und die App stellt dir ein Training aus deinen ausgeruhten Muskeln zusammen – passend zu Zeit und Geräten.'),
   'review': ('🎉', 'Jahresrückblick', 'Dein Trainingsjahr als Story mit Trainings, Tonnen und Rekorden – und als Bild für Instagram.'),
@@ -33,6 +36,9 @@ FEAT = {
   'offline': ('📶', 'Works offline', 'Once installed, the app runs even in a basement gym with no signal.'),
   'import': ('⬇️', 'Move from Strong & Hevy', 'Bring your past workouts over with a CSV file. Targets and records then use your full history right away.'),
   'price': ('💶', 'Pay once, done', '7-day free trial, then a one-time €4.99. No subscription, no renewal, no hidden costs.'),
+  'free': ('🎁', 'Free with no time limit', 'Logging sets, history, calendar, rest timer, all exercises and up to 5 routines of your own cost nothing. Pro is a one-time €4.99.'),
+  'timer': ('⏲️', 'Rest timer', 'Starts by itself as soon as you log a set. You choose the length, sound and volume.'),
+  'cal': ('📅', 'Calendar', 'See at a glance when you trained what, and plan your next workouts.'),
   'lang': ('🌍', 'English & German', 'The whole app is available in English and German.'),
   'today': ('✨', 'What should I train today?', 'One tap and the app builds a workout from your rested muscles – matching your time and equipment.'),
   'review': ('🎉', 'Year in review', 'Your training year as a story with workouts, tonnes and PRs – plus an image for Instagram.'),
@@ -42,6 +48,10 @@ FEAT = {
   'portions': ('👥', 'For 1 to 20 people', 'Set the number of people and every amount scales automatically – including calories and protein per portion.'),
   'fridge': ('🧊', 'Meal prep within shelf life', 'For meal prep you choose how many days to cook ahead. The app only allows as many days as the dish keeps in the fridge.'),
  }}
+def cta_free(l):
+    t = ('Probier es beim nächsten Training aus', 'Kostenlos, ohne Konto und in einer Minute eingerichtet. Neue Nutzer testen 7 Tage lang auch alle Pro-Funktionen.', 'Kostenlos starten', 'Grundversion ohne Zeitlimit kostenlos · Pro einmalig 4,99 € · kein Abo') if l == 'de' else \
+        ('Try it at your next workout', 'Free, no account and set up in a minute. New users can also try all Pro features for 7 days.', 'Start for free', 'Basic version free with no time limit · Pro is a one-time €4.99 · no subscription')
+    return f'<div class="cta"><h2>{t[0]}</h2><p>{t[1]}</p><a class="btn" href="/app.html">{t[2]}</a><small>{t[3]}</small></div>'
 def feats(l, keys): return '<div class="feat">' + ''.join(f'<div><i>{FEAT[l][k][0]}</i><b>{FEAT[l][k][1]}</b><span>{FEAT[l][k][2]}</span></div>' for k in keys) + '</div>'
 def cmp_table(l, rows, other_name):
     head = ('Kriterium', 'Trainingstagebuch') if l == 'de' else ('', 'Trainingstagebuch')
@@ -96,6 +106,25 @@ APP = {
      faq=[('Ist das wirklich kein Abo?', 'Ja. Du zahlst einmal 4,99 € und bekommst einen Lizenzcode für bis zu 3 Geräte. Es verlängert sich nichts.'),
           ('Was passiert nach den 7 Tagen?', 'Ohne Kauf wird die App gesperrt, deine eingetragenen Daten bleiben aber auf deinem Gerät erhalten und sind nach dem Freischalten wieder da.'),
           ('Wie sind die Vergleichswerte berechnet?', 'Aus typischen Abopreisen bekannter Tracker von etwa 2 bis 5 US-Dollar im Monat, hochgerechnet auf ein und zwei Jahre.')]),
+   dict(k='log', slug='trainingstagebuch-app', img='app', name='Trainingstagebuch-App', card='Kostenlos Sätze eintragen, letztes Mal und Ziel sehen.',
+     t='Trainingstagebuch-App fürs Krafttraining – kostenlos, ohne Konto',
+     d='Trainingstagebuch-App für iPhone und Android: Gewicht und Wiederholungen eintragen, letztes Training und nächstes Ziel sehen. Kostenlos, ohne Konto, ohne Abo.',
+     h1='Trainingstagebuch-App: eintragen, vergleichen, steigern', lead='Ein Trainingstagebuch hilft nur, wenn es im Studio schnell geht. In der App tippst du Gewicht und Wiederholungen ein und siehst bei jeder Übung sofort, was letztes Mal ging und was heute drin ist.',
+     why=['last', 'goal', 'free', 'timer', 'cal', 'private'], free=True,
+     extra='''<h2>Papier, Excel oder App: was passt zu dir?</h2><div class="tw"><table><tr><th></th><th>App</th><th>Papier</th><th>Excel</th></tr>
+<tr><td>Letztes Training finden</td><td class="y">sofort bei der Übung</td><td class="n">zurückblättern</td><td class="n">suchen und scrollen</td></tr>
+<tr><td>Ziel für heute</td><td class="y">wird vorgeschlagen</td><td class="n">selbst ausrechnen</td><td class="n">mit eigener Formel</td></tr>
+<tr><td>Im Studio eintragen</td><td class="y">wenige Tipps</td><td class="y">Stift und Blatt</td><td class="n">am Handy umständlich</td></tr>
+<tr><td>Ohne Internet</td><td class="y">ja</td><td class="y">ja</td><td class="n">je nach Programm</td></tr>
+<tr><td>Ohne Handy im Training</td><td class="n">nein</td><td class="y">ja</td><td class="n">nein</td></tr>
+<tr><td>Kosten</td><td class="y">kostenlos, Pro einmalig 4,99 €</td><td class="y">Papier und Druck</td><td class="n">je nach Programm</td></tr></table></div>
+<p>Du trainierst lieber ohne Handy? Dann nimm die <a href="/trainingstagebuch-vorlage.html">kostenlose Trainingstagebuch-Vorlage als PDF</a> zum Ausdrucken.</p>
+<h2>Was gehört in ein Trainingstagebuch?</h2><p>Übung, Gewicht und Wiederholungen pro Satz und das Datum. Mehr brauchst du nicht, um dich gezielt zu steigern. Warum das so gut funktioniert, steht im Ratgeber <a href="/ratgeber/trainingstagebuch-fuehren.html">Trainingstagebuch führen</a>.</p>''',
+     steps=['<a href="/app.html">App öffnen</a>. Sie läuft direkt im Browser, ohne App Store und ohne Anmeldung.', 'Zum Home-Bildschirm hinzufügen, dann startet sie wie jede andere App, auch ohne Internet.', 'Übung auswählen und den ersten Satz eintragen.', 'Beim nächsten Training stehen deine Sätze schon vorbereitet da. Du bestätigst oder änderst sie.'],
+     faq=[('Ist die Trainingstagebuch-App kostenlos?', 'Ja, die Grundversion ist ohne Zeitlimit kostenlos: Sätze eintragen, letztes Training und Ziel sehen, Verlauf, Kalender, Pausen-Timer, alle Übungen und bis zu 5 eigene Routinen. Neue Nutzer testen außerdem 7 Tage lang alle Pro-Funktionen. Pro kostet danach einmalig 4,99 €, wenn du es möchtest.'),
+          ('Gibt es die App für iPhone und Android?', 'Ja, für beide. Es ist eine Web-App: Du öffnest sie im Browser und legst sie auf den Home-Bildschirm. Im App Store und bei Google Play findest du sie nicht.'),
+          ('Wo werden meine Trainings gespeichert?', 'Auf deinem Gerät, ohne Konto. Mach deshalb ab und zu ein Backup in den Einstellungen. Damit nimmst du alles auf ein neues Handy mit.'),
+          ('Kann ich mein altes Trainingstagebuch übernehmen?', 'Aus Strong und Hevy ja, per CSV-Datei. Einträge auf Papier musst du nicht nachtragen: Es reicht, wenn du im ersten Training deine aktuellen Gewichte eingibst.')]),
    dict(k='plan', slug='trainingsplan-app', img='a_plan', name='Trainingsplan-App', card='Fertige Pläne mit einem Tipp starten oder eigene bauen.',
      t='Trainingsplan-App: Trainingsplan erstellen und starten | Trainingstagebuch',
      d='Die Trainingsplan-App fürs Fitnessstudio: fertige Pläne wie 5x5 oder Push Pull Beine mit einem Tipp starten oder eigene Routinen bauen. Ohne Abo.',
@@ -253,6 +282,25 @@ APP = {
      faq=[('Which recipes are in the app?', 'Ten meal prep dishes such as the chicken rice bowl or chili con carne, and 19 quick recipes like a protein shake, scrambled eggs or energy balls. All of them are on this website too.'),
           ('Why can I only choose a few days for some dishes?', 'The app limits meal prep days to how long a dish keeps in the fridge. If it can be frozen, you get a tip about that.'),
           ('Do I need an internet connection?', 'No. The recipes are stored in the app and work offline too.')]),
+   dict(k='log', slug='workout-log-app', img='app', name='Workout log app', card='Log sets for free, see last time and today’s target.',
+     t='Free Workout Log App for Strength Training – No Account',
+     d='Workout log app for iPhone and Android: enter weight and reps, see your last workout and your next target. Free, no account, no subscription.',
+     h1='Workout log app: log, compare, progress', lead='A workout log only helps if it is quick at the gym. In the app you enter weight and reps, and for every exercise you see right away what you did last time and what to aim for today.',
+     why=['last', 'goal', 'free', 'timer', 'cal', 'private'], free=True,
+     extra='''<h2>Paper, Excel or app: which suits you?</h2><div class="tw"><table><tr><th></th><th>App</th><th>Paper</th><th>Excel</th></tr>
+<tr><td>Find your last workout</td><td class="y">right at the exercise</td><td class="n">flip back pages</td><td class="n">search and scroll</td></tr>
+<tr><td>Target for today</td><td class="y">suggested for you</td><td class="n">work it out yourself</td><td class="n">with your own formula</td></tr>
+<tr><td>Logging at the gym</td><td class="y">a few taps</td><td class="y">pen and sheet</td><td class="n">fiddly on a phone</td></tr>
+<tr><td>Without internet</td><td class="y">yes</td><td class="y">yes</td><td class="n">depends on the program</td></tr>
+<tr><td>Phone-free training</td><td class="n">no</td><td class="y">yes</td><td class="n">no</td></tr>
+<tr><td>Cost</td><td class="y">free, Pro is a one-time €4.99</td><td class="y">paper and printing</td><td class="n">depends on the program</td></tr></table></div>
+<p>Prefer training without your phone? Use the <a href="/en/workout-log-template.html">free printable workout log template (PDF)</a>.</p>
+<h2>What belongs in a workout log?</h2><p>Exercise, weight and reps for each set, and the date. That is all you need to progress on purpose. The guide <a href="/en/guides/why-keep-a-workout-log.html">Why keep a workout log</a> explains why it works so well.</p>''',
+     steps=['<a href="/app.html">Open the app</a>. It runs right in your browser, with no app store and no sign-up.', 'Add it to your home screen so it starts like any other app, even without internet.', 'Pick an exercise and log your first set.', 'Next time your sets are already prepared. Confirm or change them.'],
+     faq=[('Is the workout log app free?', 'Yes, the basic version is free with no time limit: logging sets, last workout and target, history, calendar, rest timer, all exercises and up to 5 routines of your own. New users can also try all Pro features for 7 days. After that, Pro is a one-time €4.99 if you want it.'),
+          ('Is it available for iPhone and Android?', 'Yes, both. It is a web app: open it in your browser and add it to your home screen. You won’t find it in the App Store or on Google Play.'),
+          ('Where are my workouts stored?', 'On your device, with no account. So make a backup in the settings now and then. It also lets you move everything to a new phone.'),
+          ('Can I bring my old workout log?', 'From Strong and Hevy, yes, with a CSV file. You don’t need to copy paper notes: just enter your current weights in your first workout.')]),
    dict(k='offline', slug='offline-workout-app', img='a_off', name='Offline workout app', card='Runs without signal or account, your data stays with you.',
      t='Offline Workout App: Track Workouts Without Internet | Trainingstagebuch',
      d='A workout app that works offline: log workouts without internet and without an account. Your data stays on your device. Ideal for gyms with no signal.',
@@ -273,9 +321,10 @@ for l in ('de', 'en'):
             body += cmp_table(l, P['rows'], P['vs']) + f'<p class="meta">{E(A["note"])}</p>'
         body += f'<h2>{A["why"]}</h2>' + feats(l, P['why'])
         if P.get('when'): body += f'<h2>{A["when"]}</h2><p>{E(P["when"])}</p>'
+        if P.get('extra'): body += P['extra']
         if P.get('press'): body += f'<p class="meta">Erwähnt in: <a href="{E(P["press"][1])}" target="_blank" rel="noopener">{E(P["press"][0])}</a></p>'
         body += f'<h2>{A["move"] if P["k"] in ("strong", "hevy") else A["start"]}</h2><div class="steps">' + ''.join(f'<div class="step">{s}</div>' for s in P['steps']) + '</div>'
-        body += cta(l) + faqhtml(l, P['faq'])
+        body += (cta_free(l) if P.get('free') else cta(l)) + faqhtml(l, P['faq'])
         chips = ''.join(f'<a href="{hub}{q["slug"]}.html">{E(q["name"])}</a>' for q in A['pages'] if q is not P)
         body += f'<h2>{A["more"]}</h2><div class="chips">{chips}<a href="/{T["pl"]}/">{T["nav_pl"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]}</a></div>'
         ld = [faqld(P['faq']), {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trainingstagebuch", "applicationCategory": "HealthApplication",

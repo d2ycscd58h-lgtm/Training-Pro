@@ -554,7 +554,7 @@ for l in ('de', 'en'):
 <h2>{T["calc_links"]}</h2><div class="chips"><a href="/{C["orm_path"]}">{C["orm_name"]}</a><a href="/{T["calc"]}/">{T["nav_calc"]} →</a><a href="/{T["ex"]}/">{T["nav_ex"]}</a></div>'''
     page(l, C['pl_path'], C['pl_t'], C['pl_d'], body, [faqld(C['faq2']), app_ld(C['pl_name'], SITE + '/' + C['pl_path'], C['pl_d'])],
          [home, (C['tools'], '/' + C['hub'].replace('index.html', '')), (C['pl_name'], '/' + C['pl_path'])], alt='/' + O['pl_path'], script=CALC_JS, credit=['c_pl'])
-for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py', 'extra_quick.py', 'extra_reviews.py'):
+for _f in ('extra_plans.py', 'extra_calc.py', 'extra_app.py', 'extra_food.py', 'extra_quick.py', 'extra_reviews.py', 'extra_log.py'):
     exec(open(os.path.join(HERE, _f), encoding='utf-8').read())
 
 # ---------------- Sitemap ----------------

@@ -19,6 +19,7 @@ ARTICLES_EN = [
 <p>That is all you need. Logging too much usually means you stop after two weeks.</p>
 <h2>Paper, spreadsheet or app?</h2>
 <p>A notebook works, but it gets messy once you look for your last best set. Spreadsheets are awkward on a phone at the gym. A workout app shows you what you did last time the moment you open an exercise, and suggests a target for today.</p>
+<p>You can try both for free: the <a href="/en/workout-log-template.html">printable workout log template (PDF)</a> and the <a href="/en/app/workout-log-app.html">workout log app</a> for your phone.</p>
 <h2>How to stick with it</h2>
 <ul>
 <li><b>Log right after each set</b>, not at home.</li>
