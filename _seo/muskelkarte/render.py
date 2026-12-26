@@ -2,7 +2,7 @@ import numpy as np,ctypes,pickle,cv2
 from teile import G
 lib=ctypes.CDLL('./ras.so');M=pickle.load(open('m.pkl','rb'))
 GI={g:i+1 for i,g in enumerate(G)}
-S=1.6;W=int(700*S);H=int(1745*S)   # Bildpunkte je mm
+S=float(__import__('os').environ.get('MKS','1.6'));W=int(700*S);H=int(1745*S)   # Bildpunkte je mm
 P=lambda a:a.ctypes.data_as(ctypes.c_void_p)
 CACHE={}
 def bild(view,teile,xf=None):

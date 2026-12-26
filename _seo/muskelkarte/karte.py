@@ -31,7 +31,7 @@ def ansicht(view,g='m'):
         n8=cv2.resize(np.clip(Ns*127+128,0,255).astype(np.uint8),None,fx=kl,fy=kl,interpolation=cv2.INTER_AREA);n8=cv2.inpaint(n8,mm,5,cv2.INPAINT_TELEA)
         nf=gb((cv2.resize(n8,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)-128)/127,5*S);w=gb(mk.astype(np.float32),2*S)[...,None];Ns=Ns*(1-w)+nf*w
         z0=fuell(Zs,(Is>0)&(mk==0),14*S);Zs=np.where(mk>0,z0,Zs);naht=np.exp(-(xx/2.6)**2)*np.clip((772-zz)/20,0,1)*(zz>560)
-    kopf=(zz>1425)[...,None];Ns=np.where(kopf,gb(Ns,1.3*S),Ns)
+    kopf=(zz>1425)[...,None];Ns=np.where(kopf,gb(Ns,.25*S),Ns)
     alle=[t for t in G if t not in('_haut','abs','lowback')];Z,I,N=bild(view,alle,xf)
     def drauf(teile,ok):
         Z2,I2,N2=bild(view,teile,xf);k=(I2>0)&ok(I);Z[k]=Z2[k];I[k]=I2[k];N[k]=N2[k];return k
@@ -49,7 +49,7 @@ def ansicht(view,g='m'):
         m=I>0;I[((fuell(Z,m,9*S)-Z>13)|(fuell(Z,m,22*S)-Z>30))&~oben&(np.abs(xx)<165)&(zz>500)]=0
     n,lab,st,_=cv2.connectedComponentsWithStats((I>0).astype(np.uint8));klein=st[:,4]<420;klein[0]=False;I[klein[lab]]=0
     # weiche Übergänge zu Kopf, Händen und Füßen
-    ax=np.abs(xx);arm=ax>150;hg=np.interp(ax,[190,300],[835,880]);A=np.ones((H,W),np.float32)
+    ax=np.abs(xx);arm=ax>np.where(zz>890,150,200);hg=np.interp(ax,[190,300],[835,880]);A=np.ones((H,W),np.float32)
     A=np.where(arm,np.clip((zz-hg+4)/42,0,1),np.clip((zz-(118 if view=='front' else 108))/45,0,1))
     A*=np.clip(((1424-20*np.clip(1-ax/70,-1,1) if view=='front' else 1486-ax*.12)-zz)/26,0,1)
     I[(Is==0)|(A<=0)]=0
