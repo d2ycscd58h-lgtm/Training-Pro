@@ -1,4 +1,4 @@
-"""Muskelkarte der App: img/koerper/<k>-<ansicht>-2.webp (durchscheinende Haut, Gesicht, Haare, Licht, Fasern) und die Flächen als Pfade.
+"""Muskelkarte der App: img/koerper/<k>-<ansicht>-3.webp (durchscheinende Haut, Gesicht, Haare, Licht, Fasern) und die Flächen als Pfade.
 Aufruf je Körper (spart Speicher): MKS=2 python3 export.py <m|f|d> aus/ 540 66"""
 from neu import *
 import json
@@ -24,11 +24,11 @@ for v in('front','back'):
     h=gb(hm.astype(np.float32),.6);A=A*(1-h)+h;P=P*(1-h[...,None])+np.where(hm[...,None],a['hc'],P)*h[...,None]
     A=np.maximum(A,np.clip(P.max(2)/255,0,1));f=gb(fig_.astype(np.float32),.6);A=A*f;P=P*f[...,None]
     r=np.dstack([P,A*255])[Y0:Y1,X0:X1].astype(np.float32);r=cv2.resize(r,(BR,round(BR*(Y1-Y0)/(X1-X0))),interpolation=cv2.INTER_AREA);al=r[...,3:]/255
-    rgb=np.where(al>.004,r[...,:3]/np.maximum(al,.004),0);Image.fromarray(np.dstack([np.clip(rgb,0,255),np.clip(r[...,3],0,255)]).round().astype(np.uint8),'RGBA').save(f'{Z_}{g}-{v}-2.webp',quality=Q,alpha_quality=73,method=6)
+    rgb=np.where(al>.004,r[...,:3]/np.maximum(al,.004),0);Image.fromarray(np.dstack([np.clip(rgb,0,255),np.clip(r[...,3],0,255)]).round().astype(np.uint8),'RGBA').save(f'{Z_}{g}-{v}-3.webp',quality=Q,alpha_quality=73,method=6)
     voll=cv2.erode(fig_.astype(np.uint8),np.ones((3,3),np.uint8),iterations=2)>0;T={'_sil':pfad(a['Is']>0,.7),'_b':pfad(m&voll,.9,25)};N_=np.array(['']+[grp(i) for i in range(1,len(NAMES))])[I]
     for t in sorted(set(N_.ravel())-{''}):
         if t in('_serr','_hals','_schien'): continue
         d=pfad(cv2.dilate((N_==t).astype(np.uint8),np.ones((3,3),np.uint8))&voll&m,.9)
         if d: q='_s' if t in('_sehne','_knie') else t;T[q]=T.get(q,'')+d
-    R[v]=T;print(g,v,os_.path.getsize(f'{Z_}{g}-{v}-2.webp'),len(json.dumps(T)))
+    R[v]=T;print(g,v,os_.path.getsize(f'{Z_}{g}-{v}-3.webp'),len(json.dumps(T)))
 json.dump(R,open(f'{Z_}flaechen-{g}.json','w'),separators=(',',':'))

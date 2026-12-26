@@ -33,6 +33,7 @@ def kopf(g):
     # Hals: beide Körper überlappen, Halsweite angeglichen
     yc=(rb[:,1].min()+rb[:,1].max())/2;br=lambda v,z:np.percentile(np.abs(ring(v,z,4)[:,0]),92)
     z=k[:,2];w=1-sm((z-1406)/30);fk_=np.clip(br(bv,1424)/br(k,1424),.85,1.18);tv=-(k[:,1]-yc);w=w*(1-sm((tv-12)/26)*sm((z-1396)/14));k[:,0]*=1+w*(fk_-1);k[:,1]=yc+(k[:,1]-yc)*(1+w*(fk_-1))
+    k[:,0]*=1-{'m':.085,'f':.05,'d':.06}[g]*(1-sm((z-1432)/44))*sm((np.abs(k[:,0])-22)/26)   # Halsansatz ohne Stufe
     kf=f[(k[f][:,:,2].min(1)>1376)&(np.abs(k[f][:,:,0]).max(1)<np.where(k[f][:,:,2].min(1)<1425,br(bv,1424)+6,999))]
     gr=np.interp(bv[:,1],[yc-78,yc-56,yc-28,yc+45],[1411,1424,1448,1450]);bf2=bf[(bv[bf][:,:,2]<gr[bf]).all(1)]
     v=np.concatenate([bv,k,sv]);Fg=np.concatenate([bf2,kf+len(bv),drei(sf)+len(bv)+len(k)]).astype(np.int32)

@@ -34,7 +34,9 @@ def malen(a,F,bg=(27,27,25),glas=0.,roh=False):
     l3=np.clip(ls,0,1.2)[...,None]**np.array([.80,1.0,1.08]);im=a['B']*l3+255*ss[...,None]*(.10+.35*np.isin(a['Iz'],(2,3))[...,None])
     im=np.where(((a['Iz']>3)&(a['Iz']<6))[...,None],im*.25+np.array([38,30,27.])*.75,im);
     if glas:
-        nz=np.clip(a['Ns'][...,2]/(np.linalg.norm(a['Ns'],axis=2)+1e-6),0,1);ge=np.maximum(.55*sm((karte.zz-1385)/95),gb(a['gm'].astype(np.float32),.8*S)) if a['gm'] is not None else sm((karte.zz-1385)/95);mk=np.isin(a['Iz'],(2,3,4,5,6,7));fr=(1-nz)**2.2
+        nz=np.clip(a['Ns'][...,2]/(np.linalg.norm(a['Ns'],axis=2)+1e-6),0,1);ge=sm((karte.zz-1352)/100)   # Haut wird vom Schlüsselbein bis zum Kinn gleichmäßig deckender
+        if a['gm'] is not None: ge=np.maximum(ge,gb(a['gm'].astype(np.float32),5*S)*np.clip((karte.zz-1420)/25,0,1))
+        mk=np.isin(a['Iz'],(2,3,4,5,6,7));fr=(1-nz)**2.2
         al=.17+.34*fr;al=al+(.70-al)*ge;al=al+(.95-al)*a['zug']*(a['gm'] is not None);al=np.where(mk,.92,al);al=gb(al.astype(np.float32),.6)[...,None];gr=im.mean(2,keepdims=True)
         q_=(.35*(1-ge))[...,None];im=(im*(1-q_)+gr*q_)*1.14;im=im*al+np.array(bg)*(1-al)+(np.array([150,185,205.])*np.clip(fr*np.clip(ls+.25,.35,1),0,1)[...,None]*.62*(1-.55*ge)[...,None]+255*ss[...,None]*.26*(1-.6*ge)[...,None])*(~mk)[...,None]
     if roh: return im,al[...,0],lm,sm_
