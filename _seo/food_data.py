@@ -498,6 +498,20 @@ Q += [
           tips=['Frozen strawberries make the shake cold and thick like a milkshake, no ice cubes needed.', 'When cutting, skip the honey and replace half the milk with water to save about 90 kcal. Greek yogurt works if you can\'t find quark.']),
   ing=[('strawberry', 200, None), ('quark', 150, None), ('milk', 250, '250 ml'), ('oats', 20, None), ('honey', 10, '2 TL|2 tsp')]),
 ]
+Q += [
+ dict(id='putenhack', img='w_putenhack', serv=1, time=15, phases=('post', 'cut'),
+  de=dict(slug='putenhack-pfanne', name='Putenhack-Pfanne mit Paprika, Zucchini und Reis', short='Eine Pfanne, 15 Minuten, rund 550 kcal und gut 40 g Eiweiß: das schnelle Feierabendessen mit magerem Putenhack und viel Gemüse.',
+          extra=['1 Knoblauchzehe', '1 TL Paprikapulver edelsüß', 'Salz und Pfeffer', 'etwas frische Petersilie'],
+          steps=['Zwiebel und Knoblauch fein hacken, Paprika und Zucchini in kleine Würfel schneiden.', 'Öl in einer großen Pfanne stark erhitzen und das Putenhack darin 4 bis 5 Minuten krümelig braten, bis es nicht mehr rosa ist.', 'Zwiebel, Knoblauch, Paprika und Zucchini dazugeben und 3 bis 4 Minuten mitbraten, bis das Gemüse Farbe bekommt, aber noch Biss hat.', 'Passierte Tomaten und Paprikapulver einrühren, mit Salz und Pfeffer abschmecken und 2 Minuten köcheln lassen.', 'Den gekochten Reis unterheben, kurz mit erhitzen und mit Petersilie bestreut servieren.'],
+          when='Nach dem Training liefert die Pfanne gut 40 g Eiweiß aus magerem Putenhack und dazu Kohlenhydrate aus dem Reis, um die Speicher aufzufüllen. Weil das Gemüse viel Volumen bringt, macht sie auch in der Diätphase lange satt.',
+          tips=['Mit Reis vom Vortag oder einem Beutel vorgekochtem Reis bleibt es bei 15 Minuten. Reste halten abgedeckt im Kühlschrank 2 Tage.', 'In der Diät die Hälfte des Reises weglassen und dafür mehr Zucchini nehmen, das spart knapp 100 kcal. Im Aufbau einfach die doppelte Menge Reis.']),
+  en=dict(slug='ground-turkey-skillet', name='Ground Turkey Skillet with Peppers, Zucchini and Rice', short='One pan, 15 minutes, around 550 kcal and over 40 g of protein: a quick weeknight dinner with lean ground turkey and plenty of vegetables.',
+          extra=['1 garlic clove', '1 tsp sweet paprika', 'salt and pepper', 'some fresh parsley'],
+          steps=['Finely chop the onion and garlic, dice the bell pepper and zucchini.', 'Heat the oil in a large pan over high heat and fry the ground turkey for 4 to 5 minutes, breaking it up, until no longer pink.', 'Add onion, garlic, bell pepper and zucchini and fry for 3 to 4 minutes until the vegetables take on some color but are still crisp.', 'Stir in the passata and paprika, season with salt and pepper and simmer for 2 minutes.', 'Fold in the cooked rice, heat it through and serve sprinkled with parsley.'],
+          when='After training, the skillet delivers over 40 g of protein from lean ground turkey plus carbs from the rice to refill your stores. Because the vegetables add lots of volume, it also keeps you full for a long time when cutting.',
+          tips=['Use leftover rice or a pouch of precooked rice to keep it at 15 minutes. Leftovers keep covered in the fridge for 2 days.', 'When cutting, use half the rice and add more zucchini to save almost 100 kcal. When bulking, simply double the rice.']),
+  ing=[('turkeymince', 150, None), ('pepper', 150, '1'), ('zucchini', 150, None), ('onion', 50, '½'), ('passata', 100, '100 ml'), ('ricecooked', 150, None), ('oil', 5, '1 TL|1 tsp')]),
+]
 QBY = {q['id']: q for q in Q}
 for q in Q:
     k, p, c, f = nut([(i, g) for i, g, _ in q['ing']])

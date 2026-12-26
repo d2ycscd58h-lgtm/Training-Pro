@@ -253,6 +253,7 @@ IMG = {
  'g_rest': ('/img/ratgeber/g_rest', 'William Warby'),
  'g_bench': ('/img/foto/g_bench', 'Aiden Craver'),
  'w_erdbeer': ('/img/ernaehrung/w_erdbeer', 'Sebastian Coman Photography'),
+ 'w_putenhack': ('/img/ernaehrung/w_putenhack', ''),  # mit KI erstellt (Canva), daher ohne Unsplash-Nennung
  'f_bowl': ('/img/ernaehrung/f_bowl', 'MealPro'),
  'f_chili': ('/img/ernaehrung/f_chili', 'Svitlana'),
  'f_oats': ('/img/ernaehrung/f_oats', 'Alisha Hieb'),
@@ -320,7 +321,7 @@ def page(l, path, title, desc, body, ld=None, crumbs=None, og_type='website', al
     exhub, gdhub, calchub = f'/{T["ex"]}/', f'/{T["gd"]}/', f'/{T["calc"]}/'
     cur = '/' + path
     tabs = ''.join(f'<a href="{u}"{" class=on" if cur.startswith(u) else ""}>{n}</a>' for u, n in [(exhub, T['nav_ex']), (f'/{T["pl"]}/', T['nav_pl']), (gdhub, T['nav_gd']), (f'/{T["nut"]}/', T['nav_nut']), (calchub, T['nav_calc']), (f'/{T["rev"]}', T['nav_rev'])])
-    cr = list(dict.fromkeys(IMG[k][1] for k in credit))
+    cr = [c for c in dict.fromkeys(IMG[k][1] for k in credit) if c]  # leerer Name = eigenes Bild ohne Nennung
     crh = f'<p style="margin:10px 0 0;font-size:12.5px;color:#6f747c">{T["photo"]}: {E(", ".join(cr))} {T["via"]}</p>' if cr else ''
     doc = f'''<!DOCTYPE html>
 <html lang="{T["lang"]}">
