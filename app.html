@@ -1704,7 +1704,7 @@ const BODY = (() => {
     g = D[g] ? g : 'd'; const T = D[g][view], n = 'bm' + (++nr), F = view === 'front', o = F ? 291 : 218, u = F ? 1582 : 1592;
     return `<svg class="bodymap" viewBox="0 0 676 1730" role="img" aria-hidden="true"><defs>`
       + gr(n + 'o', 0, o - 26, 0, o) + gr(n + 'u', 0, u, 0, u - 45) + gr(n + 'l', 93, 846, 108, 810) + gr(n + 'r', 583, 846, 568, 810)
-      + `<mask id="${n}" maskUnits="userSpaceOnUse" x="0" y="0" width="676" height="1730"><rect x="188" width="300" height="810" fill="url(#${n}o)"/><rect x="138" y="810" width="400" height="920" fill="url(#${n}u)"/><path d="M0 0h188v810h-50v920H0z" fill="url(#${n}l)"/><path d="M676 0H488v810h50v920h138z" fill="url(#${n}r)"/></mask></defs>`
+      + `<mask id="${n}" shape-rendering="crispEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="676" height="1730"><rect x="188" width="300" height="810" fill="url(#${n}o)"/><rect x="138" y="810" width="400" height="920" fill="url(#${n}u)"/><path d="M0 0h188v810h-50v920H0z" fill="url(#${n}l)"/><path d="M676 0H488v810h50v920h138z" fill="url(#${n}r)"/></mask></defs>`
       + (flat ? '' : `<path class="sil" d="${T._sil}"/>`)
       + `<g fill-rule="evenodd" mask="url(#${n})"><path d="${T._b}" fill="#96938f"/><path d="${T._s || ''}" fill="#b4b0ac"/>`
       + MUSCLES.filter(m => T[m]).map(m => `<path data-m="${m}" class="m" d="${T[m]}" fill="${fill[m] || '#96938f'}"/>`).join('')
