@@ -257,18 +257,21 @@
   .nextbtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:46px}
   .info-btn{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
   .info-btn:active{background:var(--accent-soft)}
-  .info-bg{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadein .15s ease}
-  .info-card{position:relative;width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-  .info-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
+  .info-bg{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 10px) 12px calc(var(--safe-bottom) + 12px);animation:fadein .15s ease;overscroll-behavior:contain}
+  /* Kopfzeile mit Name und Schließen steht fest, nur der Inhalt darunter scrollt */
+  .info-card{display:flex;flex-direction:column;overflow:hidden;width:100%;max-width:400px;max-height:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .info-kopf{flex:none;display:flex;align-items:center;gap:10px;padding:10px 10px 8px 14px}
+  .info-kopf .title{flex:1;min-width:0;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+  .info-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px 16px}
+  .info-x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
   .info-ic{width:46px;height:46px;flex:none;color:var(--accent)}
   .info-txt{font-size:15px;line-height:1.45}
   .health{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);line-height:1.4}
   .hint-box{background:color-mix(in srgb, var(--accent) 12%, var(--surface));border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line));border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14px;line-height:1.4}
   .hint-acts{display:flex;gap:14px;align-items:center;justify-content:flex-end;margin-top:8px}
-  .info-card{max-height:calc(100vh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch}
   .xa{margin:2px 0 10px}
   .xa-st{background:var(--surface-2);border-radius:14px;padding:6px 6px 0}
-  .xa-st.d3{position:relative;padding:0;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(#1c2028,#0f1116);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+  .xa-st.d3{position:relative;padding:0;height:min(calc(100vw - 54px),344px,44vh);overflow:hidden;background:linear-gradient(#1c2028,#0f1116);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
   .xa-st.d3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .xa-tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#aeb5c2;pointer-events:none;transition:opacity .5s}
   .xa-lade{position:absolute;inset:0;display:grid;place-items:center;color:#8d95a3;font-size:13px}
@@ -647,7 +650,7 @@
 
 <script>
 const STANDALONE = true;
-const APP_VER = '81'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
+const APP_VER = '82'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4758,14 +4761,14 @@ function showInfo(x) {
   if (!x) return;
   const txt = DESC[x.id] || 'Für diese eigene Übung gibt es noch keine Beschreibung.';
   const bg = document.createElement('div'); bg.className = 'info-bg';
-  bg.innerHTML = `<div class="info-card" role="dialog" aria-label="Ausführung ${esc(x.name)}"><button class="info-x" aria-label="Schließen">${SV.x}</button>
-    <div class="row" style="gap:10px;margin-bottom:8px;padding-right:30px"><div class="info-ic">${icon(x.icon)}</div><div class="title" style="line-height:1.2">${esc(x.name)}</div></div>
+  bg.innerHTML = `<div class="info-card" role="dialog" aria-label="Ausführung ${esc(x.name)}"><div class="info-kopf"><div class="info-ic">${icon(x.icon)}</div><div class="title">${esc(x.name)}</div><button class="info-x" aria-label="Schließen">${SV.x}</button></div>
+    <div class="info-body">
     ${XA_UI.html(x.id)}
     ${XA_UI.has(x.id) ? `<div class="info-h">Knackpunkte</div>${XA_UI.list(x.id)}` : ''}
     ${XA_UI.grip(x.id) ? `<div class="info-h">Griff &amp; Stand</div><div class="info-txt">${XA_UI.grip(x.id)}</div>` : ''}
     <div class="info-h">So geht's</div>
     <div class="info-txt">${esc(txt)}</div>
-    <div class="health small">⚠️ Keine medizinische Beratung. Bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.</div></div>`;
+    <div class="health small">⚠️ Keine medizinische Beratung. Bei Schmerzen oder Unwohlsein abbrechen, bei Vorerkrankungen vorher ärztlich abklären.</div></div></div>`;
   const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = e => { if (e.key === 'Escape') close(); };
   bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.info-x')) close(); });
