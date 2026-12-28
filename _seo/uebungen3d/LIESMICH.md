@@ -7,4 +7,6 @@ Ein 3D-Modell für alle Übungen, live berechnet mit WebGL2, ohne Bibliothek. Er
 - `baue.py <Zielordner>`: setzt `drei.js` zusammen (braucht `modell.bin` und `modell.json`).
 - `pruef.js`: prüft Reichweite und Bodenkontakt. `pruefbilder.py`: Bildtafeln aller Knackpunkte.
 
+Cardio-Bewegungen laufen im Kreis: `kreis` in `EXA` (Sekunden je Umlauf) und in `UEB3D`, `pose(v)` ist dann über v = 0 bis 1 geschlossen.
+
 Neue Übung: Eintrag in `EXA` und `EX_MUS` (app.html) und eine Haltung in `posen.js`. Ohne Haltung zeigt die App die Strichzeichnung.

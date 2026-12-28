@@ -650,7 +650,7 @@
 
 <script>
 const STANDALONE = true;
-const APP_VER = '82'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
+const APP_VER = '83'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4681,6 +4681,49 @@ Object.assign(EXA, {
   walklunge: Object.assign({}, EXA.lunge, { g: ['Schritte etwa hüftbreit versetzt, abwechselnd links/rechts.', 'Steps about hip-width offset, alternating left/right.'] })
 });
 
+/* ---- Cardio: nur in 3D (drei.js). kreis = Sekunden je Umlauf, p = Zeile über dem Knackpunkt ---- */
+const LAUF_C = [['1', 'Oberkörper aufrecht, leicht nach vorn geneigt', 'Torso tall, leaning slightly forward', '-sp'],
+  ['1', 'Fuß unter dem Körper aufsetzen, nicht weit davor', 'Land with the foot under your body, not far in front', 'f'],
+  ['1', 'Arme etwa 90° gebeugt, locker nach vorn und hinten', 'Arms bent about 90°, swinging loosely front to back', 'e'],
+  ['1', 'Schultern locker, ruhig weiteratmen', 'Shoulders relaxed, keep breathing calmly', 's']];
+Object.assign(EXA, {
+  running: { kreis: .9, p: ['Locker laufen', 'Run relaxed'], c: LAUF_C,
+    g: ['Kurze, schnelle Schritte sind leichter für die Knie als lange. Anfangs so langsam laufen, dass du noch sprechen kannst.', 'Short, quick steps are easier on the knees than long ones. Start slow enough that you can still talk.'] },
+  treadmill: { kreis: .9, p: ['Gleichmäßig laufen', 'Run steadily'], c: LAUF_C.slice(0, 3).concat([['1', 'Griffe loslassen, Blick nach vorn', 'Let go of the handles, look ahead', 'h']]),
+    g: ['In der Mitte des Bandes laufen. Sicherheitsclip befestigen, Tempo langsam steigern. Zum Anhalten erst das Tempo senken.', 'Run in the middle of the belt. Attach the safety clip and build up speed slowly. Slow down before you stop.'] },
+  bike: { kreis: 1.1, p: ['Rund treten', 'Pedal smoothly'],
+    c: [['1', 'Sattelhöhe: Bein unten fast gestreckt', 'Saddle height: leg almost straight at the bottom', 'k'],
+        ['1', 'Fußballen auf dem Pedal, rund treten', 'Ball of the foot on the pedal, smooth circles', '~f'],
+        ['1', 'Rücken lang, Bauch leicht angespannt', 'Long back, abs lightly engaged', '-sp'],
+        ['1', 'Schultern und Ellbogen locker', 'Shoulders and elbows relaxed', 'e']],
+    g: ['Sattel etwa auf Hüfthöhe, wenn du daneben stehst. Knie zeigen geradeaus und kippen nicht nach innen.', 'Saddle about hip height when you stand next to it. Knees point straight ahead and don\'t cave in.'] },
+  crosstrainer: { kreis: 1.3, p: ['Gleichmäßig gleiten', 'Glide steadily'],
+    c: [['1', 'Aufrecht stehen, nicht auf die Griffe stützen', 'Stand tall, don\'t lean on the handles', '-sp'],
+        ['1', 'Ganzer Fuß bleibt auf der Platte', 'Keep the whole foot on the plate', '~f'],
+        ['1', 'Mit den Armen aktiv ziehen und drücken', 'Actively push and pull with the arms', '~w'],
+        ['1', 'Knie immer leicht gebeugt', 'Knees always slightly bent', 'k']],
+    g: ['Füße parallel, Griffe auf Schulterhöhe locker greifen. Rückwärts treten trifft die Beinrückseite stärker.', 'Feet parallel, hold the handles loosely at shoulder height. Going backwards works the hamstrings more.'] },
+  stepper: { kreis: 1.5, p: ['Gleichmäßig steigen', 'Climb steadily'],
+    c: [['1', 'Oberkörper aufrecht, leicht vorgeneigt', 'Torso tall, leaning slightly forward', '-sp'],
+        ['1', 'Ganzer Fuß auf der Stufe, über die Ferse drücken', 'Whole foot on the step, push through the heel', '~f'],
+        ['1', 'Knie zeigt in Richtung der Zehen', 'Knee points towards the toes', 'k'],
+        ['1', 'Hände nur zum Halten, nicht aufstützen', 'Hands just for balance, don\'t lean on them', 'w']],
+    g: ['Füße hüftbreit und ganz auf den Stufen. Lieber ruhige, tiefe Schritte als viele kurze.', 'Feet hip-width and fully on the steps. Calm, deep steps beat lots of short ones.'] },
+  jumprope: { kreis: .75, p: ['Locker springen', 'Jump lightly'],
+    c: [['1', 'Nur wenige Zentimeter hoch springen', 'Jump only a few centimetres high', 'f'],
+        ['1', 'Leise auf den Fußballen landen', 'Land softly on the balls of the feet', 'f'],
+        ['1', 'Knie bei der Landung leicht gebeugt', 'Knees slightly bent on landing', 'k'],
+        ['1', 'Seil aus den Handgelenken drehen', 'Turn the rope from the wrists', 'w']],
+    g: ['Länge: In der Mitte auf das Seil stellen, die Griffe reichen etwa bis zu den Achseln. Füße eng nebeneinander.', 'Length: stand on the middle of the rope, the handles reach about to your armpits. Feet close together.'] },
+  rower: { o: 1, nur3: 1, p: null,
+    c: [['s', 'Auslage: Schienbeine senkrecht, Arme lang', 'Catch: shins vertical, arms long', 'k'],
+        ['1', 'Zuerst mit den Beinen abdrücken', 'Push off with the legs first', 'f'],
+        ['1', 'Dann Oberkörper zurück und Griff zum Bauch', 'Then lean back and pull the handle to the belly', '~w'],
+        ['u', 'Rücken gerade, Schultern unten', 'Back straight, shoulders down', '-sp'],
+        ['2', 'Zurück: erst Arme, dann Oberkörper, dann Beine', 'Return: arms first, then torso, then legs', '~w']],
+    g: ['Fußriemen über dem Fußballen. Griff locker im Obergriff, etwa schulterbreit. Zurückrollen doppelt so lang wie der Zug.', 'Foot straps over the balls of the feet. Loose overhand grip about shoulder-width. Take twice as long to roll back as to pull.'] }
+});
+
 // gerader Hantel-/Griffweg (Hand bzw. Fuß folgt einer Linie, Ellbogen/Knie ergibt sich)
 ['benchbb','benchdb','closebench','declinebench','inclinebb','inclinedb','chestpress','inclinechestpress','smithbench','latpull','latnarrow','latunder','latone','frontpull',
  'cablerow','machinerow','dbrow','tbarrow','ohp','ohpdb','arnold','smithohp','shoulderpress','uprightrow','facepull'].forEach(id => { if (EXA[id]) EXA[id].ik = 'w'; });
@@ -4723,7 +4766,7 @@ const XA_UI = (() => {
     const st = el.querySelector('.xa-st'), ph = el.querySelector('.xa-ph'), cueEl = el.querySelector('.xa-cue'), bar = el.querySelector('.xa-bar i');
     let t = 0, langsam = false, run = true, last = 0, lastI = -2, lastT = -1, lastPh = '', A = null;
     const text = (phase, i, f) => {
-      if (phase !== lastPh) { ph.textContent = X.st ? HOLD[L] : (X.o ? PHO : PH)[L][phase === 'z' && A ? 's' : phase]; lastPh = phase; }
+      if (phase !== lastPh) { ph.textContent = X.p ? X.p[L] : X.st ? HOLD[L] : (X.o ? PHO : PH)[L][phase === 'z' && A ? 's' : phase]; lastPh = phase; }
       if (i !== lastI) { const c = X.c[i]; cueEl.innerHTML = c ? `<b>${i + 1}</b><span>${esc(c[1 + L])}</span>` : ''; lis.forEach((li, j) => li.classList.toggle('on', j === i)); lastI = i; }
       bar.style.transform = `scaleX(${f.toFixed(4)})`;
     };
@@ -4731,7 +4774,9 @@ const XA_UI = (() => {
       const s = XA.at(X, t), cs = X.c.filter(c => c[0] === s.ph), cue = cs.length ? cs[Math.min(cs.length - 1, Math.floor(s.u * cs.length))] : null, i = cue ? X.c.indexOf(cue) : -1;
       XA.draw(st, X, s.v, cue, i); text(s.ph, i, t / XA.total(X));
     }
-    const flach = e => { const w = el.querySelector('.xa-mus'); if (e && w && !el.querySelector('.xa-warum')) { const q = document.createElement('div'); q.className = 'small muted xa-warum'; q.style.marginTop = '6px'; q.textContent = (L ? '3D view could not start: ' : '3D-Ansicht konnte nicht starten: ') + String(e.message || e).slice(0, 90) + ' (Version ' + APP_VER + ')'; w.after(q); } A = null; st.className = 'xa-st'; st.textContent = ''; t = .7; lastT = -1; lastI = -2; lastPh = ''; modus = 2; };
+    // Cardio hat keine Strichzeichnung: dann steht das Bild der Übung da, Texte und Liste bleiben
+    const bild = X.kreis || X.nur3;
+    const flach = e => { const w = el.querySelector('.xa-mus'); if (e && w && !el.querySelector('.xa-warum')) { const q = document.createElement('div'); q.className = 'small muted xa-warum'; q.style.marginTop = '6px'; q.textContent = (L ? '3D view could not start: ' : '3D-Ansicht konnte nicht starten: ') + String(e.message || e).slice(0, 90) + ' (Version ' + APP_VER + ')'; w.after(q); } A = null; st.className = 'xa-st'; st.textContent = ''; t = .7; lastT = -1; lastI = -2; lastPh = ''; modus = bild ? 1 : 2; if (bild) { const x = exById(id); st.innerHTML = `<div style="width:150px;height:150px;margin:20px auto;color:var(--accent)">${icon(x ? x.icon : id)}</div>`; ph.textContent = ''; cueEl.textContent = ''; const s_ = el.querySelector('.xa-ctl'); if (s_) s_.style.display = 'none'; } };
     let modus = 0; // 0 lädt, 2 Zeichnung, 3 3D
     function loop(ts) {
       if (!el.isConnected) return; requestAnimationFrame(loop);
@@ -4749,7 +4794,7 @@ const XA_UI = (() => {
     const warte = setTimeout(() => { if (!modus) flach(); }, 9000);
     D3().then(D => {
       clearTimeout(warte); if (!el.isConnected) return; if (!D.has(id) || !mus) return flach();
-      if (modus) st.className = 'xa-st d3'; A = D.zeige(st, id, X, mus); t = 0; lastI = -2; lastPh = ''; modus = 3;
+      if (modus) { st.className = 'xa-st d3'; const s_ = el.querySelector('.xa-ctl'); if (s_) s_.style.display = ''; } A = D.zeige(st, id, X, mus); t = 0; lastI = -2; lastPh = ''; modus = 3;
       const tip = document.createElement('div'); tip.className = 'xa-tip'; tip.textContent = L ? 'Drag to rotate, pinch to zoom' : 'Mit dem Finger drehen, mit zwei Fingern zoomen'; st.append(tip); setTimeout(() => { tip.style.opacity = 0; }, 4500);
     }).catch(e => { clearTimeout(warte); console.warn('3D', e); flach(e); });
     requestAnimationFrame(loop);

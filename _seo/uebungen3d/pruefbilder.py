@@ -11,7 +11,7 @@ try:
         for(let i=0;i<n;i++){const l=gef[i]||[0];A.zeichne(l[l.length>>1],0);g.fillStyle='#171a20';g.fillRect(300*i,0,300,300);st.querySelectorAll('canvas').forEach(c=>g.drawImage(c,300*i,0,300,300));g.fillStyle='#fff';g.font='11px sans-serif';g.fillText((i?'':id+': ')+X.c[i][1].slice(0,44),300*i+5,14)}return o.toDataURL('image/jpeg',.88)}}""")
         ids=g.evaluate("()=>[...new Map(Object.keys(EXA).map(i=>[EXA[i],i])).values()]")
         rows=[]
-        for i in ids[a:b_]:
+        for i in (ids if a>=0 else 'running treadmill bike crosstrainer stepper rower jumprope'.split())[max(a,0):b_]:
             m=cv2.imdecode(np.frombuffer(base64.b64decode(g.evaluate('i=>tafel(i)',i).split(',')[1]),np.uint8),1);rows.append(cv2.copyMakeBorder(m[:,:1500],0,0,0,1500-min(1500,m.shape[1]),cv2.BORDER_CONSTANT))
         h=(len(rows)+1)//2;L=rows[:h];R=rows[h:]+[np.zeros_like(rows[0])]*(h-len(rows[h:]));im=np.hstack([np.vstack(L),np.vstack(R)]);cv2.imwrite(out,cv2.resize(im,None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA));print(len(ids));b.close()
 finally: s.kill()

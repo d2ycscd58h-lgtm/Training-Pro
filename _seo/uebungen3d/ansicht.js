@@ -4,6 +4,10 @@ const Drei3 = (() => {
   const F = '#ff9f0a', lp = (a, b, t) => Drei.mix3(a, b, t);
   // Zeiten: jeder Knackpunkt bleibt lange genug stehen
   function plan(X) {
+    if (X.kreis) { // Bewegung im Kreis: läuft durch, die Knackpunkte wechseln der Reihe nach
+      const T = X.kreis, je = Math.ceil(3 / T) * T, n = X.c.length, D = n * je, at = t => { t = ((t % D) + D) % D; return { ph: '1', u: (t % je) / je, t, v: (t / T) % 1 }; };
+      return { D, at, spann: t => .78 + .12 * Math.sin(t * 2 * Math.PI / T * 2), cue: z => Math.min(n - 1, Math.floor(z.t / je)) };
+    }
     const n = p => X.c.filter(c => c[0] === p).length, w = X.o ? { 1: 1.8, 2: 2.8 } : { 1: 2.8, 2: 1.8 };
     const seg = [['s', Math.max(1.5, 1.6 * n('s'))], ['1', Math.max(w[1], 1.5 * n('1'))], ['u', Math.max(1.5, 1.4 * n('u'))], ['2', Math.max(w[2], 1.5 * n('2'))], ['z', .7]], D = seg.reduce((a, s) => a + s[1], 0);
     const at = t => { let a = 0; t = ((t % D) + D) % D; for (const [ph, d] of seg) { if (t < a + d) { const u = (t - a) / d, e = .5 - Math.cos(Math.PI * u) / 2; return { ph, u, t, v: ph === '1' ? e : ph === 'u' ? 1 : ph === '2' ? 1 - e : 0 }; } a += d; } return { ph: 'z', u: 1, t, v: 0 }; };
