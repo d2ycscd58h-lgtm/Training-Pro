@@ -258,7 +258,7 @@
   .info-btn{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
   .info-btn:active{background:var(--accent-soft)}
   .info-bg{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadein .15s ease}
-  .info-card{position:relative;width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .info-card{position:relative;width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
   .info-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
   .info-ic{width:46px;height:46px;flex:none;color:var(--accent)}
   .info-txt{font-size:15px;line-height:1.45}
@@ -268,6 +268,12 @@
   .info-card{max-height:calc(100vh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch}
   .xa{margin:2px 0 10px}
   .xa-st{background:var(--surface-2);border-radius:14px;padding:6px 6px 0}
+  .xa-st.d3{position:relative;padding:0;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(#1c2028,#0f1116);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+  .xa-st.d3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .xa-tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#aeb5c2;pointer-events:none;transition:opacity .5s}
+  .xa-lade{position:absolute;inset:0;display:grid;place-items:center;color:#8d95a3;font-size:13px}
+  .xa-mus{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--text-2);margin-top:8px}
+  .xa-mus i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
   .xa-st svg{display:block;width:100%;max-height:210px;color:var(--accent)}
   .xsv .fg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
   .xsv .fg.ol{stroke:var(--surface-2)}
@@ -4691,39 +4697,58 @@ const XA_UI = (() => {
   const HOLD = ['Position halten', 'Hold the position'];
   function html(id) {
     const X = EXA[id]; if (!X) return '';
-    return `<div class="xa" data-xa="${id}"><div class="xa-st"></div>
+    return `<div class="xa" data-xa="${id}"><div class="xa-st"></div><div class="xa-mus"></div>
       <div class="xa-ph"></div><div class="xa-cue"></div><div class="xa-bar"><i></i></div>
-      <div class="xa-ctl"><button data-x="play">${L ? '❚❚ Pause' : '❚❚ Pause'}</button><button data-x="slow" class="on">${L ? 'Slow-mo' : 'Zeitlupe'}</button><button data-x="norm">${L ? 'Normal' : 'Normal'}</button></div></div>`;
+      <div class="xa-ctl"><button data-x="play">${L ? '❚❚ Pause' : '❚❚ Pause'}</button><button data-x="slow">${L ? 'Slow-mo' : 'Zeitlupe'}</button><button data-x="norm" class="on">${L ? 'Normal' : 'Normal'}</button></div></div>`;
   }
   function list(id) {
     const X = EXA[id]; if (!X) return '';
     return `<ol class="xa-ol">${X.c.map(c => `<li>${esc(c[1 + L])}</li>`).join('')}</ol>`;
   }
   function grip(id) { const X = EXA[id]; return X && X.g ? esc(X.g[L]) : ''; }
+  // 3D-Figur (drei.js + drei.bin) erst laden, wenn jemand eine Übung öffnet. Ohne WebGL2 oder ohne Netz: Strichzeichnung.
+  let d3;
+  const D3 = () => d3 || (d3 = new Promise((ok, no) => {
+    if (!window.WebGL2RenderingContext || !window.DecompressionStream) return no(new Error('kein WebGL2'));
+    const s = document.createElement('script'); s.src = 'drei.js'; s.onload = () => ok(window.Drei3); s.onerror = () => no(new Error('drei.js')); document.head.append(s);
+  }).then(D => D.lade('drei.bin').then(() => D)).catch(e => { d3 = null; throw e; }));
+  const MUSN = { chest: ['Brust', 'Chest'], fdelt: ['Vordere Schulter', 'Front delts'], sdelt: ['Seitliche Schulter', 'Side delts'], rdelt: ['Hintere Schulter', 'Rear delts'], traps: ['Nacken', 'Traps'], biceps: ['Bizeps', 'Biceps'], triceps: ['Trizeps', 'Triceps'], forearms: ['Unterarme', 'Forearms'], abs: ['Bauch', 'Abs'], obliques: ['Seitlicher Bauch', 'Obliques'], lats: ['Latissimus', 'Lats'], midback: ['Oberer Rücken', 'Mid back'], lowback: ['Unterer Rücken', 'Lower back'], glutes: ['Po', 'Glutes'], hams: ['Beinbeuger', 'Hamstrings'], quads: ['Oberschenkel vorn', 'Quads'], calves: ['Waden', 'Calves'], adductors: ['Adduktoren', 'Adductors'], abductors: ['Abduktoren', 'Abductors'] };
   function mount(root) {
     const el = root.querySelector('[data-xa]'); if (!el) return;
-    const X = EXA[el.dataset.xa], TOT = XA.total(X), lis = root.querySelectorAll('.xa-ol li');
+    const id = el.dataset.xa, X = EXA[id], lis = root.querySelectorAll('.xa-ol li'), mus = EX_MUS[id];
     const st = el.querySelector('.xa-st'), ph = el.querySelector('.xa-ph'), cueEl = el.querySelector('.xa-cue'), bar = el.querySelector('.xa-bar i');
-    let t = .7, speed = .6, run = true, last = 0, lastI = -2, lastT = -1, lastPh = '';
-    function draw() {
-      const s = XA.at(X, t), cs = X.c.filter(c => c[0] === s.ph);
-      const cue = cs.length ? cs[Math.min(cs.length - 1, Math.floor(s.u * cs.length))] : null, i = cue ? X.c.indexOf(cue) : -1;
-      XA.draw(st, X, s.v, cue, i);
-      if (s.ph !== lastPh) { ph.textContent = X.st ? HOLD[L] : (X.o ? PHO : PH)[L][s.ph]; lastPh = s.ph; }
-      if (i !== lastI) { cueEl.innerHTML = cue ? `<b>${i + 1}</b><span>${esc(cue[1 + L])}</span>` : ''; lis.forEach((li, j) => li.classList.toggle('on', j === i)); lastI = i; }
-      bar.style.transform = `scaleX(${(t / TOT).toFixed(4)})`;
+    let t = 0, langsam = false, run = true, last = 0, lastI = -2, lastT = -1, lastPh = '', A = null;
+    const text = (phase, i, f) => {
+      if (phase !== lastPh) { ph.textContent = X.st ? HOLD[L] : (X.o ? PHO : PH)[L][phase === 'z' && A ? 's' : phase]; lastPh = phase; }
+      if (i !== lastI) { const c = X.c[i]; cueEl.innerHTML = c ? `<b>${i + 1}</b><span>${esc(c[1 + L])}</span>` : ''; lis.forEach((li, j) => li.classList.toggle('on', j === i)); lastI = i; }
+      bar.style.transform = `scaleX(${f.toFixed(4)})`;
+    };
+    function draw2() {
+      const s = XA.at(X, t), cs = X.c.filter(c => c[0] === s.ph), cue = cs.length ? cs[Math.min(cs.length - 1, Math.floor(s.u * cs.length))] : null, i = cue ? X.c.indexOf(cue) : -1;
+      XA.draw(st, X, s.v, cue, i); text(s.ph, i, t / XA.total(X));
     }
+    const flach = () => { A = null; st.className = 'xa-st'; st.textContent = ''; t = .7; lastT = -1; lastI = -2; lastPh = ''; modus = 2; };
+    let modus = 0; // 0 lädt, 2 Zeichnung, 3 3D
     function loop(ts) {
-      if (!el.isConnected) return;
-      if (run && last) t = (t + Math.min(.1, (ts - last) / 1000) * speed) % TOT;
-      last = ts; if (t !== lastT) { lastT = t; draw(); } requestAnimationFrame(loop);
+      if (!el.isConnected) return; requestAnimationFrame(loop);
+      const dt = last ? Math.min(.1, (ts - last) / 1000) : 0; last = ts;
+      if (modus === 3) { if (run) t = (t + dt * (langsam ? .4 : 1)) % A.plan.D; try { const q = A.zeichne(t, ts); if (q) text(q.z.ph, q.i, q.z.t / A.plan.D); } catch (e) { console.warn('3D', e); flach(); } }
+      else if (modus === 2) { if (run) t = (t + dt * (langsam ? .6 : 1)) % XA.total(X); if (t !== lastT) { lastT = t; draw2(); } }
     }
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-x]'); if (!b) return; e.stopPropagation();
       if (b.dataset.x === 'play') { run = !run; b.textContent = run ? '❚❚ Pause' : (L ? '▶ Play' : '▶ Abspielen'); }
-      else { speed = b.dataset.x === 'slow' ? .6 : 1; el.querySelectorAll('[data-x=slow],[data-x=norm]').forEach(x => x.classList.toggle('on', x === b)); }
+      else { langsam = b.dataset.x === 'slow'; el.querySelectorAll('[data-x=slow],[data-x=norm]').forEach(x => x.classList.toggle('on', x === b)); }
     });
-    draw(); requestAnimationFrame(loop);
+    if (mus) { const n = (s, f, k) => (s || '').split(' ').filter(Boolean).length ? `<span><i style="background:${f}"></i>${s.split(' ').filter(Boolean).map(m => esc((MUSN[m] || [m, m])[L])).join(', ')}</span>` : ''; el.querySelector('.xa-mus').innerHTML = n(mus[0], '#ff3b2a') + n(mus[1], '#ff8a3d'); }
+    st.className = 'xa-st d3'; st.innerHTML = `<div class="xa-lade">${L ? 'Loading 3D view …' : '3D-Ansicht lädt …'}</div>`;
+    const warte = setTimeout(() => { if (!modus) flach(); }, 9000);
+    D3().then(D => {
+      clearTimeout(warte); if (!el.isConnected) return; if (!D.has(id) || !mus) return flach();
+      if (modus) st.className = 'xa-st d3'; A = D.zeige(st, id, X, mus); t = 0; lastI = -2; lastPh = ''; modus = 3;
+      const tip = document.createElement('div'); tip.className = 'xa-tip'; tip.textContent = L ? 'Drag to rotate, pinch to zoom' : 'Mit dem Finger drehen, mit zwei Fingern zoomen'; st.append(tip); setTimeout(() => { tip.style.opacity = 0; }, 4500);
+    }).catch(e => { clearTimeout(warte); console.warn('3D', e); if (modus !== 2) flach(); });
+    requestAnimationFrame(loop);
   }
   return { html, list, grip, mount, has: id => !!EXA[id] };
 })();
