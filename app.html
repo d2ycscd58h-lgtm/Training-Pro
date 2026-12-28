@@ -647,6 +647,7 @@
 
 <script>
 const STANDALONE = true;
+const APP_VER = '81'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2368,7 +2369,7 @@ function viewSettings() {
     <div class="small muted" style="margin-top:6px">${LANG === 'en' ? 'Optional – used only for the body-weight badges. Stays on your phone.' : 'Freiwillig – nur für die Abzeichen nach Körpergewicht. Bleibt auf deinem Handy.'}</div>
     <label class="lab" style="margin-top:14px">${tx('Körperbild für die Muskelkarte', 'Body for the muscle map')}</label>
     <div class="seg">${[['m', tx('Mann', 'Male')], ['f', tx('Frau', 'Female')], ['d', tx('Divers', 'Diverse')]].map(([v, l]) => `<button data-act="mm-body" data-v="${v}" class="${PREF.body === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">${tx('Körpermodell', 'Body model')}: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, ${tx('bearbeitet', 'adapted')} · ${tx('Köpfe', 'Heads')}: ICT-FaceKit, © 2020 USC Institute for Creative Technologies, <a href="img/koerper/LIZENZ.txt" target="_blank" rel="noopener" style="color:inherit">MIT</a></div>
+    <div class="small muted" style="margin-top:6px">${tx('App-Version', 'App version')} ${APP_VER} · ${tx('Körpermodell', 'Body model')}: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, ${tx('bearbeitet', 'adapted')} · ${tx('Köpfe', 'Heads')}: ICT-FaceKit, © 2020 USC Institute for Creative Technologies, <a href="img/koerper/LIZENZ.txt" target="_blank" rel="noopener" style="color:inherit">MIT</a></div>
     <h2>${LANG === 'en' ? 'Training goal' : 'Trainingsziel'}</h2>
     <div class="small muted" style="margin:-4px 0 8px">${LANG === 'en' ? 'Decides how today\'s targets and prepared sets are calculated: more reps first, then more weight – or with “Maintain” exactly like last time.' : 'Bestimmt, wie die Ziele und vorbereiteten Sätze für heute berechnet werden: erst mehr Wiederholungen, dann mehr Gewicht – oder bei „Halten“ genau wie letztes Mal.'}</div>
     <div class="goal-pick">${Object.entries(GOALS).map(([k, g]) => { const [n, d] = LANG === 'en' ? g.en : g.de; return `<div class="goal-opt ${(PREF.goal || 'hyp') === k ? 'on' : ''}"><button data-act="goal" data-v="${k}"><b>${n}</b><span>${d}</span></button><button class="gi-btn" data-act="goal-info" data-v="${k}" aria-label="${LANG === 'en' ? 'Explanation' : 'Erklärung'}">i</button></div>`; }).join('')}</div>
@@ -4710,8 +4711,8 @@ const XA_UI = (() => {
   let d3;
   const D3 = () => d3 || (d3 = new Promise((ok, no) => {
     if (!window.WebGL2RenderingContext || !window.DecompressionStream) return no(new Error('kein WebGL2'));
-    const s = document.createElement('script'); s.src = 'drei.js'; s.onload = () => ok(window.Drei3); s.onerror = () => no(new Error('drei.js')); document.head.append(s);
-  }).then(D => D.lade('drei.bin').then(() => D)).catch(e => { d3 = null; throw e; }));
+    const s = document.createElement('script'); s.src = 'drei.js?v=' + APP_VER; s.onload = () => ok(window.Drei3); s.onerror = () => no(new Error('drei.js')); document.head.append(s);
+  }).then(D => D.lade().then(() => D)).catch(e => { d3 = null; throw e; }));
   const MUSN = { chest: ['Brust', 'Chest'], fdelt: ['Vordere Schulter', 'Front delts'], sdelt: ['Seitliche Schulter', 'Side delts'], rdelt: ['Hintere Schulter', 'Rear delts'], traps: ['Nacken', 'Traps'], biceps: ['Bizeps', 'Biceps'], triceps: ['Trizeps', 'Triceps'], forearms: ['Unterarme', 'Forearms'], abs: ['Bauch', 'Abs'], obliques: ['Seitlicher Bauch', 'Obliques'], lats: ['Latissimus', 'Lats'], midback: ['Oberer Rücken', 'Mid back'], lowback: ['Unterer Rücken', 'Lower back'], glutes: ['Po', 'Glutes'], hams: ['Beinbeuger', 'Hamstrings'], quads: ['Oberschenkel vorn', 'Quads'], calves: ['Waden', 'Calves'], adductors: ['Adduktoren', 'Adductors'], abductors: ['Abduktoren', 'Abductors'] };
   function mount(root) {
     const el = root.querySelector('[data-xa]'); if (!el) return;
@@ -4727,12 +4728,12 @@ const XA_UI = (() => {
       const s = XA.at(X, t), cs = X.c.filter(c => c[0] === s.ph), cue = cs.length ? cs[Math.min(cs.length - 1, Math.floor(s.u * cs.length))] : null, i = cue ? X.c.indexOf(cue) : -1;
       XA.draw(st, X, s.v, cue, i); text(s.ph, i, t / XA.total(X));
     }
-    const flach = () => { A = null; st.className = 'xa-st'; st.textContent = ''; t = .7; lastT = -1; lastI = -2; lastPh = ''; modus = 2; };
+    const flach = e => { const w = el.querySelector('.xa-mus'); if (e && w && !el.querySelector('.xa-warum')) { const q = document.createElement('div'); q.className = 'small muted xa-warum'; q.style.marginTop = '6px'; q.textContent = (L ? '3D view could not start: ' : '3D-Ansicht konnte nicht starten: ') + String(e.message || e).slice(0, 90) + ' (Version ' + APP_VER + ')'; w.after(q); } A = null; st.className = 'xa-st'; st.textContent = ''; t = .7; lastT = -1; lastI = -2; lastPh = ''; modus = 2; };
     let modus = 0; // 0 lädt, 2 Zeichnung, 3 3D
     function loop(ts) {
       if (!el.isConnected) return; requestAnimationFrame(loop);
       const dt = last ? Math.min(.1, (ts - last) / 1000) : 0; last = ts;
-      if (modus === 3) { if (run) t = (t + dt * (langsam ? .4 : 1)) % A.plan.D; try { const q = A.zeichne(t, ts); if (q) text(q.z.ph, q.i, q.z.t / A.plan.D); } catch (e) { console.warn('3D', e); flach(); } }
+      if (modus === 3) { if (run) t = (t + dt * (langsam ? .4 : 1)) % A.plan.D; try { const q = A.zeichne(t, ts); if (q) text(q.z.ph, q.i, q.z.t / A.plan.D); } catch (e) { console.warn('3D', e); flach(e); } }
       else if (modus === 2) { if (run) t = (t + dt * (langsam ? .6 : 1)) % XA.total(X); if (t !== lastT) { lastT = t; draw2(); } }
     }
     el.addEventListener('click', e => {
@@ -4747,7 +4748,7 @@ const XA_UI = (() => {
       clearTimeout(warte); if (!el.isConnected) return; if (!D.has(id) || !mus) return flach();
       if (modus) st.className = 'xa-st d3'; A = D.zeige(st, id, X, mus); t = 0; lastI = -2; lastPh = ''; modus = 3;
       const tip = document.createElement('div'); tip.className = 'xa-tip'; tip.textContent = L ? 'Drag to rotate, pinch to zoom' : 'Mit dem Finger drehen, mit zwei Fingern zoomen'; st.append(tip); setTimeout(() => { tip.style.opacity = 0; }, 4500);
-    }).catch(e => { clearTimeout(warte); console.warn('3D', e); if (modus !== 2) flach(); });
+    }).catch(e => { clearTimeout(warte); console.warn('3D', e); flach(e); });
     requestAnimationFrame(loop);
   }
   return { html, list, grip, mount, has: id => !!EXA[id] };
@@ -5827,7 +5828,18 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { Li
 Store.loadCache(); showSplash();
 Store.init();
 Lic.gate(); Lic.recheck();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+// Updates: beim Öffnen und beim Zurückkehren nachsehen. Direkt nach dem Start lädt die neue Version von selbst, später fragt ein Knopf.
+if ('serviceWorker' in navigator) window.addEventListener('load', () => {
+  const sw = navigator.serviceWorker, start = Date.now(), alt = !!sw.controller; let beruehrt = false, fertig = false;
+  addEventListener('pointerdown', () => { beruehrt = true; }, { once: true, capture: true });
+  sw.addEventListener('controllerchange', () => {
+    if (!alt || fertig) return; fertig = true;
+    if (!beruehrt && Date.now() - start < 15000) return location.reload();
+    const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = LANG === 'en' ? 'New version available · Load now' : 'Neue Version da · Jetzt laden';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap'; b.onclick = () => location.reload(); document.body.append(b);
+  });
+  sw.register('sw.js', { updateViaCache: 'none' }).then(g => { let z = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - z > 60000) { z = Date.now(); g.update().catch(() => {}); } }); }).catch(() => {});
+});
 </script>
 <script>
 /* „App installieren“: Chrome, Edge und Android öffnen ihr eigenes Installationsfenster. Auf dem iPhone erlaubt Apple

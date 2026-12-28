@@ -34,8 +34,8 @@ const Drei3 = (() => {
     function nr(o, d) { let [x, y] = q(o); x = Math.min(W - 14 * m, Math.max(14 * m, x + d * m)); y = Math.min(H - 14 * m, Math.max(14 * m, y - d * m)); g.fillStyle = F; g.beginPath(); g.arc(x, y, 10.5 * m, 0, 7); g.fill(); g.lineWidth = 2 * m; g.strokeStyle = 'rgba(0,0,0,.55)'; g.stroke(); g.fillStyle = '#000'; g.font = `800 ${12.5 * m}px system-ui,-apple-system,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, x, y + .5 * m); }
     nr(ort, 21); g.restore();
   }
-  async function lade(url) {
-    if (!bereit) bereit = (async () => { const r = await fetch(url); if (!r.ok) throw new Error('Modell ' + r.status); M = Drei.lade(MODELL, await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); })();
+  async function lade() {
+    if (!bereit) bereit = (async () => { const roh = Uint8Array.from(atob(MODELL_B64), c => c.charCodeAt(0)); M = Drei.lade(MODELL, await new Response(new Blob([roh]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); })();
     try { await bereit; } catch (e) { bereit = null; throw e; }
   }
   const has = id => !!UEB3D[id];
