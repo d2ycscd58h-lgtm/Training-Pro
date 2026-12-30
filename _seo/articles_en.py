@@ -491,4 +491,61 @@ ARTICLES_EN = [
 <h2>Bottom line</h2>
 <p>A strong back does not need ten exercises. One vertical pull, one row, something for the upper back and one exercise for the lower back are plenty. Do them cleanly, train your back twice a week and write down every set – then you will see in black and white how you are getting stronger.</p>
 '''},
+    {'slug': 'how-to-train-abs', 'de': 'bauch-trainieren', 'title': 'How to Train Abs at the Gym: The Best Exercises for a Strong Core', 'desc': 'Ab training at the gym: which ab exercises are worth it, how often and how many sets make sense – plus a ready-made ab workout to follow.', 'cat': 'Exercises', 'min': 6, 'date': '2026-12-30', 'body': '''<p>Few muscle groups get searched for as often as the abs. Many people do a hundred crunches every day – and wonder why little changes. Yet your abs work like any other muscle: they grow from a challenging stimulus, enough recovery and progression over time. In this guide you will learn which exercises are worth doing, how to combine them sensibly and what actually makes a six-pack visible.</p>
+<h2>What makes up your abs?</h2>
+<p>When people talk about "abs", they actually mean several muscles with different jobs:</p>
+<ul>
+<li><b>Rectus abdominis:</b> curls your upper body forward and tilts your pelvis up. It forms the well-known "six-pack".</li>
+<li><b>Obliques:</b> rotate and bend your torso and stop you from twisting sideways under load.</li>
+<li><b>Transverse abdominis:</b> sits deep, braces your midsection like a belt and stabilizes your spine.</li>
+</ul>
+<p>A good ab workout therefore covers three movement types: curling (flexion), rotating or side-bending, and stabilizing against movement.</p>
+<h2>The best ab exercises</h2>
+<h3>Curling: the rectus abdominis</h3>
+<ul>
+<li>[[cablecrunch]] – one of the best ab exercises because you can increase the weight on the cable stack in small steps. Actively round your back instead of just nodding down from the hips.</li>
+<li>[[hanglegraise]] – very demanding for the lower part. The key is to curl your pelvis up at the top instead of just swinging your legs.</li>
+<li>[[abmachine]] – good for beginners and for heavy sets because the machine guides the movement.</li>
+<li>[[crunch]] and [[legraise]] – the classics without equipment. Great for learning, but they quickly become too easy unless you make them harder.</li>
+</ul>
+<h3>Rotating and side-bending: the obliques</h3>
+<ul>
+<li>[[russiantwist]] – rotate your torso, not just your arms. Holding a weight plate makes it harder.</li>
+<li>[[bicyclecrunch]] – combines curling and rotating. Go slowly, otherwise it turns into leg work.</li>
+</ul>
+<h3>Stabilizing: the deep core</h3>
+<ul>
+<li>[[plank]] – body in a straight line, glutes lightly squeezed, no sagging lower back.</li>
+<li>[[sideplank]] – strengthens the side of your core and balances out crunches.</li>
+<li>[[abroller]] – one of the toughest stability exercises. Only roll out as far as you can keep your lower back stable.</li>
+</ul>
+<p>By the way: heavy compound lifts such as [[squat]] and [[deadlift]] also challenge your core a lot, because it has to keep your spine stable under load. They do not fully replace targeted ab work, but they are a great foundation.</p>
+<h2>How often and how much ab training?</h2>
+<p>You do not need to train abs every day. For most people, two to three sessions per week are enough, for example at the end of your regular workout. Two exercises with two to four sets each per session are plenty. How many sets per week make sense overall is covered in the guide on <a href="/en/guides/how-many-sets-per-muscle-per-week.html">sets per muscle per week</a>.</p>
+<p>For crunch variations, choose a resistance that lets you do roughly 8 to 15 clean reps. If you can easily do 30 or more, the exercise is too light for building muscle – add weight or pick a harder variation. Progress holds like the plank by adding time or using harder positions.</p>
+<h2>Example: an ab workout to follow</h2>
+<p>Add this to your training twice a week and alternate between day A and day B:</p>
+<table>
+<tr><th>Day</th><th>Exercise</th><th>Sets × reps</th></tr>
+<tr><td>A</td><td>Cable crunch</td><td>3 × 10–15</td></tr>
+<tr><td>A</td><td>Side plank</td><td>2 × 20–40 sec per side</td></tr>
+<tr><td>B</td><td>Hanging leg raise</td><td>3 × 8–12</td></tr>
+<tr><td>B</td><td>Russian twist</td><td>2 × 10–15 per side</td></tr>
+</table>
+<p>Rest periods of about 60 to 90 seconds between sets are usually enough here.</p>
+<h2>Getting stronger – abs included</h2>
+<p>The principle of <a href="/en/guides/progressive-overload.html">progressive overload</a> applies to your abs too: gradually increase weight, reps or hold time. If you always do the same 20 bodyweight crunches, your muscles eventually have no new reason to adapt. So log your ab exercises in your workout log as well – then you can see whether you really move more on the cable crunch than a month ago.</p>
+<h2>Why you often cannot see a six-pack</h2>
+<p>Trained abs are not automatically visible. Whether you can see them depends mainly on how much body fat sits on top – and where you store fat also varies genetically. Burning fat specifically on your belly through ab exercises does not work. Visible abs come from combining training with a diet that fits your goal.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Lots of reps without progression:</b> hundreds of easy crunches do little. Fewer, harder and cleaner sets work better.</li>
+<li><b>Pulling on your head:</b> during crunches, keep your hands lightly at your head so your neck does not take over.</li>
+<li><b>Swinging during leg raises:</b> lift and lower under control, otherwise your hip flexors do most of the work.</li>
+<li><b>Sagging back during planks and ab rollouts:</b> keep tension or make the exercise easier.</li>
+</ul>
+<p>If you have back pain or problems in your abdominal area, for example after pregnancy or surgery, check with a doctor which exercises are suitable for you before training.</p>
+<h2>Conclusion</h2>
+<p>Strong abs do not require daily marathon sessions. Two to three short sessions per week with one curling, one rotating and one stabilizing exercise, increasing weights and clean technique will get you further than any crunch challenge. Write down your sets – then your ab progress becomes measurable too.</p>
+'''},
 ]

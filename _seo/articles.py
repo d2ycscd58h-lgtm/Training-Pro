@@ -492,4 +492,61 @@ ARTICLES = [
 <h2>Fazit</h2>
 <p>Ein starker Rücken braucht keine zehn Übungen. Eine vertikale Zugübung, eine Ruderbewegung, etwas für den oberen Rücken und eine Übung für den unteren Rücken reichen völlig. Führe sie sauber aus, trainiere den Rücken zweimal pro Woche und notiere jeden Satz – dann siehst du schwarz auf weiß, wie du stärker wirst.</p>
 '''},
+    {'slug': 'bauch-trainieren', 'title': 'Bauch trainieren im Fitnessstudio: Die besten Übungen für eine starke Körpermitte', 'desc': 'Bauch trainieren im Gym: welche Bauchübungen sich lohnen, wie oft und wie viele Sätze sinnvoll sind – plus ein fertiges Bauchtraining zum Nachmachen.', 'cat': 'Übungen', 'min': 6, 'date': '2026-12-30', 'body': '''<p>Kaum eine Muskelgruppe wird so oft gegoogelt wie der Bauch. Viele machen dafür jeden Tag hundert Crunches – und wundern sich, dass sich wenig tut. Dabei funktionieren die Bauchmuskeln wie jeder andere Muskel: Sie wachsen durch einen fordernden Reiz, ausreichend Erholung und Steigerung über die Zeit. In diesem Artikel erfährst du, welche Übungen sich lohnen, wie du sie sinnvoll kombinierst und was ein Sixpack wirklich sichtbar macht.</p>
+<h2>Was gehört zur Bauchmuskulatur?</h2>
+<p>Wenn von „dem Bauch“ die Rede ist, sind eigentlich mehrere Muskeln gemeint, die unterschiedliche Aufgaben haben:</p>
+<ul>
+<li><b>Gerader Bauchmuskel:</b> Er rollt den Oberkörper ein und zieht das Becken nach oben. Er bildet das bekannte „Sixpack“.</li>
+<li><b>Schräge Bauchmuskeln:</b> Sie drehen und neigen den Rumpf und verhindern, dass du dich unter Last zur Seite verdrehst.</li>
+<li><b>Querer Bauchmuskel:</b> Er liegt tief, spannt den Bauch wie einen Gürtel an und stabilisiert die Wirbelsäule.</li>
+</ul>
+<p>Ein gutes Bauchtraining deckt deshalb drei Bewegungsarten ab: Einrollen (Beugen), Drehen bzw. Seitneigen und Stabilisieren gegen eine Bewegung.</p>
+<h2>Die besten Übungen für den Bauch</h2>
+<h3>Einrollen: der gerade Bauchmuskel</h3>
+<ul>
+<li>[[cablecrunch]] – eine der besten Bauchübungen, weil du das Gewicht am Kabelturm in kleinen Schritten steigern kannst. Runde den Rücken bewusst ein, statt nur aus der Hüfte nach unten zu nicken.</li>
+<li>[[hanglegraise]] – sehr fordernd für den unteren Teil. Entscheidend ist, dass du das Becken am Ende nach oben einrollst und nicht nur die Beine schwingst.</li>
+<li>[[abmachine]] – gut für Einsteiger und für schwere Sätze, weil die Maschine die Bewegung führt.</li>
+<li>[[crunch]] und [[legraise]] – die Klassiker ohne Gerät. Gut zum Lernen, werden aber schnell zu leicht, wenn du sie nicht erschwerst.</li>
+</ul>
+<h3>Drehen und Seitneigen: die schrägen Bauchmuskeln</h3>
+<ul>
+<li>[[russiantwist]] – drehe den Oberkörper, nicht nur die Arme. Mit einer Hantelscheibe in den Händen lässt sich die Übung steigern.</li>
+<li>[[bicyclecrunch]] – kombiniert Einrollen und Drehen. Langsam ausführen, sonst wird es reine Beinarbeit.</li>
+</ul>
+<h3>Stabilisieren: die tiefe Rumpfmuskulatur</h3>
+<ul>
+<li>[[plank]] – Körper in einer Linie, Po leicht angespannt, nicht ins Hohlkreuz fallen.</li>
+<li>[[sideplank]] – stärkt die seitliche Rumpfmuskulatur und ist ein guter Ausgleich zu Crunches.</li>
+<li>[[abroller]] – eine der anspruchsvollsten Stabilisationsübungen. Rolle nur so weit nach vorne, wie du den unteren Rücken stabil halten kannst.</li>
+</ul>
+<p>Übrigens: Auch schwere Grundübungen wie [[squat]] und [[deadlift]] fordern die Rumpfmuskulatur stark, weil sie die Wirbelsäule unter Last stabil halten muss. Sie ersetzen gezieltes Bauchtraining nicht ganz, sind aber eine gute Grundlage.</p>
+<h2>Wie oft und wie viel Bauchtraining?</h2>
+<p>Der Bauch muss nicht täglich trainiert werden. Für die meisten reichen zwei bis drei Einheiten pro Woche, zum Beispiel am Ende deines normalen Trainings. Pro Einheit genügen zwei Übungen mit je zwei bis vier Sätzen. Wie viele Sätze pro Woche insgesamt sinnvoll sind, erklärt der Artikel zu <a href="saetze-pro-muskel-pro-woche.html">Sätzen pro Muskel pro Woche</a>.</p>
+<p>Wähle bei Crunch-Varianten einen Widerstand, mit dem du etwa 8 bis 15 saubere Wiederholungen schaffst. Wenn du locker 30 oder mehr machen kannst, ist die Übung zu leicht für Muskelaufbau – dann nimm mehr Gewicht oder eine schwerere Variante. Halteübungen wie Plank steigerst du über die Zeit oder über schwierigere Positionen.</p>
+<h2>Beispiel: Bauchtraining zum Nachmachen</h2>
+<p>Hänge diese Einheit zweimal pro Woche an dein Training an und wechsle zwischen Tag A und Tag B:</p>
+<table>
+<tr><th>Tag</th><th>Übung</th><th>Sätze × Wdh.</th></tr>
+<tr><td>A</td><td>Kabel-Crunch</td><td>3 × 10–15</td></tr>
+<tr><td>A</td><td>Seitstütz</td><td>2 × 20–40 Sek. pro Seite</td></tr>
+<tr><td>B</td><td>Beinheben hängend</td><td>3 × 8–12</td></tr>
+<tr><td>B</td><td>Russian Twist</td><td>2 × 10–15 pro Seite</td></tr>
+</table>
+<p>Pausen von etwa 60 bis 90 Sekunden zwischen den Sätzen reichen hier meist aus.</p>
+<h2>Stärker werden – auch am Bauch</h2>
+<p>Auch für den Bauch gilt das Prinzip der <a href="progressive-ueberlastung.html">progressiven Überlastung</a>: Steigere nach und nach Gewicht, Wiederholungen oder Haltezeit. Wer immer die gleichen 20 Crunches ohne Zusatzgewicht macht, gibt dem Muskel irgendwann keinen neuen Grund mehr, sich anzupassen. Notiere deshalb auch Bauchübungen in deinem Trainingstagebuch – dann siehst du, ob du beim Kabel-Crunch wirklich mehr bewegst als vor einem Monat.</p>
+<h2>Warum man das Sixpack oft nicht sieht</h2>
+<p>Trainierte Bauchmuskeln sind nicht automatisch sichtbar. Ob man sie sieht, hängt vor allem davon ab, wie viel Körperfett darüber liegt – und das ist auch genetisch unterschiedlich verteilt. Gezieltes Fettverbrennen am Bauch durch Bauchübungen funktioniert nicht. Sichtbare Bauchmuskeln entstehen aus der Kombination von Training und einer Ernährung, die zu deinem Ziel passt.</p>
+<h2>Häufige Fehler</h2>
+<ul>
+<li><b>Zu viele Wiederholungen ohne Steigerung:</b> Hunderte leichte Crunches bringen wenig. Lieber weniger, dafür schwere und saubere Sätze.</li>
+<li><b>Ziehen am Kopf:</b> Bei Crunches die Hände nur leicht an den Kopf legen, damit der Nacken nicht die Arbeit übernimmt.</li>
+<li><b>Schwung beim Beinheben:</b> Kontrolliert anheben und absenken, sonst arbeiten vor allem die Hüftbeuger.</li>
+<li><b>Hohlkreuz bei Plank und Bauchroller:</b> Spannung halten oder die Übung vereinfachen.</li>
+</ul>
+<p>Hast du Rückenschmerzen oder Beschwerden im Bauchbereich, etwa nach einer Schwangerschaft oder Operation, lass vor dem Training ärztlich abklären, welche Übungen für dich geeignet sind.</p>
+<h2>Fazit</h2>
+<p>Ein starker Bauch braucht keine täglichen Marathon-Einheiten. Zwei bis drei kurze Einheiten pro Woche mit einer Einroll-, einer Dreh- und einer Stabilisationsübung, steigende Gewichte und saubere Technik bringen dich weiter als jede Crunch-Challenge. Schreib deine Sätze auf – dann wird auch der Fortschritt am Bauch messbar.</p>
+'''},
 ]
