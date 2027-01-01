@@ -654,7 +654,7 @@
 
 <script>
 const STANDALONE = true;
-const APP_VER = '84'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
+const APP_VER = '85'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1174,7 +1174,7 @@ const UI_EN = {
   'In diesem Monat noch kein Training eingetragen.': 'No workouts logged this month yet.',
   '📲 Die Übernahme in den Handy-Kalender geht in der App auf deinem Startbildschirm.': '📲 Adding to your phone calendar works in the app on your home screen.',
   'Vormonat': 'Previous month', 'Nächster Monat': 'Next month', 'Ändern': 'Change', 'Plan löschen': 'Delete plan', 'Training planen': 'Plan workout', 'Geplantes Training ändern': 'Change planned workout',
-  'Was trainierst du?': 'What are you training?', 'Uhrzeit': 'Time', 'Erinnerung': 'Reminder', 'Keine': 'None', '15 min vorher': '15 min before', '30 min vorher': '30 min before', '1 Std. vorher': '1 h before', '2 Std. vorher': '2 h before',
+  'Was trainierst du?': 'What are you training?', 'Uhrzeit': 'Time', 'Erinnerung': 'Reminder', 'Keine': 'None', 'Zur Startzeit': 'At start time', '15 min vorher': '15 min before', '30 min vorher': '30 min before', '1 Std. vorher': '1 h before', '2 Std. vorher': '2 h before',
   'Wiederholen': 'Repeat', 'Nur dieser Tag': 'This day only', 'Jede Woche, 4 Wochen': 'Weekly, 4 weeks', 'Jede Woche, 8 Wochen': 'Weekly, 8 weeks', 'Jede Woche, 12 Wochen': 'Weekly, 12 weeks',
   'Speichern': 'Save', 'Tag öffnen': 'Open day', '▶ Jetzt starten': '▶ Start now', '📲 In Handy-Kalender': '📲 Add to phone calendar',
   'Name der Routine': 'Routine name', '+ Übungen hinzufügen': '+ Add exercises', 'Löschen': 'Delete', 'z. B. Brust-Tag': 'e.g. Chest day', 'Nach oben': 'Move up', 'Nach unten': 'Move down', 'Entfernen': 'Remove',
@@ -3006,7 +3006,15 @@ function viewCalendar() {
 const PLAN_GROUPS = ['Brust', 'Rücken', 'Beine', 'Po', 'Schultern', 'Arme', 'Bauch', 'Cardio'];
 function planGroup(P) { if (!P) return null; const r = P.r && routineById(P.r); return r ? routineGroup(r) : (P.g || null); }
 function planLabel(P) { const r = P.r && routineById(P.r); return r ? (r.name || 'Routine') : P.g ? P.g + '-Tag' : 'Training'; }
-const REMIND = [[0, 'Keine'], [15, '15 min vorher'], [30, '30 min vorher'], [60, '1 Std. vorher'], [120, '2 Std. vorher']];
+const REMIND = [[0, 'Keine'], [-1, 'Zur Startzeit'], [15, '15 min vorher'], [30, '30 min vorher'], [60, '1 Std. vorher'], [120, '2 Std. vorher']];
+const planRemAt = (k, P) => { const [h, m] = (P.t || '18:00').split(':'), d = keyDate(k); d.setHours(+h, +m - Math.max(0, +P.a || 0), 0, 0); return d.getTime(); };
+/* Anstehende Erinnerungen. Die iPhone-App (window.TTUhr) plant daraus Mitteilungen; die Web-App kann selbst keine schicken und nutzt den Kalender. */
+function planReminders() {
+  const en = LANG === 'en', vor = { 15: en ? 'In 15 minutes' : 'In 15 Minuten', 30: en ? 'In 30 minutes' : 'In 30 Minuten', 60: en ? 'In 1 hour' : 'In 1 Stunde', 120: en ? 'In 2 hours' : 'In 2 Stunden' };
+  return Object.keys(S.plan).filter(k => S.plan[k] && +S.plan[k].a && k >= todayKey() && !mainGroup(k)).sort().map(k => { const P = S.plan[k], t = P.t || '18:00', l = trText(planLabel(P));
+    return { id: k, zeit: planRemAt(k, P), titel: '🏋️ ' + l, text: vor[P.a] ? `${vor[P.a]} ${en ? 'it starts' : 'geht’s los'} (${t}${en ? '' : ' Uhr'})` : (en ? 'Time for your workout 💪' : 'Zeit für dein Training 💪') }; })
+    .filter(x => x.zeit > Date.now()).slice(0, 50);
+}
 function planForm(k, P) {
   P = P || { r: S.routines[0] ? S.routines[0].id : null, g: S.routines[0] ? null : 'Brust', t: lsGet('tt_lastTime') || '18:00', a: lsGet('tt_lastRemind') ?? 60 };
   const opts = S.routines.filter(r => !r.auto).map(r => `<button type="button" class="chipsel ${P.r === r.id ? 'on' : ''}" data-pv="r:${r.id}">${esc(r.name || 'Routine')}</button>`).join('') +
@@ -3015,6 +3023,7 @@ function planForm(k, P) {
     <label class="lab">Was trainierst du?</label><div class="chipwrap" id="pf-what">${opts}</div>
     <div class="row" style="gap:10px"><div class="grow"><label class="lab">Uhrzeit</label><input class="f" type="time" id="pf-time" value="${esc(P.t || '18:00')}"></div>
     <div class="grow"><label class="lab">Erinnerung</label><select class="f" id="pf-alarm">${REMIND.map(([v, l]) => `<option value="${v}" ${+P.a === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    ${window.TTUhr ? '' : `<div class="small muted" style="margin-top:6px">${tx('Die Erinnerung kommt aus deinem Handy-Kalender. Du kannst das Training nach dem Speichern dort eintragen.', 'The reminder comes from your phone calendar. You can add the workout there after saving.')}</div>`}
     <label class="lab">Wiederholen</label><select class="f" id="pf-rep"><option value="0">Nur dieser Tag</option><option value="4">Jede Woche, 4 Wochen</option><option value="8">Jede Woche, 8 Wochen</option><option value="12">Jede Woche, 12 Wochen</option></select>
     <input type="hidden" id="pf-sel" value="${P.r ? 'r:' + P.r : 'g:' + (P.g || 'Brust')}">`;
 }
@@ -3033,7 +3042,13 @@ async function editPlan(k, existing) {
   const n = Math.max(1, form.rep);
   for (let i = 0; i < n; i++) { const kk = shiftKey(k, i * 7); S.plan[kk] = i === 0 ? P : { ...P, id: 'p_' + uid() }; }
   Store.saveSettings();
-  toast(n > 1 ? `${n} Trainings geplant` : 'Training geplant');
+  if (P.a && n === 1 && planRemAt(k, P) <= Date.now()) toast(tx('Geplant. Die Erinnerungszeit ist schon vorbei.', 'Planned. The reminder time has already passed.'));
+  else if (P.a && window.TTUhr && TTUhr.erinnern) TTUhr.erinnern(k);
+  else { toast(n > 1 ? `${n} Trainings geplant` : 'Training geplant');
+    if (P.a && STANDALONE) { render();
+      if (await modal({ title: tx('Noch ein Schritt für die Erinnerung', 'One more step for the reminder'), ok: tx('In Handy-Kalender', 'Add to calendar'), cancel: tx('Später', 'Later'),
+        body: tx('Im Browser kann die App dich nicht selbst erinnern. Trag das Training in deinen Handy-Kalender ein, dann meldet er sich rechtzeitig.', 'In the browser the app cannot remind you itself. Add the workout to your phone calendar and it will notify you in time.') }))
+        exportICS([...Array(n)].map((_, i) => shiftKey(k, i * 7))); } }
   return true;
 }
 
@@ -3048,7 +3063,7 @@ function icsText(keys) {
     const desc = r ? 'Übungen: ' + r.exIds.map(exById).filter(Boolean).map(x => x.name).join(', ') : 'Geplant in deiner Trainings-App';
     return ['BEGIN:VEVENT', 'UID:' + (P.id || k) + '@trainingstagebuch', 'DTSTAMP:' + stamp, 'DTSTART;TZID=Europe/Berlin:' + start, 'DTEND;TZID=Europe/Berlin:' + endS,
       'SUMMARY:' + esc2('🏋️ ' + planLabel(P)), 'DESCRIPTION:' + esc2(desc),
-      ...(P.a ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2('Training: ' + planLabel(P)), 'TRIGGER:-PT' + P.a + 'M', 'END:VALARM'] : []), 'END:VEVENT'].join('\r\n'); });
+      ...(P.a ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2('Training: ' + planLabel(P)), 'TRIGGER:-PT' + Math.max(0, +P.a) + 'M', 'END:VALARM'] : []), 'END:VEVENT'].join('\r\n'); });
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Trainingstagebuch//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VTIMEZONE', 'TZID:Europe/Berlin', 'BEGIN:STANDARD', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'END:STANDARD',
     'BEGIN:DAYLIGHT', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'END:DAYLIGHT', 'END:VTIMEZONE',
