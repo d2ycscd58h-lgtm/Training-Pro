@@ -387,21 +387,25 @@
   .fr-cmp th:first-child,.fr-cmp td:first-child{text-align:left;color:var(--muted)}
   .fr-cmp td.win{color:var(--accent);font-weight:700}
   body.fr-wait main{opacity:.55;pointer-events:none}
-  .bdg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .bdg-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
   .bdg{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 2px;color:inherit;font:inherit;cursor:pointer}
   .bdg .bdg-svg{width:100%;max-width:74px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
   .bdg.won .bdg-svg{animation:bdgIn .5s ease-out}
   .bdg.lock .bdg-svg{filter:grayscale(1) brightness(.55) contrast(.9);opacity:.55}
-  .bdg-n{font-size:11.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--text-2);min-height:28px}
+  .bdg-n{max-width:100%;overflow-wrap:break-word;hyphens:auto;font-size:11.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--text-2);min-height:28px}
   .bdg.won .bdg-n{color:var(--text)}
   .bdg-bar{display:block;width:80%;height:4px;border-radius:3px;background:var(--line);overflow:hidden}.bdg-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
   .bdg-bar.big{width:100%;height:8px;margin-top:14px}
   .bdg-ex{position:absolute;top:0;right:4px;width:24px;height:24px;border-radius:7px;background:var(--surface-2);padding:2px;z-index:1}.bdg-ex .ex{width:100%;height:100%}
   .bdg-full .modal{max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;width:min(560px,94vw);overflow:hidden}
   .bdg-full .bdg-scroll{flex:1 1 auto;min-height:0}
-  .bdg-scroll{overflow:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+  .bdg-scroll{overflow:hidden auto;touch-action:pan-y;margin-top:10px;-webkit-overflow-scrolling:touch}
+  .notips .tipx{display:none!important}
+  .tourcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 4px}.tourcard .grow>*{display:block}.tour-pl{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:16px;padding-left:3px}
+  .tour-bg{align-items:center}.tour-box{width:min(100%,420px);display:flex;flex-direction:column;gap:10px}.tour-box video{width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px - var(--safe-bottom));object-fit:contain;border-radius:18px;background:#121211}.tour-err{color:#fff;text-align:center}
+  .cathead.hist-j{font-size:19px;font-weight:800;margin-top:10px}.cathead.hist-m{margin:6px 0 8px}.cathead.in{padding-left:14px}
   .bdg-cat{margin-bottom:14px}.bdg-h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-2);margin:6px 2px 8px}
-  .bdg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .bdg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .bdg-detail{text-align:center}.bdg-big{width:150px;margin:6px auto 10px}.bdg-big svg{width:100%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
   .bdg-detail.lock .bdg-big svg{filter:grayscale(1) brightness(.6);opacity:.6}
   .bdg-detail.won .bdg-big{position:relative}.bdg-detail.won .bdg-big::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:bdgShine 2.6s ease-in-out infinite;clip-path:polygon(50% 3%,89% 24%,89% 65%,50% 86%,11% 65%,11% 24%)}
@@ -650,7 +654,7 @@
 
 <script>
 const STANDALONE = true;
-const APP_VER = '83'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
+const APP_VER = '84'; // bei jedem Update zusammen mit CACHE in sw.js erhöhen
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1412,6 +1416,24 @@ function applyPrefs() {
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? '#121211' : '#f3f3f1';
 }
 function savePrefs() { lsSet('tt_prefs', PREF); applyPrefs(); }
+/* Hinweistexte (Klasse tipx): nur am Anfang sichtbar. Nach 5 Trainingstagen oder 7 Nutzungstagen blenden sie sich aus.
+   Warnungen, Datenschutz und leere Seiten sind keine tipx und bleiben. In den Einstellungen von Hand umschaltbar (PREF.tips). */
+{ const d = new Date().toDateString(), n = lsGet('tt_nutz') || { n: 0 }; if (n.d !== d) lsSet('tt_nutz', { d, n: n.n + 1 }); }
+const tipsAuto = () => sortedDayKeys().length < 5 && (lsGet('tt_nutz') || { n: 0 }).n <= 7;
+const tipsOn = () => PREF.tips == null ? tipsAuto() : !!PREF.tips;
+const tourCardHTML = () => `<h2 style="margin-top:4px">${tx('So funktioniert die App', 'How the app works')}</h2>
+    <button class="card tourcard" data-act="tour"><span class="tour-pl">▶</span><span class="grow" style="text-align:left"><b>${tx('Kurzes Erklärvideo ansehen', 'Watch the short video')}</b><span class="small t2">${tx('Alles im Schnelldurchlauf', 'Everything at a glance')} · ${tx('1:18', '1:09')} min</span></span></button>
+    <label class="lab">${tx('Hinweistexte in der App', 'Hints in the app')}</label>
+    <div class="seg">${[['1', tx('Anzeigen', 'Show')], ['0', tx('Ausblenden', 'Hide')]].map(([v, l]) => `<button data-act="tips" data-v="${v}" class="${(tipsOn() ? '1' : '0') === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const TOUR = { url: 'img/app/rundgang-1' };
+function tourOpen() {
+  const url = TOUR.url + (LANG === 'en' ? '-en' : ''), bg = document.createElement('div'); bg.className = 'modal-bg tour-bg';
+  bg.innerHTML = `<div class="tour-box"><video src="${url}.mp4" poster="${url}.jpg" controls playsinline preload="auto"></video><button class="btn block" data-close>${tx('Schließen', 'Close')}</button></div>`;
+  const v = bg.querySelector('video'), zu = () => { v.pause(); v.removeAttribute('src'); v.load(); bg.remove(); };
+  v.addEventListener('error', () => { if (v.getAttribute('src') && !bg.querySelector('.tour-err')) v.insertAdjacentHTML('afterend', `<div class="tour-err small">${tx('Das Video braucht Internet. Versuch es gleich noch einmal.', 'The video needs internet. Please try again.')}</div>`); });
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-close]')) zu(); });
+  document.body.appendChild(bg); const p = v.play(); if (p) p.catch(() => {});
+}
 applyPrefs();
 /* ================= State & storage ================= */
 const S = { settings: false,
@@ -1422,7 +1444,7 @@ const S = { settings: false,
   nosug: [],           // Übungen, die nicht mehr vorgeschlagen werden (ohne Studios)
   days: {},            // key -> {date, entries:[{exId,name,icon,sets:[{w,r}]}]}
   tab: 'today', day: todayKey(), ex: null, cal: null, routines: [], plan: {}, q: '', pq: '', open: lsGet('tt_open') || {}, redit: null, pick: false,
-  prog: { ex: null, metric: 'max' }, openDay: null, calMode: lsGet('tt_calmode') || 'train',
+  prog: { ex: null, metric: 'max' }, openDay: null, hist: {}, calMode: lsGet('tt_calmode') || 'train',
 };
 const allExercises = () => [...BUILTIN.filter(b => !S.hidden.includes(b.id)), ...S.custom];
 const exById = id => BUILTIN.find(b => b.id === id) || S.custom.find(c => c.id === id);
@@ -1588,7 +1610,7 @@ function tagLegend(sets) {
   if (v.some(s => s.dr)) parts.push(tx('D = Dropsatz', 'D = drop set'));
   if (v.some(s => s.rpe != null)) parts.push(tx('RPE = gefühlte Anstrengung von 1 bis 10', 'RPE = perceived exertion from 1 to 10'));
   if (v.some(lrSplit)) parts.push(tx('L/R = linke/rechte Seite', 'L/R = left/right side'));
-  return parts.length ? `<div class="small muted legend">${parts.join(' · ')}</div>` : '';
+  return parts.length ? `<div class="tipx small muted legend">${parts.join(' · ')}</div>` : '';
 }
 // Körpergewichts-Übungen: Anteil des Körpergewichts, der bewegt wird (Richtwerte). -1 = Unterstützung wird abgezogen.
 const BW_EX = { pullup: 1, chinup: 1, dips: 1, assistpullup: -1, benchdip: 0.7, pushup: 0.65, backext: 0.5, lunge: 0.8, walklunge: 0.8, bulgarian: 0.85, stepup: 0.85, hanglegraise: 0.35, legraise: 0.3, crunch: 0.3, abroller: 0.5, glutebridge: 0.5, frogpump: 0.5, plank: 0.65, sideplank: 0.6 };
@@ -1634,7 +1656,7 @@ function touchDay(k) { if (k !== todayKey()) return; const d = S.days[k]; if (!d
 function timerInfo(k) { const d = S.days[k]; if (!d || !d.start) return null; const live = !d.finished && k === todayKey() && (!!d.run || Date.now() - (d.end || d.start) < LIVE_MS); return { live, start: d.start, end: d.end || d.start }; }
 function timerHTML(k) {
   const t = timerInfo(k);
-  if (!t) return k === todayKey() ? '<span class="muted">⏱ Die Trainingszeit startet mit „Start“ bei Cardio oder mit deinem ersten Eintrag</span>' : '';
+  if (!t) return k === todayKey() && tipsOn() ? '<span class="muted">⏱ Die Trainingszeit startet mit „Start“ bei Cardio oder mit deinem ersten Eintrag</span>' : '';
   if (t.live) return `<div class="row between"><div>⏱ <b class="tclock" data-timer="${k}">${clock((Date.now() - t.start) / 1000)}</b> <span class="muted">seit ${hhmm(t.start)}</span></div><button class="btn sm end-btn" data-act="finish-day">■ Training beenden</button></div>`;
   return `${S.days[k].finished ? '✅ Training beendet · ' : '⏱ '}Trainingszeit <b>${fmtDur(t.end - t.start)}</b> <span class="muted">(${hhmm(t.start)}–${hhmm(t.end)})</span>`;
 }
@@ -1695,7 +1717,7 @@ function suggestion(prev) {
         : tx(`Willkommen zurück! Nach ${wk} Wochen Pause startest du mit etwa 10 % weniger Gewicht. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off you start with about 10% less weight. From your next workout you progress again.`))
       : tx(`Willkommen zurück! Nach ${wk} Wochen Pause ist das Ziel heute, die Werte vom letzten Mal zu schaffen. Ab dem nächsten Training steigerst du dich wieder.`, `Welcome back! After ${wk} weeks off, today's goal is to match last time. From your next workout you progress again.`)}</div>` : '';
   const pz = goalOf().keep ? pause.replace('Ab dem nächsten Training steigerst du dich wieder.', 'Danach geht es mit deinen gewohnten Werten weiter.').replace('From your next workout you progress again.', 'After that you continue with your usual numbers.') : pause;
-  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${tm ? tx('Sek.', 's') : 'Wdh.'}</b> im 1. Satz <span class="small t2">– Ziele für jeden Satz stehen unten</span>${pz}`;
+  return `<b>${t.w != null ? fmtNum(t.w) + ' kg × ' : ''}${t.r} ${tm ? tx('Sek.', 's') : 'Wdh.'}</b> im 1. Satz <span class="tipx small t2">– Ziele für jeden Satz stehen unten</span>${pz}`;
 }
 
 /* ================= Muskelkarte: Körperbild (Mann / Frau / Divers) ================= */
@@ -1771,7 +1793,7 @@ function muscleMapHTML() {
   h += `<div class="seg mm-seg">${[[7, tx('7 Tage', '7 days')], [30, tx('30 Tage', '30 days')]].map(([v, l]) => `<button data-act="mm-days" data-v="${v}" class="${days === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="mm-bodies"><div><div class="mm-lab">${tx('Vorne', 'Front')}</div>${BODY.svg(g, 'front', fill)}</div><div><div class="mm-lab">${tx('Hinten', 'Back')}</div>${BODY.svg(g, 'back', fill)}</div></div>
     <div class="mm-leg"><span class="mm-l0"><i class="l0"></i>${tx('nicht trainiert', 'not trained')}</span><div class="mm-grad"><div class="mm-bar"></div><div class="mm-gl"><span>${tx('wenig', 'a little')}</span><span>${tx('gut trainiert', 'well trained')}</span></div></div></div>
-    <div class="small muted" style="text-align:center;margin-top:2px">${tx('Farbe nach Sätzen pro Woche: von hellblau bis grün ab 10 Sätzen. Tippe auf einen Muskel.', 'Colour by sets per week: light blue up to green at 10+ sets. Tap a muscle.')}</div>`;
+    <div class="tipx small muted" style="text-align:center;margin-top:2px">${tx('Farbe nach Sätzen pro Woche: von hellblau bis grün ab 10 Sätzen. Tippe auf einen Muskel.', 'Colour by sets per week: light blue up to green at 10+ sets. Tap a muscle.')}</div>`;
   if (any && low.length) h += `<div class="mm-low"><b>${tx('Zu kurz gekommen', 'Needs more work')}:</b> ${low.map(esc).join(', ')}</div>`;
   if (!any) h += `<div class="mm-low">${tx('Noch keine Sätze in diesem Zeitraum. Sobald du trainierst, färben sich die Muskeln ein.', 'No sets in this period yet. Once you train, the muscles light up.')}</div>`;
   if (PREF.body) h += `<button class="linkbtn small mm-chg" data-act="mm-body-ask">${tx('Körperbild ändern', 'Change body')}</button>`;
@@ -1981,7 +2003,7 @@ function wtRender(bg) {
   bg.querySelector('.wt').innerHTML = `<div class="row between"><h3 style="margin:0">✨ ${tx('Was trainiere ich heute?', 'What should I train today?')}</h3><button class="icon-btn" data-wt="close" aria-label="${tx('Schließen', 'Close')}">${SV.x}</button></div>
     <div class="lab">${tx('Zeit', 'Time')}</div>${seg('min', [[30, '30 min'], [45, '45 min'], [60, '60 min'], [75, '75 min']])}
     <div class="lab">${tx('Übungsart', 'Exercise type')}</div>${seg('eq', [['mix', tx('Gemischt', 'Mixed')], ['guided', tx('Geführt', 'Machines')], ['free', tx('Frei', 'Free')], ['body', tx('Körper&shy;gewicht', 'Body&shy;weight')]])}
-    <div class="small muted wt-eqd">${{ mix: tx('Alles, was ein Studio hat: Maschinen, Kabelzug, Lang- und Kurzhanteln.', 'Everything a gym has: machines, cables, barbells and dumbbells.'), guided: tx('Geführte Übungen: Maschinen, Kabelzug und Multipresse – die Bewegung ist vorgegeben.', 'Guided exercises: machines, cables and Smith machine – the path is fixed.'), free: tx('Freie Übungen: Langhantel, Kurzhanteln und eigenes Körpergewicht wie Klimmzüge oder Dips.', 'Free exercises: barbell, dumbbells and bodyweight like pull-ups or dips.'), body: tx('Ganz ohne Geräte, z. B. zu Hause oder unterwegs.', 'No equipment at all, e.g. at home or travelling.') }[WT.eq]}</div>
+    <div class="tipx small muted wt-eqd">${{ mix: tx('Alles, was ein Studio hat: Maschinen, Kabelzug, Lang- und Kurzhanteln.', 'Everything a gym has: machines, cables, barbells and dumbbells.'), guided: tx('Geführte Übungen: Maschinen, Kabelzug und Multipresse – die Bewegung ist vorgegeben.', 'Guided exercises: machines, cables and Smith machine – the path is fixed.'), free: tx('Freie Übungen: Langhantel, Kurzhanteln und eigenes Körpergewicht wie Klimmzüge oder Dips.', 'Free exercises: barbell, dumbbells and bodyweight like pull-ups or dips.'), body: tx('Ganz ohne Geräte, z. B. zu Hause oder unterwegs.', 'No equipment at all, e.g. at home or travelling.') }[WT.eq]}</div>
     <div class="lab">${tx('Fokus', 'Focus')}</div>${seg('foc', [['auto', tx('Automatisch', 'Auto')], ['full', tx('Ganzkörper', 'Full body')], ['upper', tx('Oberkörper', 'Upper')], ['lower', tx('Beine', 'Legs')]])}
     <div class="wt-res"><div class="wt-head"><b>${esc(tx('Heute: ', 'Today: ') + wtFocName(P.foc))}</b><span class="small muted"> · ${P.list.length} ${tx('Übungen', 'exercises')} · ${tx('je', 'each')} ${P.sets} ${tx('Sätze', 'sets')}</span></div>
     ${why ? `<div class="small t2 wt-why">${esc(why)}</div>` : ''}
@@ -1989,7 +2011,7 @@ function wtRender(bg) {
     ${P.list.length ? P.list.map((x, i) => `<div class="rrow wt-row">${icon(x.icon, 'ic')}<span class="grow"><span class="nm">${esc(x.name)}</span><span class="small muted">${exMuscles(x)[0].slice(0, 2).map(musName).join(', ')}</span></span><button class="icon-btn" data-wt="swap" data-i="${i}" aria-label="${tx('Andere Übung', 'Other exercise')}">↻</button></div>`).join('') : `<div class="small t2">${tx('Für diese Auswahl gibt es keine passenden Übungen.', 'No exercises fit this selection.')}</div>`}</div>
     ${WT.swapped && exById(WT.swapped) ? `<div class="small wt-swapped">↻ ${esc(exById(WT.swapped).name)} ${tx('getauscht.', 'swapped.')} <button class="linkbtn small" data-wt="nosug" data-id="${WT.swapped}">${(S.gyms || []).length ? tx('Gibt es hier nicht – nicht mehr vorschlagen', 'Not at this gym – don\'t suggest again') : tx('Nicht mehr vorschlagen', 'Don\'t suggest again')}</button></div>` : ''}
     <div class="row" style="margin-top:12px;gap:8px"><button class="btn grow" data-wt="shuffle">🎲 ${tx('Mischen', 'Shuffle')}</button><button class="btn primary grow" data-wt="go" ${P.list.length ? '' : 'disabled'}>▶ ${tx('Training starten', 'Start workout')}</button></div>
-    <div class="small muted" style="margin-top:8px;text-align:center">${tx('Ausgewählt nach deinen ausgeruhten Muskeln und Übungen, die du kennst.', 'Picked from your rested muscles and exercises you know.')}</div>`;
+    <div class="tipx small muted" style="margin-top:8px;text-align:center">${tx('Ausgewählt nach deinen ausgeruhten Muskeln und Übungen, die du kennst.', 'Picked from your rested muscles and exercises you know.')}</div>`;
 }
 function wtStart() {
   const P = WT.plan; if (!P || !P.list.length) return;
@@ -2257,7 +2279,7 @@ let lastView = null;
 function render() {
   const v = [!!S.settings, S.tab, S.ex, !!S.redit, !!S.pick, !!S.cal, S.food || ''].join('|'), same = v === lastView, m = $('#main');
   const keep = same ? [...m.querySelectorAll('.chips,.fd-pills,.rcards')].map(c => c.scrollLeft) : null;
-  render0();
+  document.body.classList.toggle('notips', !tipsOn()); render0();
   if (same) m.querySelectorAll('.chips,.fd-pills,.rcards').forEach((c, i) => { if (keep[i]) c.scrollLeft = keep[i]; });
   else if (lastView && m.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) m.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
   lastView = v;
@@ -2318,9 +2340,9 @@ function viewFood() {
   const flt = S.foodF || 'all', en = LANG === 'en';
   const list = FOOD.recipes.filter(r => flt === 'all' || r.kind === flt || (r.ph || []).includes(flt));
   return `<div class="fd-pills">${fdFilters().map(([k, l]) => `<button data-act="fd-filter" data-f="${k}" class="${flt === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
-    <div class="small t2 fd-hint">${esc(FD_HINT[flt][en ? 1 : 0])}</div>
+    <div class="tipx small t2 fd-hint">${esc(FD_HINT[flt][en ? 1 : 0])}</div>
     <div class="fd-list">${list.map(fdCard).join('')}</div>
-    <div class="card" style="margin-top:16px"><b>${tx('7-Tage-Ernährungspläne', '7-day meal plans')}</b><div class="small t2" style="margin:4px 0 10px">${tx('Fertige Wochenpläne für Muskelaufbau und Abnehmen mit Einkaufsliste.', 'Ready-made weekly plans for building muscle and losing fat, with shopping lists.')}</div>
+    <div class="card" style="margin-top:16px"><b>${tx('7-Tage-Ernährungspläne', '7-day meal plans')}</b><div class="tipx small t2" style="margin:4px 0 10px">${tx('Fertige Wochenpläne für Muskelaufbau und Abnehmen mit Einkaufsliste.', 'Ready-made weekly plans for building muscle and losing fat, with shopping lists.')}</div>
     <a class="btn block fd-link" href="${en ? '/en/nutrition/' : '/ernaehrung/'}" target="_blank" rel="noopener">${tx('Pläne auf der Website ansehen', 'View plans on the website')}</a></div>`;
 }
 function fdStepper(k, label, v, max) {
@@ -2364,48 +2386,48 @@ function greetingHTML() {
   return `<span class="hi">${hi}${n ? ' ' + esc(n) : ''} 👋</span><span class="hi-sub">${sub}${n ? '' : ' <button class="linkbtn" data-act="settings">Namen festlegen</button>'}</span>`;
 }
 function viewSettings() {
-  return `${OLD_HOST ? `<div class="card fr-inv" style="margin-bottom:14px"><b>📦 ${LANG === 'en' ? 'The app has moved' : 'Die App ist umgezogen'}</b><div class="small t2" style="margin:4px 0 10px">${LANG === 'en' ? 'New address: meintrainingstagebuch.com – with friends & groups.' : 'Neue Adresse: meintrainingstagebuch.com – mit Freunden & Gruppen.'}</div><button class="btn primary block" data-act="move-guide">${LANG === 'en' ? 'Show guide' : 'Anleitung anzeigen'}</button></div>` : ''}<label class="lab" style="margin-top:4px">Dein Name</label>
+  return `${OLD_HOST ? `<div class="card fr-inv" style="margin-bottom:14px"><b>📦 ${LANG === 'en' ? 'The app has moved' : 'Die App ist umgezogen'}</b><div class="small t2" style="margin:4px 0 10px">${LANG === 'en' ? 'New address: meintrainingstagebuch.com – with friends & groups.' : 'Neue Adresse: meintrainingstagebuch.com – mit Freunden & Gruppen.'}</div><button class="btn primary block" data-act="move-guide">${LANG === 'en' ? 'Show guide' : 'Anleitung anzeigen'}</button></div>` : ''}${tourCardHTML()}<label class="lab" style="margin-top:14px">Dein Name</label>
     <input class="f" data-pref="name" value="${esc(PREF.name)}" placeholder="Dein Vorname" autocomplete="given-name" style="height:50px;font-size:17px;font-weight:600">
-    <div class="small muted" style="margin-top:6px">Die App begrüßt dich damit: „Hallo ${esc(PREF.name || 'Alex')}, bereit für dein nächstes Training?“</div>
+    <div class="tipx small muted" style="margin-top:6px">Die App begrüßt dich damit: „Hallo ${esc(PREF.name || 'Alex')}, bereit für dein nächstes Training?“</div>
     <label class="lab" style="margin-top:14px">${LANG === 'en' ? 'Body weight (kg)' : 'Körpergewicht (kg)'}</label>
     <input class="f" data-pref="bw" inputmode="decimal" value="${PREF.bw ? String(PREF.bw).replace('.', LANG === 'en' ? '.' : ',') : ''}" placeholder="${LANG === 'en' ? 'e.g. 80' : 'z. B. 80'}">
-    <div class="small muted" style="margin-top:6px">${LANG === 'en' ? 'Optional – used only for the body-weight badges. Stays on your phone.' : 'Freiwillig – nur für die Abzeichen nach Körpergewicht. Bleibt auf deinem Handy.'}</div>
+    <div class="tipx small muted" style="margin-top:6px">${LANG === 'en' ? 'Optional – used only for the body-weight badges. Stays on your phone.' : 'Freiwillig – nur für die Abzeichen nach Körpergewicht. Bleibt auf deinem Handy.'}</div>
     <label class="lab" style="margin-top:14px">${tx('Körperbild für die Muskelkarte', 'Body for the muscle map')}</label>
     <div class="seg">${[['m', tx('Mann', 'Male')], ['f', tx('Frau', 'Female')], ['d', tx('Divers', 'Diverse')]].map(([v, l]) => `<button data-act="mm-body" data-v="${v}" class="${PREF.body === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">${tx('App-Version', 'App version')} ${APP_VER} · ${tx('Körpermodell', 'Body model')}: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, ${tx('bearbeitet', 'adapted')} · ${tx('Köpfe', 'Heads')}: ICT-FaceKit, © 2020 USC Institute for Creative Technologies, <a href="img/koerper/LIZENZ.txt" target="_blank" rel="noopener" style="color:inherit">MIT</a></div>
     <h2>${LANG === 'en' ? 'Training goal' : 'Trainingsziel'}</h2>
-    <div class="small muted" style="margin:-4px 0 8px">${LANG === 'en' ? 'Decides how today\'s targets and prepared sets are calculated: more reps first, then more weight – or with “Maintain” exactly like last time.' : 'Bestimmt, wie die Ziele und vorbereiteten Sätze für heute berechnet werden: erst mehr Wiederholungen, dann mehr Gewicht – oder bei „Halten“ genau wie letztes Mal.'}</div>
+    <div class="tipx small muted" style="margin:-4px 0 8px">${LANG === 'en' ? 'Decides how today\'s targets and prepared sets are calculated: more reps first, then more weight – or with “Maintain” exactly like last time.' : 'Bestimmt, wie die Ziele und vorbereiteten Sätze für heute berechnet werden: erst mehr Wiederholungen, dann mehr Gewicht – oder bei „Halten“ genau wie letztes Mal.'}</div>
     <div class="goal-pick">${Object.entries(GOALS).map(([k, g]) => { const [n, d] = LANG === 'en' ? g.en : g.de; return `<div class="goal-opt ${(PREF.goal || 'hyp') === k ? 'on' : ''}"><button data-act="goal" data-v="${k}"><b>${n}</b><span>${d}</span></button><button class="gi-btn" data-act="goal-info" data-v="${k}" aria-label="${LANG === 'en' ? 'Explanation' : 'Erklärung'}">i</button></div>`; }).join('')}</div>
-    <div class="small t2" style="margin-top:8px">${(() => { const G = goalOf(); if (G.keep) return LANG === 'en' ? 'Example: last time 60 kg × 10 → today again 60 kg × 10.' : 'Beispiel: letztes Mal 60 kg × 10 → heute wieder 60 kg × 10.'; return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
+    <div class="tipx small t2" style="margin-top:8px">${(() => { const G = goalOf(); if (G.keep) return LANG === 'en' ? 'Example: last time 60 kg × 10 → today again 60 kg × 10.' : 'Beispiel: letztes Mal 60 kg × 10 → heute wieder 60 kg × 10.'; return LANG === 'en' ? `Example: 60 kg × ${G.hi - 1} → target 60 kg × ${G.hi}. Reached ${G.hi} reps → 62.5 kg × ${G.lo}.` : `Beispiel: 60 kg × ${G.hi - 1} → Ziel 60 kg × ${G.hi}. ${G.hi} Wdh. geschafft → 62,5 kg × ${G.lo}.`; })()}</div>
     <label class="lab" style="margin-top:12px">${LANG === 'en' ? 'Holds (plank): target increase' : 'Halte-Übungen (Plank): Steigerung pro Training'}</label>
     <div class="seg">${[3, 5, 10].map(v => `<button data-act="holdstep" data-v="${v}" class="${(+PREF.holdStep || 5) === v ? 'on' : ''}">+${v} s</button>`).join('')}</div>
     ${restSettingsHTML()}
     ${cySettingsHTML()}
     <h2 id="gyms">${tx('Meine Studios', 'My gyms')}</h2>
-    <div class="small muted" style="margin:-4px 0 8px">${tx('Trainierst du in mehreren Studios? Maschinen und Kabelzüge sind überall anders eingestellt. Die App merkt sich ihre Gewichte deshalb je Studio. Hanteln und Körpergewicht gelten überall.', 'Training at more than one gym? Machines and cables differ from gym to gym, so the app keeps their weights per gym. Free weights and bodyweight count everywhere.')}</div>
+    <div class="tipx small muted" style="margin:-4px 0 8px">${tx('Trainierst du in mehreren Studios? Maschinen und Kabelzüge sind überall anders eingestellt. Die App merkt sich ihre Gewichte deshalb je Studio. Hanteln und Körpergewicht gelten überall.', 'Training at more than one gym? Machines and cables differ from gym to gym, so the app keeps their weights per gym. Free weights and bodyweight count everywhere.')}</div>
     ${(S.gyms || []).map((g, i) => `<div class="card row gymrow"><div class="grow"><b>📍 ${esc(g.name)}</b><div class="small muted">${tx('Übungsart: ', 'Exercise type: ')}${(GYM_EQ().find(o => o[0] === (g.eq || 'mix')) || [, ''])[1]}${i === 0 ? ' · ' + tx('ältere Trainings zählen hierzu', 'earlier workouts count here') : ''}</div></div>
       <button class="btn sm" data-act="gym-edit" data-id="${g.id}">${tx('Ändern', 'Edit')}</button><button class="icon-btn" data-act="gym-del" data-id="${g.id}" aria-label="${tx('Löschen', 'Delete')}">${SV.x}</button></div>`).join('')}
     <button class="btn block" data-act="gym-add">+ ${tx('Studio hinzufügen', 'Add gym')}</button>
     ${(() => { const L = [...(S.nosug || []).map(id => ['', id]), ...(S.gyms || []).flatMap(g => (g.no || []).map(id => [g.id, id]))].filter(([, id]) => exById(id)); if (!L.length) return '';
-      return `<h2>${tx('Nicht mehr vorschlagen', 'Not suggested')}</h2><div class="small muted" style="margin:-4px 0 8px">${tx('Diese Übungen schlägt „Was trainiere ich heute?“ nicht mehr vor. Eintragen kannst du sie trotzdem.', '“What should I train today?” no longer suggests these. You can still log them.')}</div>
+      return `<h2>${tx('Nicht mehr vorschlagen', 'Not suggested')}</h2><div class="tipx small muted" style="margin:-4px 0 8px">${tx('Diese Übungen schlägt „Was trainiere ich heute?“ nicht mehr vor. Eintragen kannst du sie trotzdem.', '“What should I train today?” no longer suggests these. You can still log them.')}</div>
         ${L.map(([gid, id]) => `<div class="card row gymrow"><div class="grow"><b>${esc(exById(id).name)}</b>${gid && gymById(gid) ? `<div class="small muted">📍 ${esc(gymById(gid).name)}</div>` : ''}</div><button class="btn sm" data-act="nosug-off" data-g="${gid}" data-id="${id}">${tx('Wieder vorschlagen', 'Suggest again')}</button></div>`).join('')}`; })()}
     <h2>Farbe</h2>
     <div class="swatches">${ACCENTS.map(([c, l]) => `<button class="swatch ${PREF.accent === c ? 'on' : ''}" data-act="accent" data-c="${c}" style="background:${c}" aria-label="${l}">${PREF.accent === c ? '✓' : ''}</button>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">Ändert Knöpfe, Bilder, Ziele und Diagramme.</div>
+    <div class="tipx small muted" style="margin-top:6px">Ändert Knöpfe, Bilder, Ziele und Diagramme.</div>
     <h2>Design</h2>
     <div class="seg themeseg">${[['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([v, l]) => `<button data-act="theme" data-v="${v}" class="${PREF.theme === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">„Automatisch“ folgt der Einstellung deines Handys.</div>
+    <div class="tipx small muted" style="margin-top:6px">„Automatisch“ folgt der Einstellung deines Handys.</div>
     <h2>Sprache</h2>
     <div class="seg themeseg">${[['auto', 'Automatisch'], ['de', 'Deutsch'], ['en', 'English']].map(([v, l]) => `<button data-act="lang" data-v="${v}" class="${(PREF.lang || 'auto') === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     <h2>Vorschau</h2>
     <div class="card row" style="gap:12px"><div style="width:54px;height:54px;color:var(--accent)">${icon('benchbb')}</div><div class="grow"><div class="title">${esc(exById('benchbb').name)}</div><div class="goal" style="margin:2px 0 0">🎯 Ziel: 82,5 kg × 8 Wdh.</div></div><button class="btn primary sm">Start</button></div>
     <h2>${LANG === 'en' ? 'Friends' : 'Freunde'}</h2>
     <button class="btn primary block" data-act="fr-invite">${LANG === 'en' ? '💪 Invite friends' : '💪 Freunde einladen'}</button>
-    <div class="small muted" style="margin-top:6px">${LANG === 'en' ? 'Shares a link to your group (WhatsApp, Instagram …). In the “Friends” tab you compare badges, workouts and personal bests.' : 'Teilt einen Link zu deiner Gruppe (WhatsApp, Instagram …). Im Reiter „Freunde“ vergleicht ihr Abzeichen, Trainings und Bestwerte.'}</div>
+    <div class="tipx small muted" style="margin-top:6px">${LANG === 'en' ? 'Shares a link to your group (WhatsApp, Instagram …). In the “Friends” tab you compare badges, workouts and personal bests.' : 'Teilt einen Link zu deiner Gruppe (WhatsApp, Instagram …). Im Reiter „Freunde“ vergleicht ihr Abzeichen, Trainings und Bestwerte.'}</div>
     <h2>Daten</h2>
     <button class="btn block" data-act="settings-data">Backup & Daten (im Verlauf)</button>
     <h2>Lizenz</h2>${Lic.settingsHTML().replace(/^<label class="lab">[^<]*<\/label>/, "")}
-    <h2>Gesundheit</h2><div class="small t2" style="line-height:1.45">Hinweis: Die App ersetzt keine ärztliche oder trainingsfachliche Beratung. Trainiere nur, wenn du gesund bist, und brich bei Schmerzen, Schwindel oder Unwohlsein ab. Bei Vorerkrankungen oder Unsicherheit vorher ärztlich abklären lassen.</div>`;
+    <h2>Gesundheit</h2><div class="small t2" style="line-height:1.45">Hinweis: Die App ersetzt keine ärztliche oder trainingsfachliche Beratung. Trainiere nur, wenn du gesund bist, und brich bei Schmerzen, Schwindel oder Unwohlsein ab. Bei Vorerkrankungen oder Unsicherheit vorher ärztlich abklären lassen.</div>
+    <div class="small muted" style="margin-top:18px;font-size:12px">${tx('App-Version', 'App version')} ${APP_VER} · ${tx('Körpermodell', 'Body model')}: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, ${tx('bearbeitet', 'adapted')} · ${tx('Köpfe', 'Heads')}: ICT-FaceKit, © 2020 USC Institute for Creative Technologies, <a href="img/koerper/LIZENZ.txt" target="_blank" rel="noopener" style="color:inherit">MIT</a></div>`;
 }
 function tileHTML(x, k) {
   const e = getEntry(k, x.id); const n = e ? validSets(e.sets).length : 0;
@@ -2490,7 +2512,7 @@ function viewToday() {
   if (P && !dayHas) h += `<div class="card planbanner"><div class="grow"><div class="small muted">${calIcon(k, 15)} ${k === todayKey() ? 'Heute' : 'Für diesen Tag'} geplant${P.t ? ' · ' + esc(P.t) + ' Uhr' : ''}</div><div class="title">${esc(planLabel(P))}</div></div>${P.r && routineById(P.r) ? '<button class="btn primary sm" data-act="plan-start">▶ Starten</button>' : ''}</div>`;
   else if (k === todayKey() && !dayHas) { const nk = Object.keys(S.plan).filter(x => x > k).sort()[0];
     if (nk) h += `<button class="card planbanner next" data-act="cal-open"><div class="grow" style="text-align:left"><div class="small muted">${calIcon(nk, 15)} Nächstes Training</div><div style="font-weight:700">${esc(planLabel(S.plan[nk]))} · ${fmtKey(nk, { weekday: 'short', day: '2-digit', month: '2-digit' })}${S.plan[nk].t ? ', ' + esc(S.plan[nk].t) : ''}</div></div><span class="muted">${SV.right}</span></button>`; }
-  if (k === todayKey() && !dayHas) h += `<button class="card wtcard" data-act="wt-open"><span class="wt-ic">✨</span><span class="grow" style="text-align:left"><b>${tx('Was trainiere ich heute?', 'What should I train today?')}</b><span class="small t2">${tx('Die App stellt dir ein Training aus deinen ausgeruhten Muskeln zusammen.', 'The app builds a workout from your rested muscles.')}</span></span><span class="muted">${SV.right}</span></button>`;
+  if (k === todayKey() && !dayHas) h += `<button class="card wtcard" data-act="wt-open"><span class="wt-ic">✨</span><span class="grow" style="text-align:left"><b>${tx('Was trainiere ich heute?', 'What should I train today?')}</b><span class="tipx small t2">${tx('Die App stellt dir ein Training aus deinen ausgeruhten Muskeln zusammen.', 'The app builds a workout from your rested muscles.')}</span></span><span class="muted">${SV.right}</span></button>`;
   if (k === todayKey()) h += wrCardHTML();
   h += cyTodayCard(k);
   h += programCardHTML(k);
@@ -2510,7 +2532,7 @@ function ssBanner(k, exId) {
   const g = ssGroup(k, exId); if (!g) return '';
   const others = g.ids.filter(id => id !== exId).map(exById).filter(Boolean), nx = ssNext(k, exId);
   return `<div class="ss-banner"><div class="grow"><b>🔗 ${tx('Supersatz', 'Superset')}</b> ${tx('mit', 'with')} ${others.map(o => esc(o.name)).join(', ')}
-    <div class="small t2">${tx('Mach abwechselnd je einen Satz pro Übung, Pause erst nach der Runde.', 'Alternate one set per exercise, rest after each round.')}</div><div id="ss-prog">${ssProg(k, exId)}</div></div>
+    <div class="tipx small t2">${tx('Mach abwechselnd je einen Satz pro Übung, Pause erst nach der Runde.', 'Alternate one set per exercise, rest after each round.')}</div><div id="ss-prog">${ssProg(k, exId)}</div></div>
     ${nx ? `<button class="btn sm primary" data-act="open-ex" data-id="${nx.id}">${esc(nx.name)} →</button>` : ''}</div>`;
 }
 function nextExButton(k, exId) {
@@ -2535,7 +2557,7 @@ function viewRoutineEdit() {
         <button class="icon-btn" data-act="r-del" data-i="${i}" aria-label="Entfernen">${SV.x}</button></div>${i < r.exIds.length - 1 ? (() => { const on = (r.ssl || []).includes(id);
           return `<button class="ss-link ${on ? 'on' : ''}" data-act="r-ss" data-i="${i}">🔗 ${on ? tx('Supersatz – tippen zum Trennen', 'Superset – tap to split') : tx('Als Supersatz verbinden', 'Link as superset')}</button>`; })() : ''}`; }).join('')
     : '<div class="empty small">Noch keine Übungen.</div>'}</div>
-    ${r.exIds.length > 1 ? `<div class="small muted" style="margin:-4px 4px 10px">${tx('Supersatz: zwei Übungen abwechselnd, je ein Satz, Pause erst nach der Runde. Spart Zeit.', 'Superset: two exercises alternating, one set each, rest after the round. Saves time.')}</div>` : ''}
+    ${r.exIds.length > 1 ? `<div class="tipx small muted" style="margin:-4px 4px 10px">${tx('Supersatz: zwei Übungen abwechselnd, je ein Satz, Pause erst nach der Runde. Spart Zeit.', 'Superset: two exercises alternating, one set each, rest after the round. Saves time.')}</div>` : ''}
     <button class="btn primary block" data-act="pick-open">+ Übungen hinzufügen</button>
     <div class="row" style="margin-top:12px"><button class="btn grow" data-act="redit-done">Fertig</button><button class="btn danger" data-act="r-remove">Löschen</button></div>`;
   return h;
@@ -2549,7 +2571,7 @@ function pickListHTML() {
 }
 function viewPicker() {
   const r = routineById(S.redit);
-  return `<div class="small muted" style="margin-bottom:8px">Tippe Übungen an, um sie zu „${esc(r.name || 'Routine')}“ hinzuzufügen. Die Nummer zeigt die Reihenfolge.</div>
+  return `<div class="tipx small muted" style="margin-bottom:8px">Tippe Übungen an, um sie zu „${esc(r.name || 'Routine')}“ hinzuzufügen. Die Nummer zeigt die Reihenfolge.</div>
     <div class="searchbox" style="position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0"><input id="pickq" class="f" type="search" placeholder="🔍 Übung suchen" value="${esc(S.pq)}" autocomplete="off"></div>
     <div id="picklist">${pickListHTML()}</div>
     <button class="btn primary block pickdone" data-act="pick-done">Fertig (${r.exIds.length} ausgewählt)</button>`;
@@ -2584,9 +2606,9 @@ function viewExercise() {
     h += `<div class="target small t2">Erstes Mal – trag einfach ein, was du schaffst. Beim nächsten Mal siehst du hier dein Ziel.</div>`;
   }
   const rows = sets.length ? sets : [];
-  if (BW_EX[x.id] != null) h += `<div class="bw-note">⚖️ ${bwNote(x.id)}${+PREF.bw ? '' : ` <button class="linkbtn small" data-act="badge-bw">${LANG === 'en' ? 'Enter body weight' : 'Körpergewicht eintragen'}</button>`}</div>`;
-  h += sets.some(q => q.plan) ? `<div class="small t2 planhint">${tx(goalOf().keep ? 'Vorbereitet wie beim letzten Mal. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.' : 'Vorbereitet mit deinem Ziel für heute. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.', goalOf().keep ? 'Prepared like last time. Tap <b>✓</b> when you did the set as shown, or just change the numbers.' : 'Prepared with today\'s target. Tap <b>✓</b> when you did the set as shown, or just change the numbers.')}</div>` : `<div class="small muted" style="margin:0 4px 6px">${tx('Tipp: Tippe auf die Satznummer, um die Satzart (<b>A</b> = Aufwärmsatz, <b>D</b> = Dropsatz) und deine Anstrengung (<b>RPE</b>) festzulegen.', 'Tip: tap the set number to choose the set type (<b>W</b> = warm-up, <b>D</b> = drop set) and your effort (<b>RPE</b>).')}</div>`;
-  if (isLR(x.id)) h += `<div class="bw-note lr-note">↔️ ${tx('<b>Links (L) und rechts (R):</b> Trag das Gewicht und die Wiederholungen einmal ein, die andere Seite übernimmt sie automatisch. Ist eine Seite anders, ändere einfach nur ihre Zahl.', '<b>Left (L) and right (R):</b> enter weight and reps once and the other side copies them. If one side is different, just change its number.')}</div>`;
+  if (BW_EX[x.id] != null) h += `<div class="bw-note${+PREF.bw ? ' tipx' : ''}">⚖️ ${bwNote(x.id)}${+PREF.bw ? '' : ` <button class="linkbtn small" data-act="badge-bw">${LANG === 'en' ? 'Enter body weight' : 'Körpergewicht eintragen'}</button>`}</div>`;
+  h += sets.some(q => q.plan) ? `<div class="tipx small t2 planhint">${tx(goalOf().keep ? 'Vorbereitet wie beim letzten Mal. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.' : 'Vorbereitet mit deinem Ziel für heute. Tippe auf <b>✓</b>, wenn du den Satz so geschafft hast, oder ändere einfach die Zahlen.', goalOf().keep ? 'Prepared like last time. Tap <b>✓</b> when you did the set as shown, or just change the numbers.' : 'Prepared with today\'s target. Tap <b>✓</b> when you did the set as shown, or just change the numbers.')}</div>` : `<div class="tipx small muted" style="margin:0 4px 6px">${tx('Tipp: Tippe auf die Satznummer, um die Satzart (<b>A</b> = Aufwärmsatz, <b>D</b> = Dropsatz) und deine Anstrengung (<b>RPE</b>) festzulegen.', 'Tip: tap the set number to choose the set type (<b>W</b> = warm-up, <b>D</b> = drop set) and your effort (<b>RPE</b>).')}</div>`;
+  if (isLR(x.id)) h += `<div class="tipx bw-note lr-note">↔️ ${tx('<b>Links (L) und rechts (R):</b> Trag das Gewicht und die Wiederholungen einmal ein, die andere Seite übernimmt sie automatisch. Ist eine Seite anders, ändere einfach nur ihre Zahl.', '<b>Left (L) and right (R):</b> enter weight and reps once and the other side copies them. If one side is different, just change its number.')}</div>`;
   h += `<div class="card" style="padding:10px 12px 12px"><table class="sets"><thead><tr><th>Satz</th><th>${isTime(x.id) ? 'Zusatz (kg)' : 'Gewicht (kg)'}</th><th>${isTime(x.id) ? 'Sek.' : 'Wdh.'}</th><th></th></tr></thead><tbody id="set-rows">`;
   rows.forEach((s, i) => { h += setRow(x.id, s, i, prev, best, rows); });
   h += `</tbody></table>${tagLegend(rows)}
@@ -2622,7 +2644,7 @@ function viewCardio(x, k, sets, prev) {
   </div>`;
   h += `<div class="card" style="padding:12px 16px"><table class="sets"><thead><tr><th>Dauer heute (Minuten)</th></tr></thead><tbody><tr>
     <td><input inputmode="decimal" data-in="m" data-i="0" value="${s0.m != null ? String(s0.m).replace('.', DEC) : ''}" placeholder="${pm != null ? fmtNum(pm) : '–'}">${prev ? `<div class="prev">zuletzt ${fmtNum(pm)} min</div>` : ''}</td>
-    </tr></tbody></table><div class="small muted" style="text-align:center;margin-top:4px">Wird bei „Stopp“ automatisch ausgefüllt, du kannst es aber auch selbst eintragen.</div></div>
+    </tr></tbody></table><div class="tipx small muted" style="text-align:center;margin-top:4px">Wird bei „Stopp“ automatisch ausgefüllt, du kannst es aber auch selbst eintragen.</div></div>
     ${nextExButton(k, x.id)}`;
   return h;
 }
@@ -2793,7 +2815,7 @@ function gymDialog(g) {
   let eq = g ? g.eq || 'mix' : 'mix';
   const body = `<label class="lab">${tx('Name', 'Name')}</label><input class="f" id="g-name" maxlength="30" value="${esc(g ? g.name : '')}" placeholder="${tx('z. B. McFit Darmstadt oder Zuhause', 'e.g. Downtown gym or Home')}">
     <label class="lab" style="margin-top:12px">${tx('Was gibt es dort?', 'What is there?')}</label><div class="seg g-eq">${GYM_EQ().map(([v, l]) => `<button type="button" data-v="${v}" class="${eq === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">${tx('Wird bei „Was trainiere ich heute?“ vorausgewählt.', 'Preselected in “What should I train today?”.')}</div>`;
+    <div class="tipx small muted" style="margin-top:6px">${tx('Wird bei „Was trainiere ich heute?“ vorausgewählt.', 'Preselected in “What should I train today?”.')}</div>`;
   modal({ title: g ? tx('Studio bearbeiten', 'Edit gym') : tx('Neues Studio', 'New gym'), body, ok: tx('Speichern', 'Save'), onOpen: bg => {
     setTimeout(() => { const i = bg.querySelector('#g-name'); i && i.focus(); }, 50);
     bg.addEventListener('click', e => { const b = e.target.closest('.g-eq [data-v]'); if (!b) return; eq = b.dataset.v; bg.querySelectorAll('.g-eq [data-v]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -2809,7 +2831,7 @@ function gymDialog(g) {
 function gymPick() {
   const cur = dayGymId(S.day);
   const body = `<div class="sm-opts" style="margin-top:6px">${S.gyms.map(g => `<button type="button" class="sm-opt ${g.id === cur ? 'on' : ''}" data-g="${g.id}"><b>📍 ${esc(g.name)}</b><span>${tx('Übungsart: ', 'Exercise type: ')}${(GYM_EQ().find(o => o[0] === (g.eq || 'mix')) || [, ''])[1]}</span></button>`).join('')}</div>
-    <div class="small muted" style="margin-top:10px">${tx('Gewichte für Maschinen und Kabelzüge merkt sich die App je Studio. Hanteln und Körpergewicht gelten überall.', 'Weights for machines and cables are kept per gym. Free weights and bodyweight count everywhere.')}</div>
+    <div class="tipx small muted" style="margin-top:10px">${tx('Gewichte für Maschinen und Kabelzüge merkt sich die App je Studio. Hanteln und Körpergewicht gelten überall.', 'Weights for machines and cables are kept per gym. Free weights and bodyweight count everywhere.')}</div>
     <button type="button" class="btn sm block" data-gm style="margin-top:10px">${tx('Studios verwalten', 'Manage gyms')}</button>`;
   modal({ title: tx('In welchem Studio trainierst du?', 'Which gym are you training at?'), body, ok: '', cancel: tx('Schließen', 'Close'), onOpen: bg => bg.addEventListener('click', e => {
     const b = e.target.closest('[data-g]');
@@ -2831,7 +2853,7 @@ function setMenu(i) {
     ${opt('wu', tx('A · Aufwärmsatz', 'W · Warm-up set'), tx('Leichter Satz zum Aufwärmen. Zählt nicht für Ziele und Rekorde.', 'Light set to warm up. Does not count for targets and records.'))}
     ${opt('dr', tx('D · Dropsatz', 'D · Drop set'), tx('Direkt nach einem Satz ohne Pause mit weniger Gewicht weitermachen. Zählt fürs Volumen, nicht für Ziele und Rekorde.', 'Right after a set, keep going with less weight and no rest. Counts for volume, not for targets and records.'))}</div>
     <div class="lab" style="margin-top:14px">${tx('Anstrengung (RPE)', 'Effort (RPE)')}</div>
-    <div class="small t2" style="line-height:1.45">${tx('<b>RPE</b> (Rate of Perceived Exertion) ist deine gefühlte Anstrengung von 1 bis 10. Darunter steht, wie viele Wiederholungen noch gegangen wären (<b>RIR</b>, Reps in Reserve). Freiwillig.', '<b>RPE</b> (Rate of Perceived Exertion) is how hard the set felt from 1 to 10. Below is how many reps you had left (<b>RIR</b>, reps in reserve). Optional.')}</div>
+    <div class="tipx small t2" style="line-height:1.45">${tx('<b>RPE</b> (Rate of Perceived Exertion) ist deine gefühlte Anstrengung von 1 bis 10. Darunter steht, wie viele Wiederholungen noch gegangen wären (<b>RIR</b>, Reps in Reserve). Freiwillig.', '<b>RPE</b> (Rate of Perceived Exertion) is how hard the set felt from 1 to 10. Below is how many reps you had left (<b>RIR</b>, reps in reserve). Optional.')}</div>
     <div class="rpe-grid">${RPE_OPTS.map(([v, r]) => `<button type="button" data-rpe="${v}" class="${s.rpe === v ? 'on' : ''}"><b>${fmtNum(v)}</b><span>${tx('noch', '')} ${r}${tx('', ' left')}</span></button>`).join('')}</div>
     <div class="small t2" id="rpe-d" style="margin-top:6px">${rpeD(s.rpe)}</div>
     ${s.rpe != null ? `<button type="button" class="linkbtn small" data-rpe="">${tx('RPE entfernen', 'Remove RPE')}</button>` : ''}
@@ -2873,10 +2895,17 @@ function viewHistory() {
     <div class="card" style="margin:0;padding:12px"><div style="font-size:24px;font-weight:800">${m30}</div><div class="small muted">Letzte 30 Tage</div></div>
     <div class="card" style="margin:0;padding:12px"><div style="font-size:24px;font-weight:800">${keys.length}</div><div class="small muted">Gesamt</div></div></div>`;
   if (!keys.length) h += `<div class="empty"><div class="big">${calIcon(todayKey(), 44)}</div>Hier erscheinen deine Trainingstage.</div>`;
-  let month = '';
+  // Abgeschlossene Monate und Jahre sind eingeklappt, der laufende Monat ist offen. Ein Tipp klappt um (S.hist).
+  const jetzt = todayKey(), cnt = {}; keys.forEach(k => { [k.slice(0, 4), k.slice(0, 7)].forEach(x => { cnt[x] = (cnt[x] || 0) + 1; }); });
+  const auf = x => S.hist[x] ?? x === jetzt.slice(0, 7);
+  const kopf = (x, titel, c) => `<button class="cathead hist-${c} ${auf(x) ? 'open' : ''}" data-act="hist" data-k="${x}" data-o="${auf(x) ? 1 : 0}" aria-expanded="${auf(x)}"><span>${esc(titel)}</span><span class="muted small">${cnt[x]} ${cnt[x] === 1 ? tx('Training', 'workout') : tx('Trainings', 'workouts')}</span><span class="chev">${auf(x) ? SV.up : SV.down}</span></button>`;
+  let jahr = jetzt.slice(0, 4), month = '';
   keys.forEach(k => {
-    const mo = fmtDate(keyDate(k), { month: 'long', year: 'numeric' });
-    if (mo !== month) { month = mo; h += `<h2>${esc(mo)}</h2>`; }
+    const J = k.slice(0, 4), M = k.slice(0, 7);
+    if (J !== jahr) { jahr = J; h += kopf(J, J, 'j'); }
+    if (J !== jetzt.slice(0, 4) && !auf(J)) return;
+    if (M !== month) { month = M; h += kopf(M, fmtDate(keyDate(k), J === jetzt.slice(0, 4) ? { month: 'long', year: 'numeric' } : { month: 'long' }), J === jetzt.slice(0, 4) ? 'm' : 'm in'); }
+    if (!auf(M)) return;
     const entries = S.days[k].entries.filter(e => validSets(e.sets).length);
     const open = S.openDay === k;
     h += `<div class="card hday"><div class="row" data-act="open-day" data-k="${k}" style="cursor:pointer">
@@ -2888,14 +2917,14 @@ function viewHistory() {
     }
     h += `</div>`;
   });
-  h += `<h2>Daten</h2><div class="card"><div class="small t2" style="margin-bottom:10px">${Store.mode === 'cloud'
+  h += `<h2>Daten</h2><div class="card"><div class="tipx small t2" style="margin-bottom:10px">${Store.mode === 'cloud'
     ? 'Deine Einträge werden privat in deinem Claude-Konto gespeichert – auf jedem Gerät, auf dem du angemeldet bist.'
     : STANDALONE ? 'Deine Einträge sind nur auf diesem Handy gespeichert. Sichere ab und zu ein Backup, z. B. in iCloud Drive (iPhone) oder Google Drive (Android).' : 'Deine Einträge liegen gerade nur auf diesem Gerät. Lege ab und zu ein Backup an.'}</div>
     ${STANDALONE ? `<div class="row" style="margin-bottom:8px"><button class="btn sm grow primary" data-act="backup-file">Backup sichern</button><button class="btn sm grow" data-act="restore-file">Backup laden</button></div>
     <div class="small muted" style="margin-bottom:8px">${lastBackupText()}</div>` : ''}
     <div class="row"><button class="btn sm grow" data-act="backup">Backup kopieren</button><button class="btn sm grow" data-act="restore">Backup einfügen</button></div>
     <button class="btn sm block" data-act="imp-file" style="margin-top:8px">⬇️ ${tx('Aus Strong oder Hevy importieren', 'Import from Strong or Hevy')}</button>
-    <div class="small muted" style="margin-top:6px">${tx('In Strong oder Hevy „Daten exportieren“ wählen und die CSV-Datei hier auswählen. Dein ganzer Verlauf wird übernommen.', 'Choose “Export data” in Strong or Hevy and pick the CSV file here. Your full history is imported.')}</div></div>`;
+    <div class="tipx small muted" style="margin-top:6px">${tx('In Strong oder Hevy „Daten exportieren“ wählen und die CSV-Datei hier auswählen. Dein ganzer Verlauf wird übernommen.', 'Choose “Export data” in Strong or Hevy and pick the CSV file here. Your full history is imported.')}</div></div>`;
   return h;
 }
 
@@ -2965,10 +2994,10 @@ function viewCalendar() {
     <div class="card cal" style="margin-top:12px${CY.on ? `;--cy-fc:${CY.col}` : ''}">
       <div class="cal-grid cal-head">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => `<div>${w}</div>`).join('')}</div>
       <div class="cal-grid">${cells}</div></div>
-    ${cyMode ? `${cyLegendHTML()}<div class="small muted" style="margin-top:10px">${tx('Tippe auf einen Tag, um Periode, Beschwerden und Energie einzutragen. Tippe auf einen zukünftigen Tag, um die Prognose zu sehen und ein Training zu planen.', 'Tap a day to log period, symptoms and energy. Tap a future day to see the forecast and plan a workout.')} <b>${tx('Deine Trainings bleiben blass sichtbar.', 'Your workouts stay visible in the background.')}</b></div>${cyCompassHTML()}` : `
+    ${cyMode ? `${cyLegendHTML()}<div class="tipx small muted" style="margin-top:10px">${tx('Tippe auf einen Tag, um Periode, Beschwerden und Energie einzutragen. Tippe auf einen zukünftigen Tag, um die Prognose zu sehen und ein Training zu planen.', 'Tap a day to log period, symptoms and energy. Tap a future day to see the forecast and plan a workout.')} <b>${tx('Deine Trainings bleiben blass sichtbar.', 'Your workouts stay visible in the background.')}</b></div>${cyCompassHTML()}` : `
     <div class="cal-legend">${Object.keys(GROUPS).map(g => `<span${stats[g] ? '' : ' class="off"'}><i style="background:${GROUPS[g].col}">${GROUPS[g].ab}</i><span>${esc(g)}</span>${stats[g] ? ` <b>${stats[g]}×</b>` : ''}</span>`).join('')}</div>
     ${total ? '' : '<div class="empty small">In diesem Monat noch kein Training eingetragen.</div>'}
-    <div class="small muted" style="margin-top:10px">Tippe auf einen vergangenen Tag, um zu sehen, was du trainiert hast. <b>Tippe auf einen zukünftigen Tag, um ein Training zu planen.</b> Umrandete Kürzel sind geplant.${CY.on ? ' ' + tx('Die Zyklusfarbe liegt dezent im Hintergrund.', 'Your cycle colour sits softly in the background.') : ''}</div>`}
+    <div class="tipx small muted" style="margin-top:10px">Tippe auf einen vergangenen Tag, um zu sehen, was du trainiert hast. <b>Tippe auf einen zukünftigen Tag, um ein Training zu planen.</b> Umrandete Kürzel sind geplant.${CY.on ? ' ' + tx('Die Zyklusfarbe liegt dezent im Hintergrund.', 'Your cycle colour sits softly in the background.') : ''}</div>`}
     ${upcoming.length && !cyMode ? `<div class="card" style="margin-top:14px"><div class="title" style="font-size:15px">Geplante Trainings (${upcoming.length})</div>
       ${upcoming.slice(0, 6).map(k => { const P = S.plan[k], PG = GROUPS[planGroup(P)]; return `<button class="planrow" data-act="plan-tap" data-k="${k}"><span class="cal-tag plan" style="border-color:${PG ? PG.col : 'var(--muted)'};color:${PG ? PG.col : 'var(--muted)'}">${PG ? PG.ab : '•'}</span><span class="grow">${esc(planLabel(P))}</span><span class="small muted">${fmtKey(k, { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${esc(P.t || '')}</span></button>`; }).join('')}
       ${calExportButtons(upcoming.length)}</div>` : ''}`;
@@ -3207,7 +3236,7 @@ function cyBestHTML() {
     <div class="small t2" style="margin-top:2px">${esc(b.why.join(' · '))}</div>
     <div class="cy-week">${cols}</div>
     ${b.k !== t && !S.plan[b.k] && !mainGroup(b.k) ? `<button class="btn sm primary" data-act="plan-new" data-k="${b.k}">📅 ${tx('Training am', 'Plan workout on')} ${fmtKey(b.k, { weekday: 'short', day: '2-digit', month: '2-digit' })} ${tx('planen', '')}</button>` : ''}
-    <div class="small muted" style="margin-top:8px;line-height:1.45">${tx('So rechnet die App: Studien finden nur kleine Unterschiede über den Zyklus – in den ersten Periodentagen ist die Leistung im Schnitt minimal geringer, in der späten Follikelphase am höchsten. Fachleute empfehlen deshalb, auf die eigene Erfahrung zu schauen. Darum zählen deine Einträge zu Energie, Beschwerden und Bestwerten mit, und je mehr du einträgst, desto persönlicher wird die Empfehlung. Ein Tag nach einem Training gilt als etwas weniger erholt.', 'How the app calculates this: studies find only small differences across the cycle – performance is on average slightly lower in the first days of your period and highest in the late follicular phase. Experts therefore recommend going by your own experience. That is why your entries for energy, symptoms and personal bests count too, and the more you log, the more personal the recommendation. The day after a workout counts as slightly less recovered.')}</div></div>`;
+    <div class="tipx small muted" style="margin-top:8px;line-height:1.45">${tx('So rechnet die App: Studien finden nur kleine Unterschiede über den Zyklus – in den ersten Periodentagen ist die Leistung im Schnitt minimal geringer, in der späten Follikelphase am höchsten. Fachleute empfehlen deshalb, auf die eigene Erfahrung zu schauen. Darum zählen deine Einträge zu Energie, Beschwerden und Bestwerten mit, und je mehr du einträgst, desto persönlicher wird die Empfehlung. Ein Tag nach einem Training gilt als etwas weniger erholt.', 'How the app calculates this: studies find only small differences across the cycle – performance is on average slightly lower in the first days of your period and highest in the late follicular phase. Experts therefore recommend going by your own experience. That is why your entries for energy, symptoms and personal bests count too, and the more you log, the more personal the recommendation. The day after a workout counts as slightly less recovered.')}</div></div>`;
 }
 // ---- Frühere Zyklen nachtragen (z. B. vom Jahresrückblick einer anderen App abtippen) ----
 function cyImport() {
@@ -3356,13 +3385,13 @@ async function cySetup() {
   toast(tx('Zykluskalender ist aktiv', 'Cycle calendar is on'));
 }
 function cySettingsHTML() {
-  if (!CY.on) return `<h2>🌸 ${tx('Zykluskalender', 'Cycle calendar')}</h2><div class="small muted" style="margin:-4px 0 8px">${tx('Trag deine Periode und Beschwerden im Trainingskalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir vor, wann die beste Zeit für schwere Trainings ist. Bleibt nur auf diesem Handy.', 'Log your period and symptoms in the training calendar. The app shows your cycle phases and suggests the best time for heavy training. Stays on this phone only.')}</div>
+  if (!CY.on) return `<h2>🌸 ${tx('Zykluskalender', 'Cycle calendar')}</h2><div class="tipx small muted" style="margin:-4px 0 8px">${tx('Trag deine Periode und Beschwerden im Trainingskalender ein. Die App zeigt dir deine Zyklusphasen und schlägt dir vor, wann die beste Zeit für schwere Trainings ist. Bleibt nur auf diesem Handy.', 'Log your period and symptoms in the training calendar. The app shows your cycle phases and suggests the best time for heavy training. Stays on this phone only.')}</div>
     <button class="btn block" data-act="cy-setup">🌸 ${tx('Zykluskalender einrichten', 'Set up cycle calendar')}</button>`;
   return `<h2>🌸 ${tx('Zykluskalender', 'Cycle calendar')}</h2>
     <label class="lab">${tx('Farbe', 'Colour')}</label><div class="swatches">${CY_COLORS.map(([c, d, e]) => `<button class="swatch ${CY.col === c ? 'on' : ''}" data-act="cy-col" data-c="${c}" style="background:${c}" aria-label="${LANG === 'en' ? e : d}">${CY.col === c ? '✓' : ''}</button>`).join('')}</div>
     <div class="row" style="gap:10px"><div class="grow"><label class="lab">${tx('Zykluslänge (Startwert)', 'Cycle length (default)')}</label><input class="f" data-cyset="len" inputmode="numeric" value="${CY.len}"></div>
     <div class="grow"><label class="lab">${tx('Periodendauer (Startwert)', 'Period length (default)')}</label><input class="f" data-cyset="plen" inputmode="numeric" value="${CY.plen}"></div></div>
-    <div class="small muted" style="margin-top:6px">${tx('Sobald du zwei Perioden eingetragen hast, rechnet die App mit deinen echten Werten.', 'Once you have logged two periods, the app uses your real numbers.')}</div>
+    <div class="tipx small muted" style="margin-top:6px">${tx('Sobald du zwei Perioden eingetragen hast, rechnet die App mit deinen echten Werten.', 'Once you have logged two periods, the app uses your real numbers.')}</div>
     <button class="btn block" data-act="cy-import" style="margin-top:10px">📸 ${tx('Frühere Zyklen nachtragen (Screenshot als Vorlage)', 'Add past cycles (screenshot as template)')}</button>
     <div class="row" style="gap:10px;margin-top:10px"><button class="btn grow" data-act="cy-off">${tx('Ausschalten', 'Turn off')}</button><button class="btn danger grow" data-act="cy-wipe">${tx('Zyklusdaten löschen', 'Delete cycle data')}</button></div>`;
 }
@@ -3720,7 +3749,7 @@ function viewProgress0() {
     <div class="row" style="align-items:baseline;gap:8px;margin:2px 0 10px;flex-wrap:wrap"><span style="font-size:32px;font-weight:800;letter-spacing:-.02em">${fmtNum(cur)}</span><span class="t2">${unit}</span>
     ${pts.length > 1 ? `<span class="small delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${fmtNum(Math.abs(diff))} ${unit} seit ${fmtKey(pts[0].k, { day: '2-digit', month: '2-digit' })}</span>` : ''}</div>
     <div class="chart-wrap chart" id="chart">${chartSVG(pts, unit)}<div class="tip" id="tip"></div></div>
-    <div class="small muted" style="margin-top:6px">Bestwert ${fmtNum(best)} ${unit} · ${pts.length} Trainingstage${metric === 'orm' ? ' · 1RM = geschätztes Maximum für 1 Wiederholung' : ''}</div></div>
+    <div class="small muted" style="margin-top:6px">Bestwert ${fmtNum(best)} ${unit} · ${pts.length} Trainingstage${metric === 'orm' ? '<span class="tipx"> · 1RM = geschätztes Maximum für 1 Wiederholung</span>' : ''}</div></div>
     <h2>Einträge</h2><div class="card" style="padding-top:8px"><table class="data"><thead><tr><th>Datum</th><th>${cardio ? 'Dauer' : 'Sätze'}</th><th class="r">${esc(mLabel.replace(' (geschätzt)', ''))}</th></tr></thead><tbody>
     ${[...pts].reverse().slice(0, 20).map(p => `<tr><td>${fmtKey(p.k, { day: '2-digit', month: '2-digit', year: '2-digit' })}</td><td class="t2 small">${esc(setsText(p.sets, S.prog.ex))}</td><td class="r"><b>${fmtNum(p.v)}</b></td></tr>`).join('')}
     </tbody></table></div>`;
@@ -4969,6 +4998,9 @@ document.addEventListener('click', async ev => {
       }
       break;
     }
+    case 'tour': tourOpen(); break;
+    case 'tips': PREF.tips = +el.dataset.v; savePrefs(); render(); break;
+    case 'hist': { const h = S.hist, k = el.dataset.k; h[k] = el.dataset.o !== '1'; render(); break; }
     case 'open-day': S.openDay = S.openDay === el.dataset.k ? null : el.dataset.k; render(); break;
     case 'edit-day': S.day = el.dataset.k; S.tab = 'today'; S.ex = null; render(); window.scrollTo(0, 0); break;
     case 'del-day': if (await modal({ title: 'Trainingstag löschen?', body: esc(fmtKey(el.dataset.k)), ok: 'Löschen', danger: true })) { delete S.days[el.dataset.k]; Store.saveDay(el.dataset.k, true); render(); } break;
@@ -5071,7 +5103,7 @@ function fmtRest(sec) { sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec
 function restSettingsHTML() {
   const sig = PREF.restSig || 'both', on = restOn(), canVib = 'vibrate' in navigator;
   return `<h2>${tx('Pausen-Timer', 'Rest timer')}</h2>
-    <div class="small muted" style="margin:-4px 0 8px">${tx('Startet automatisch, sobald du bei einem Satz die Wiederholungen einträgst. Unten erscheint dann die Restzeit.', 'Starts automatically as soon as you enter the reps of a set. The remaining time then shows at the bottom.')}</div>
+    <div class="tipx small muted" style="margin:-4px 0 8px">${tx('Startet automatisch, sobald du bei einem Satz die Wiederholungen einträgst. Unten erscheint dann die Restzeit.', 'Starts automatically as soon as you enter the reps of a set. The remaining time then shows at the bottom.')}</div>
     <div class="seg">${[['1', tx('An', 'On')], ['0', tx('Aus', 'Off')]].map(([v, l]) => `<button data-act="rest-on" data-v="${v}" class="${(on ? '1' : '0') === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${on ? `<label class="lab" style="margin-top:12px">${tx('Pausenlänge', 'Rest length')}</label>
     <div class="seg">${[60, 90, 120, 180].map(v => `<button data-act="rest-preset" data-v="${v}" class="${restSec() === v ? 'on' : ''}">${fmtRest(v)}</button>`).join('')}</div>
@@ -5085,7 +5117,7 @@ function restSettingsHTML() {
     <label class="lab" style="margin-top:12px">${tx('Wie oft', 'Repeat')}</label>
     <div class="seg">${[1, 2, 3].map(v => `<button data-act="rest-rep" data-v="${v}" class="${restRep() === v ? 'on' : ''}">${v}×</button>`).join('')}</div>
     <button class="btn block" data-act="rest-test" style="margin-top:12px">▶ ${tx('Signal testen', 'Test signal')}</button>` : ''}
-    <div class="small muted" style="margin-top:6px">${canVib ? tx('Tippen spielt das Signal zur Probe ab.', 'Tap to test the signal.') : tx('Dein Browser unterstützt keine Vibration (auf dem iPhone erlaubt Apple das für Web-Apps nicht). Der Ton kommt nur, solange die App im Vordergrund ist. Das Display bleibt dafür während der Pause an. Ist dein iPhone auf „Lautlos“ gestellt, bleibt der Ton aus.', 'Your browser does not support vibration (Apple does not allow it for web apps on iPhone). The sound only plays while the app is in the foreground, so the screen stays on during the rest. If your iPhone is on silent, there is no sound.')}</div>` : ''}`;
+    <div class="small muted${canVib ? ' tipx' : ''}" style="margin-top:6px">${canVib ? tx('Tippen spielt das Signal zur Probe ab.', 'Tap to test the signal.') : tx('Dein Browser unterstützt keine Vibration (auf dem iPhone erlaubt Apple das für Web-Apps nicht). Der Ton kommt nur, solange die App im Vordergrund ist. Das Display bleibt dafür während der Pause an. Ist dein iPhone auf „Lautlos“ gestellt, bleibt der Ton aus.', 'Your browser does not support vibration (Apple does not allow it for web apps on iPhone). The sound only plays while the app is in the foreground, so the screen stays on during the rest. If your iPhone is on silent, there is no sound.')}</div>` : ''}`;
 }
 const Rest = {
   st: lsGet('tt_rest') || null, iv: null, ac: null, doneT: null,
@@ -5255,6 +5287,9 @@ function hintsHTML() {
   if (days >= 3 && now - (lb || 0) > 14 * 864e5 && now - (H.bak || 0) > 14 * 864e5)
     out += box('bak', en ? `<b>Time for a backup.</b> ${lb ? 'Your last backup is more than 14 days old.' : 'You have not saved a backup yet.'}` : `<b>Zeit für ein Backup.</b> ${lb ? 'Dein letztes Backup ist älter als 14 Tage.' : 'Du hast noch kein Backup gesichert.'}`,
       `<button class="btn sm primary" data-act="backup-file">${en ? 'Save backup' : 'Backup sichern'}</button>`);
+  if (!tipsOn() && PREF.tips == null && !H.tips && !out)
+    out += box('tips', en ? '<b>You know your way around.</b> Hints are now hidden. A short video in the settings explains everything again.' : '<b>Du kennst dich aus.</b> Die Hinweistexte sind jetzt ausgeblendet. In den Einstellungen erklärt dir ein kurzes Video alles noch einmal.',
+      `<button class="btn sm primary" data-act="tour">${en ? 'Watch video' : 'Video ansehen'}</button>`).replace(/(Later|Später)<\/button>/, 'OK</button>');
   return out;
 }
 /* ================= Umzug: installierte App unter der alten GitHub-Adresse ================= */

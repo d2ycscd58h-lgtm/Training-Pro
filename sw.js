@@ -1,6 +1,6 @@
 // Offline-Unterstützung: erst das Netz fragen (damit Updates sofort ankommen),
 // ohne oder bei sehr langsamem Netz die zuletzt gespeicherte Version nutzen.
-const CACHE = 'trainingpro-v83';
+const CACHE = 'trainingpro-v84';
 const FILES = ['./app.html', './drei.js', './manifest.webmanifest', './apple-touch-icon.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
