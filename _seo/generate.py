@@ -254,6 +254,7 @@ IMG = {
  'g_bench': ('/img/foto/g_bench', 'Aiden Craver'),
  'w_erdbeer': ('/img/ernaehrung/w_erdbeer', 'Sebastian Coman Photography'),
  'w_putenhack': ('/img/ernaehrung/w_putenhack', ''),  # mit KI erstellt (Canva), daher ohne Unsplash-Nennung
+ 'w_mugcake': ('/img/ernaehrung/w_mugcake', ''),
  'f_bowl': ('/img/ernaehrung/f_bowl', 'MealPro'),
  'f_chili': ('/img/ernaehrung/f_chili', 'Svitlana'),
  'f_oats': ('/img/ernaehrung/f_oats', 'Alisha Hieb'),

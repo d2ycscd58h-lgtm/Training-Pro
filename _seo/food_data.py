@@ -512,6 +512,20 @@ Q += [
           tips=['Use leftover rice or a pouch of precooked rice to keep it at 15 minutes. Leftovers keep covered in the fridge for 2 days.', 'When cutting, use half the rice and add more zucchini to save almost 100 kcal. When bulking, simply double the rice.']),
   ing=[('turkeymince', 150, None), ('pepper', 150, '1'), ('zucchini', 150, None), ('onion', 50, '½'), ('passata', 100, '100 ml'), ('ricecooked', 150, None), ('oil', 5, '1 TL|1 tsp')]),
 ]
+Q += [
+ dict(id='mugcake', img='w_mugcake', serv=1, time=5, phases=('post', 'cut'),
+  de=dict(slug='protein-tassenkuchen', name='Schoko-Protein-Tassenkuchen aus der Mikrowelle', short='Warmer Schokokuchen in fünf Minuten mit knapp 50 g Eiweiß und rund 440 kcal: der Protein-Mug-Cake aus Haferflocken, Ei und Proteinpulver, getoppt mit Skyr und Beeren.',
+          extra=['½ TL Backpulver', '1 Prise Salz', 'nach Geschmack etwas Süßstoff oder Vanille'],
+          steps=['Haferflocken im Mixer oder mit dem Stabmixer fein mahlen.', 'In einer großen, mikrowellengeeigneten Tasse Haferflocken, Proteinpulver, Backkakao, Backpulver und Salz mit einer Gabel vermischen.', 'Ei und Milch dazugeben und gründlich verrühren, bis ein glatter, dickflüssiger Teig ohne Klümpchen entsteht. Die Tasse sollte höchstens zur Hälfte gefüllt sein, weil der Teig stark aufgeht.', 'Bei 800 Watt etwa 90 Sekunden garen. Die Oberfläche soll fest sein, die Mitte darf noch leicht feucht glänzen. Bei Bedarf in 15-Sekunden-Schritten nachgaren.', 'Eine Minute abkühlen lassen, dann Skyr als Klecks daraufgeben und mit den Beeren toppen.'],
+          when='Nach dem Training liefert der Tassenkuchen knapp 50 g Eiweiß aus Proteinpulver, Ei und Skyr und dazu Kohlenhydrate aus Haferflocken und Beeren. In der Diätphase stillt er die Lust auf Süßes und Kuchen, ohne das Kalorienbudget zu sprengen.',
+          tips=['Nicht zu lange garen: Proteinpulver macht den Teig schnell trocken und gummiartig. Lieber etwas früher herausnehmen, er gart in der heißen Tasse noch nach.', 'Whey mit Schoko- oder Vanillegeschmack macht zusätzlichen Süßstoff meist überflüssig. Statt Beeren passen auch Bananenscheiben.']),
+  en=dict(slug='protein-mug-cake', name='Chocolate Protein Mug Cake in the Microwave', short='Warm chocolate cake in five minutes with almost 50 g of protein and about 440 kcal: a protein mug cake made with oats, egg and protein powder, topped with skyr and berries.',
+          extra=['½ tsp baking powder', '1 pinch of salt', 'a little sweetener or vanilla to taste'],
+          steps=['Blend the oats into a fine flour in a blender or with a hand blender.', 'In a large microwave-safe mug, mix oat flour, protein powder, cocoa, baking powder and salt with a fork.', 'Add the egg and milk and stir well until you have a smooth, thick batter with no lumps. Fill the mug no more than halfway, as the batter rises a lot.', 'Microwave at 800 watts for about 90 seconds. The top should be firm while the centre may still look slightly moist. If needed, add more time in 15-second steps.', 'Let it cool for a minute, then add a dollop of skyr and top with the berries.'],
+          when='After training, the mug cake delivers almost 50 g of protein from protein powder, egg and skyr plus carbs from oats and berries. When cutting, it satisfies cravings for something sweet without blowing your calorie budget.',
+          tips=['Don\'t overcook it: protein powder quickly turns the batter dry and rubbery. Take it out a little early, it keeps cooking in the hot mug.', 'Chocolate or vanilla flavoured whey usually makes extra sweetener unnecessary. Banana slices work instead of berries, and Greek yogurt instead of skyr.']),
+  ing=[('oats', 30, None), ('whey', 30, '1 Messlöffel (30 g)|1 scoop (30 g)'), ('egg', 60, '1'), ('milk', 50, '50 ml'), ('cocoa', 5, '1 TL|1 tsp'), ('skyr', 100, None), ('berries', 50, None)]),
+]
 QBY = {q['id']: q for q in Q}
 for q in Q:
     k, p, c, f = nut([(i, g) for i, g, _ in q['ing']])
